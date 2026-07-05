@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نموذج استقبال عملاء Coach Mohamed Joda للتغذية واللياقة والأداء الرياضي.">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>Coach Mohamed Joda | Smart Client System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css?v=2.1.2">
+</head>
+<body>
+  <div class="background" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="card">
+      <header class="hero" id="top">
+        <img src="assets/logo.jpg" class="logo" alt="Coach Mohamed Joda" width="220" height="220" loading="eager">
+        <h1>Coach Mohamed Joda</h1>
+        <p class="subtitle">Nutrition &amp; Fitness Coach</p>
+        <p class="subtitle2">🏊 Sports Performance Specialist</p>
+        <div class="rating" aria-label="تقييم خمس نجوم">★★★★★</div>
+
+        <section class="highlights" aria-label="مميزات البرنامج">
+          <article class="highlight-card">
+            <div class="icon" aria-hidden="true">👥</div>
+            <h2>+500</h2>
+            <p>عميل حققوا نتائج معنا</p>
+          </article>
+          <article class="highlight-card">
+            <div class="icon" aria-hidden="true">🥗</div>
+            <h2>+1000</h2>
+            <p>خطة غذائية مخصصة</p>
+          </article>
+          <article class="highlight-card">
+            <div class="icon" aria-hidden="true">🏊</div>
+            <h2>Specialized</h2>
+            <p>متخصص في الرياضيين ولاعبي السباحة</p>
+          </article>
+          <article class="highlight-card">
+            <div class="icon" aria-hidden="true">⭐</div>
+            <h2>Weekly</h2>
+            <p>متابعة أسبوعية مستمرة</p>
+          </article>
+        </section>
+
+        <section class="welcome-box" aria-label="رسالة ترحيب">
+          <h2>أهلاً بك 👋</h2>
+          <p>يسعدني انضمامك إلى برنامج <strong>Coach Mohamed Joda</strong> للتغذية واللياقة البدنية.</p>
+          <p>يرجى تعبئة البيانات التالية بدقة حتى أتمكن من إعداد برنامج يناسب هدفك وأسلوب حياتك.</p>
+        </section>
+
+        <section class="features" aria-label="معلومات سريعة">
+          <div>⏱ يستغرق بضع دقائق فقط</div>
+          <div>🔒 جميع بياناتك وصورك سرية وآمنة</div>
+          <div>📞 سيتم التواصل معك خلال 24 ساعة</div>
+        </section>
+
+        <div class="hero-buttons">
+          <button type="button" id="startBtn" class="primary-btn">ابدأ الآن <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          <a class="button-link" href="https://wa.me/201069856507" target="_blank" rel="noopener">
+            <span class="helpBtn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> تحتاج مساعدة؟</span>
+          </a>
+        </div>
+
+        <nav class="social-links" aria-label="روابط التواصل">
+          <a href="https://wa.me/201069856507" target="_blank" rel="noopener" aria-label="واتساب"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61589409436523" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/coach_mohamed_joda" target="_blank" rel="noopener" aria-label="انستجرام"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://vt.tiktok.com/ZSCQErKAA/" target="_blank" rel="noopener" aria-label="تيك توك"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+        </nav>
+      </header>
+
+      <main id="app">
+        <section class="progress-section" aria-label="تقدم النموذج">
+          <div class="progress-top">
+            <span id="stepText">القسم 1 من 8</span>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="stepText">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </section>
+
+        <form id="clientForm" novalidate>
+          <div id="pages">
+            <section class="page active" data-step="0" data-page="welcome">
+              <div class="page-content">
+                <h2>ابدأ رحلتك الآن 🚀</h2>
+                <p class="page-desc">اضغط على زر البداية للإجابة على بعض الأسئلة البسيطة، وسأقوم بإعداد برنامج يناسبك بالكامل.</p>
+                <p class="page-desc">يرجى تعبئة البيانات المتاحة بدقة قدر الإمكان. إذا لم تكن متأكداً من أي معلومة، يمكنك تركها فارغة وسنراجعها معك أثناء المتابعة.</p>
+                <p class="hint">الحقول المطلوبة فقط مميزة بعلامة *، وباقي البيانات اختيارية لتحسين دقة البرنامج.</p>
+                <button type="button" id="startForm" class="primary-btn">ابدأ النموذج</button>
+              </div>
+            </section>
+
+            <section class="page" data-step="1" data-page="clientType">
+              <h2>من أنت وما هدفك؟</h2>
+              <p class="page-desc">اختر الفئة المناسبة لك، ثم حدد الهدف الأساسي الذي تريد تحقيقه.</p>
+              <fieldset class="choice-fieldset">
+                <legend class="sr-only">نوع العميل</legend>
+                <div class="type-grid">
+                  <label class="type-card"><input type="radio" name="clientType" value="gym" required><span>🏋️</span><strong>لاعب جيم</strong></label>
+                  <label class="type-card"><input type="radio" name="clientType" value="swimmer" required><span>🏊</span><strong>لاعب سباحة</strong></label>
+                  <label class="type-card"><input type="radio" name="clientType" value="athlete" required><span>⚽</span><strong>رياضي</strong></label>
+                  <label class="type-card"><input type="radio" name="clientType" value="normal" required><span>👤</span><strong>شخص عادي</strong></label>
+                </div>
+              </fieldset>
+              <h3 class="section-title">🎯 الهدف الأساسي</h3>
+              <fieldset class="choice-fieldset">
+                <legend class="sr-only">الهدف الأساسي</legend>
+                <div class="goal-grid">
+                  <label class="goal-card"><input type="radio" name="goal" value="lose" required><span class="goal-icon">🔥</span><strong>خسارة الدهون</strong><small>تقليل نسبة الدهون مع الحفاظ على العضلات.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="gain" required><span class="goal-icon">💪</span><strong>زيادة الكتلة العضلية</strong><small>بناء عضلات بطريقة صحية وآمنة.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="fitness" required><span class="goal-icon">🏃</span><strong>تحسين اللياقة</strong><small>رفع مستوى النشاط واللياقة البدنية.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="performance" required><span class="goal-icon">🏆</span><strong>تحسين الأداء الرياضي</strong><small>زيادة القوة والسرعة والتحمل.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="maintain" required><span class="goal-icon">⚖️</span><strong>تثبيت الوزن</strong><small>الحفاظ على الوزن مع تحسين جودة التغذية.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="health" required><span class="goal-icon">❤️</span><strong>تحسين الصحة العامة</strong><small>تنظيم الأكل والطاقة والعادات اليومية.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="competition" required><span class="goal-icon">🥇</span><strong>الاستعداد لبطولة</strong><small>تجهيز غذائي وتدريبي مناسب لفترة المنافسة.</small></label>
+                  <label class="goal-card"><input type="radio" name="goal" value="other" required><span class="goal-icon">✍️</span><strong>هدف آخر</strong><small>حدد هدفاً مختلفاً عن الاختيارات السابقة.</small></label>
+                </div>
+              </fieldset>
+              <div class="conditional-panel" id="otherGoalGroup" hidden>
+                <h3 class="section-title">تفاصيل إضافية</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="otherGoal">ما الهدف الذي ترغب في تحقيقه؟</label><input type="text" id="otherGoal" name="otherGoal" placeholder="يرجى توضيح الهدف المطلوب"></div>
+                </div>
+              </div>
+              <div class="form-group"><label for="goalWeight">الوزن المستهدف</label><input type="number" id="goalWeight" name="goalWeight" min="20" max="250" step="0.1" inputmode="decimal"></div>
+              <div class="navigation"><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page" data-step="2" data-page="personal">
+              <h2>البيانات الشخصية</h2>
+              <p class="page-desc">أدخل بياناتك الأساسية.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="fullName">الاسم الثلاثي *</label><input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="3"></div>
+                <div class="form-group"><label for="gender">الجنس *</label><select id="gender" name="gender" required><option value="">اختر</option><option>ذكر</option><option>أنثى</option></select></div>
+                <div class="form-group"><label for="age">العمر *</label><input type="number" id="age" name="age" min="8" max="90" inputmode="numeric" required></div>
+                <div class="form-group">
+                  <label>تاريخ الميلاد</label>
+                  <div class="date-grid" aria-label="تاريخ الميلاد">
+                    <input type="number" id="birthDay" name="birthDay" min="1" max="31" inputmode="numeric" placeholder="اليوم" aria-label="اليوم">
+                    <input type="number" id="birthMonth" name="birthMonth" min="1" max="12" inputmode="numeric" placeholder="الشهر" aria-label="الشهر">
+                    <input type="number" id="birthYear" name="birthYear" min="1930" max="2026" inputmode="numeric" placeholder="السنة" aria-label="السنة">
+                  </div>
+                  <small class="field-hint">مثال: 15 / 08 / 2000</small>
+                </div>
+                <div class="form-group"><label for="height">الطول (سم)</label><input type="number" id="height" name="height" min="80" max="240" inputmode="decimal"></div>
+                <div class="form-group"><label for="weight">الوزن (كجم)</label><input type="number" id="weight" name="weight" min="20" max="250" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="phone">رقم الهاتف *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+                <div class="form-group"><label for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" autocomplete="email"></div>
+              </div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page" data-step="3" data-page="sports" id="sportsPage">
+              <h2>🏆 البيانات الرياضية</h2>
+              <p class="page-desc">هذه البيانات تساعدني على إعداد برنامج يناسب مستواك.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="isAthlete">هل تمارس رياضة؟</label><select id="isAthlete" name="isAthlete"><option value="">اختر</option><option value="yes">نعم</option><option value="no">لا</option></select></div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="isAthlete:yes">
+                <h3 class="section-title">تفاصيل النشاط الرياضي</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="sportName">نوع الرياضة</label><input type="text" id="sportName" name="sportName" placeholder="مثال: سباحة - كرة قدم - جيم"></div>
+                  <div class="form-group"><label for="club">اسم النادي أو مكان التدريب</label><input type="text" id="club" name="club"></div>
+                  <div class="form-group"><label for="level">المستوى الحالي</label><select id="level" name="level"><option value="">اختر</option><option>مبتدئ</option><option>متوسط</option><option>متقدم</option><option>محترف</option></select></div>
+                  <div class="form-group"><label for="sessions">عدد الحصص أسبوعياً</label><input type="number" id="sessions" name="sessions" min="0" max="21" inputmode="numeric"></div>
+                  <div class="form-group"><label for="trainingTime">موعد التمرين المعتاد</label><input type="text" id="trainingTime" name="trainingTime" placeholder="مثال: صباحاً أو 7 مساءً"></div>
+                </div>
+              </div>
+              <div class="swimming-data" data-swimmer-only>
+                <h3 class="section-title">🏊 بيانات السباحة</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="swimStyle">نوع السباحة</label><select id="swimStyle" name="swimStyle"><option value="">اختر</option><option>Freestyle</option><option>Backstroke</option><option>Breaststroke</option><option>Butterfly</option><option>Medley</option></select></div>
+                  <div class="form-group"><label for="distance">المسافة</label><select id="distance" name="distance"><option value="">اختر</option><option>50 متر</option><option>100 متر</option><option>200 متر</option><option>400 متر</option><option>800 متر</option><option>1500 متر</option></select></div>
+                  <div class="form-group"><label for="bestTime">أفضل زمن</label><input type="text" id="bestTime" name="bestTime" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                  <div class="form-group"><label for="ageCategory">الفئة العمرية</label><input type="text" id="ageCategory" name="ageCategory" placeholder="مثال: تحت 14 سنة"></div>
+                </div>
+              </div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page" data-step="4" data-page="nutrition">
+              <h2>🥗 التغذية ونمط الحياة</h2>
+              <p class="page-desc">أخبرني عن عاداتك الغذائية وروتين يومك حتى أضع لك نظاماً يناسبك.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="dailyMeals">كم وجبة تتناول يومياً؟</label><input type="number" id="dailyMeals" name="dailyMeals" min="1" max="10" inputmode="numeric"></div>
+                <div class="form-group"><label for="breakfast">هل تتناول الإفطار؟</label><select id="breakfast" name="breakfast"><option value="">اختر</option><option>دائماً</option><option>أحياناً</option><option>نادراً</option><option>لا</option></select></div>
+                <div class="form-group"><label for="allergy">هل لديك حساسية من أطعمة معينة؟</label><input type="text" id="allergy" name="allergy" placeholder="يرجى التوضيح عند وجودها"></div>
+                <div class="form-group"><label for="dislikedFoods">هل يوجد أطعمة لا تحبها؟</label><input type="text" id="dislikedFoods" name="dislikedFoods"></div>
+                <div class="form-group"><label for="supplements">هل تتناول مكملات غذائية؟</label><select id="supplements" name="supplements"><option value="">اختر</option><option>نعم</option><option>لا</option></select></div>
+                <div class="form-group"><label for="sleepHours">عدد ساعات النوم</label><select id="sleepHours" name="sleepHours"><option value="">اختر</option><option>أقل من 5 ساعات</option><option>5 - 6 ساعات</option><option>7 - 8 ساعات</option><option>أكثر من 8 ساعات</option></select></div>
+                <div class="form-group"><label for="jobType">طبيعة العمل</label><select id="jobType" name="jobType"><option value="">اختر</option><option>طالب</option><option>مكتبي</option><option>نشاط متوسط</option><option>مجهود بدني</option></select></div>
+                <div class="form-group"><label for="smoking">هل تدخن؟</label><select id="smoking" name="smoking"><option value="">اختر</option><option>نعم</option><option>لا</option></select></div>
+                <div class="form-group"><label for="stress">مستوى التوتر</label><select id="stress" name="stress"><option value="">اختر</option><option>منخفض</option><option>متوسط</option><option>مرتفع</option></select></div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="supplements:نعم">
+                <h3 class="section-title">تفاصيل إضافية</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="supplementNames">يرجى كتابة أسماء المكملات</label><input type="text" id="supplementNames" name="supplementNames" placeholder="مثال: بروتين - كرياتين - فيتامينات"></div>
+                </div>
+              </div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page" data-step="5" data-page="health">
+              <h2>❤️ الحالة الصحية والقياسات</h2>
+              <p class="page-desc">هذه المعلومات تساعدني على تصميم برنامج آمن وأدق. إذا لم تكن أي معلومة متاحة حالياً، يمكنك ترك الحقل فارغاً.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="disease">هل تعاني من أي مرض مزمن؟</label><select id="disease" name="disease"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="injury">هل لديك إصابات سابقة؟</label><select id="injury" name="injury"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="surgery">هل أجريت عمليات جراحية؟</label><select id="surgery" name="surgery"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="medicine">هل تتناول أدوية باستمرار؟</label><select id="medicine" name="medicine"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="disease:نعم">
+                <h3 class="section-title">تفاصيل الحالة الصحية</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="diseaseName">يرجى توضيح الحالة الصحية</label><input type="text" id="diseaseName" name="diseaseName" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="injury:نعم">
+                <h3 class="section-title">تفاصيل الإصابة</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="injuryDetails">يرجى توضيح تفاصيل الإصابة</label><input type="text" id="injuryDetails" name="injuryDetails" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="surgery:نعم">
+                <h3 class="section-title">تفاصيل العملية</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="surgeryDetails">يرجى توضيح تفاصيل العملية</label><input type="text" id="surgeryDetails" name="surgeryDetails" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="medicine:نعم">
+                <h3 class="section-title">تفاصيل الدواء</h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="medicineName">يرجى كتابة اسم الدواء</label><input type="text" id="medicineName" name="medicineName" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <h3 class="section-title">📏 القياسات</h3>
+              <div class="form-grid">
+                <div class="form-group"><label for="neck">محيط الرقبة (سم)</label><input type="number" id="neck" name="neck" min="15" max="80" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="shoulder">محيط الكتف (سم)</label><input type="number" id="shoulder" name="shoulder" min="40" max="220" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="chest">محيط الصدر (سم)</label><input type="number" id="chest" name="chest" min="30" max="220" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="arm">محيط الذراع (سم)</label><input type="number" id="arm" name="arm" min="10" max="100" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="waist">محيط الخصر (سم)</label><input type="number" id="waist" name="waist" min="30" max="220" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="abdomen">محيط البطن (سم)</label><input type="number" id="abdomen" name="abdomen" min="30" max="220" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="thigh">محيط الفخذ (سم)</label><input type="number" id="thigh" name="thigh" min="20" max="140" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="calf">محيط السمانة (سم)</label><input type="number" id="calf" name="calf" min="15" max="80" step="0.1" inputmode="decimal"></div>
+                <div class="form-group"><label for="bodyFat">نسبة الدهون %</label><input type="number" id="bodyFat" name="bodyFat" min="1" max="80" step="0.1" inputmode="decimal"></div>
+              </div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page" data-step="6" data-page="photos">
+              <h2>📸 الصور والملاحظات</h2>
+              <p class="page-desc">رفع الصور اختياري، لكنه يساعد على تقييم الحالة بشكل أدق عند توفرها. يمكنك أيضاً إضافة أي ملاحظات مهمة في نهاية هذا القسم.</p>
+              <div class="upload-grid">
+                <div class="upload-card"><label for="frontPhoto">أمامي</label><input type="file" id="frontPhoto" name="frontPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="frontPhoto" aria-live="polite"></div></div>
+                <div class="upload-card"><label for="backPhoto">خلفي</label><input type="file" id="backPhoto" name="backPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="backPhoto" aria-live="polite"></div></div>
+                <div class="upload-card"><label for="rightPhoto">الجانب الأيمن</label><input type="file" id="rightPhoto" name="rightPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="rightPhoto" aria-live="polite"></div></div>
+                <div class="upload-card"><label for="leftPhoto">الجانب الأيسر</label><input type="file" id="leftPhoto" name="leftPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="leftPhoto" aria-live="polite"></div></div>
+              </div>
+              <p class="hint">الحد الأقصى لكل صورة 5MB. بعد إعادة فتح الصفحة قد تحتاج لاختيار الصور مرة أخرى لأسباب أمنية في المتصفح.</p>
+              <h3 class="section-title">📝 ملاحظات إضافية</h3>
+              <label class="sr-only" for="notes">ملاحظات إضافية</label>
+              <textarea id="notes" name="notes" rows="7" placeholder="أضف أي معلومات إضافية ترغب في توضيحها..."></textarea>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page" data-step="7" data-page="agreement">
+              <h2>✅ الإقرار</h2>
+              <p class="page-desc">أؤكد أن جميع البيانات التي أدخلتها صحيحة قدر الإمكان، وأوافق على استخدامها فقط لإعداد البرنامج الغذائي أو التدريبي ومتابعتي.</p>
+              <p class="page-desc">يتم الحفاظ على خصوصية بياناتي وعدم مشاركتها مع أي طرف آخر دون موافقتي.</p>
+              <label class="agree"><input type="checkbox" id="agree" name="agree" required> لقد قرأت وأوافق على الشروط وسياسة الخصوصية.</label>
+              <p class="hint">🔒 جميع الصور تُعامل بسرية تامة، ولا يتم نشرها أو استخدامها في أي مواد دعائية إلا بعد الحصول على موافقة كتابية منك.</p>
+              <div id="formMessage" class="form-message" role="alert" aria-live="assertive"></div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="submit" id="submitBtn" class="submit-btn">إرسال الطلب</button></div>
+            </section>
+
+            <section class="page system-page" data-page="loading" aria-live="polite">
+              <div class="status-card">
+                <div class="spinner" aria-hidden="true"></div>
+                <h2>جاري رفع البيانات</h2>
+                <p>يرجى عدم إغلاق الصفحة حتى تظهر رسالة النجاح.</p>
+              </div>
+            </section>
+
+            <section class="page system-page" data-page="success">
+              <div class="success">
+                <h1 aria-hidden="true">🎉</h1>
+                <h2>تم استلام بياناتك بنجاح</h2>
+                <p>شكراً لثقتك في Coach Mohamed Joda</p>
+                <h3 id="orderNumber">MJ-0000</h3>
+                <p>سيتم التواصل معك خلال أقل من 24 ساعة.</p>
+                <a class="button-link" href="https://wa.me/201069856507" target="_blank" rel="noopener"><span class="primary-btn">التواصل عبر واتساب</span></a>
+              </div>
+            </section>
+
+            <section class="page system-page" data-page="error">
+              <div class="status-card error-card">
+                <h2>حدث خطأ أثناء الإرسال</h2>
+                <p id="errorText">يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.</p>
+                <div class="navigation centered"><button type="button" id="retryBtn" class="primary-btn">المحاولة مرة أخرى</button></div>
+              </div>
+            </section>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=2.1.2" defer></script>
+  <script src="js/navigation.js?v=2.1.2" defer></script>
+  <script src="js/validation.js?v=2.1.2" defer></script>
+  <script src="js/upload.js?v=2.1.2" defer></script>
+  <script src="js/api.js?v=2.1.2" defer></script>
+  <script src="js/ui.js?v=2.1.2" defer></script>
+  <script src="js/app.js?v=2.1.2" defer></script>
+</body>
+</html>
