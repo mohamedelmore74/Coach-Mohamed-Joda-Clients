@@ -107,6 +107,8 @@
   border-radius: 50%;
   border: 1px solid rgba(212, 175, 55, .45);
   background: rgba(15, 15, 15, .82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: #d4af37;
   text-decoration: none;
   transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
