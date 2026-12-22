@@ -1191,3 +1191,6 @@ body.in-form .reg-note { display: none; }
 .hist { margin-top: 14px; border-inline-start: 2px solid rgba(212, 175, 55, .28); padding-inline-start: 14px; }
 .hist-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; color: #d8d0bd; }
 .hist-row span { color: #a99f88; }
+
+/* the coach's list: a client whose measurements are missing is marked, not hidden */
+.pill.miss { color: #f0b429; background: rgba(240, 180, 41, .12); border: 1px solid rgba(240, 180, 41, .4); }

@@ -288,6 +288,7 @@ function adminRoute_(name, args) {
     adminSavePeriod: function () { return adminSavePeriod(args[0], args[1], args[2]); },
     adminDeletePeriod: function () { return adminDeletePeriod(args[0], args[1], args[2]); },
     adminNewCode: function () { return adminNewCode(args[0], args[1]); },
+    adminShowCode: function () { return adminShowCode(args[0], args[1]); },
     adminSetStatus: function () { return adminSetStatus(args[0], args[1], args[2]); },
     adminAttachFile: function () { return adminAttachFile(args[0], args[1], args[2], args[3], args[4]); },
     adminRemoveFile: function () { return adminRemoveFile(args[0], args[1], args[2]); }
@@ -334,6 +335,8 @@ function adminList(token) {
       endDate: client.endDate || "",
       periods: mine.length,
       files: files.filter(function (row) { return row.clientId === client.clientId; }).length,
+      /* the coach cannot build a plan without the measurements, so the list says so */
+      incomplete: mine.length === 0 || !latest.weight || !latest.height,
       lastPeriod: latest.periodLabel || "",
       lastWeight: latest.weight || "",
       lastAccessAt: client.lastAccessAt || ""
@@ -592,6 +595,25 @@ function adminDeletePeriod(token, clientId, periodLabel) {
   if (!touched) throw new Error("مفيش فترة بالاسم ده.");
   adminLog_(who, "hide-period", found.client.clientId, label);
   return { ok: true, hidden: touched };
+}
+
+/**
+ * Show the client's current code, regenerated from the row rather than read
+ * from it: the sheet holds only a hash. One client per call, and the page
+ * shows it behind a tap that closes again — a list of codes is a leak.
+ */
+function adminShowCode(token, clientId) {
+  const who = adminActor_(token);
+  const found = adminRequireClient_(clientId);
+  const client = found.client;
+  const code = mjCodeForClient_({
+    fullName: client.name || "",
+    package: client.packageLabel || client.package || "",
+    phone: client.phone || "",
+    codeSuffix: client.codeSuffix || ""
+  });
+  adminLog_(who, "show-code", client.clientId, "عرض الكود");
+  return { ok: true, code: code };
 }
 
 function adminNewCode(token, clientId) {

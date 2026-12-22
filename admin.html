@@ -327,6 +327,7 @@ tr.on td{background:rgba(212,175,55,.07)}
         return Object.assign({}, c, {
           isMinor: c.isMinor === "true",
           periods: mine.length,
+          incomplete: mine.length === 0 || !latest.weight || !latest.height,
           files: store.files.filter(function (f) { return f.clientId === c.clientId; }).length,
           lastPeriod: latest.periodLabel || "",
           lastWeight: latest.weight || ""
@@ -363,6 +364,12 @@ tr.on td{background:rgba(212,175,55,.07)}
       var rec = store.records.filter(function (r) { return r.clientId === args[0] && r.periodLabel === args[1]; })[0];
       if (rec) rec.visible = "false";
       return { ok: true, hidden: 1 };
+    }
+    if (name === "adminShowCode") {
+      var who = store.clients.filter(function (c) { return c.clientId === args[0]; })[0] || {};
+      var pkgLetter = who.package === "توازن" ? "B" : who.package === "تحوّل" ? "C" : "A";
+      var tail = String(who.phone || "").replace(/[^0-9]/g, "").slice(-3) || "000";
+      return { ok: true, code: "YZ-" + pkgLetter + "-" + tail };
     }
     if (name === "adminNewCode") {
       store.log.push({ at: new Date().toISOString(), email: "demo", action: "new-code", clientId: args[0], detail: "كود جديد" });
@@ -434,7 +441,8 @@ tr.on td{background:rgba(212,175,55,.07)}
       var active = client.clientId === state.selected;
       return '<button class="row' + (active ? " on" : "") + '" data-id="' + esc(client.clientId) + '">' +
         '<div class="n"><span class="dot' + (client.status === "active" ? "" : " off") + '"></span>' + esc(client.name || client.clientId) +
-        '<span class="pill">' + esc(client.package || "—") + '</span></div>' +
+        '<span class="pill">' + esc(client.package || "—") + '</span>' +
+        (client.incomplete ? '<span class="pill miss">ناقص</span>' : '') + '</div>' +
         '<div class="m">' + esc(client.clientId) + (client.lastPeriod ? " · " + esc(client.lastPeriod) : " · مفيش قياسات") +
         (client.files ? " · " + client.files + " ملف" : "") + '</div></button>';
     }).join("") || '<div class="empty" style="padding:26px 14px">مفيش نتايج.</div>';
@@ -530,12 +538,17 @@ tr.on td{background:rgba(212,175,55,.07)}
       (client.isMinor ? '<span>قاصر · ' + esc(client.guardianName || "ولي الأمر مش مكتوب") + '</span>' : '') +
       (client.lastAccessAt ? '<span>آخر دخول: ' + esc(String(client.lastAccessAt).slice(0, 16).replace("T", " ")) + '</span>' : '') +
       '</div></div><div class="actions">' +
-      '<button class="btn gold" data-act="new-code">كود جديد</button>' +
+      '<button class="btn gold" data-act="show-code">اعرض الكود</button>' +
       '<button class="btn ' + (client.status === "active" ? "danger" : "") + '" data-act="toggle-status">' +
       (client.status === "active" ? "أوقف الكود" : "رجّع الكود") + '</button>' +
       '</div></div>';
 
     html += '<div id="codepanel"></div>';
+
+    /* الحالة: the coach's own note about the client. It never leaves this page. */
+    html += '<h2 class="s">الحالة <span class="e">status — coach only</span></h2>' +
+      '<div class="f" style="margin-bottom:16px"><textarea data-field="statusLine" rows="3" placeholder="السن، بيعمل إيه، حالته في الوزن، والمشكلة اللي بتشتغلوا عليها.">' +
+      esc(client.statusLine || "") + '</textarea></div>';
 
     html += '<h2 class="s">بيانات العميل</h2><div class="grid" id="clientform">' +
       field("الاسم", "name", client.name) +
@@ -611,6 +624,29 @@ tr.on td{background:rgba(212,175,55,.07)}
     panel.querySelectorAll("[data-act]").forEach(function (button) {
       button.addEventListener("click", function () {
         var act = button.getAttribute("data-act");
+
+        if (act === "show-code") {
+          /* the code shows on this tap only: it is not in the list, and it is gone
+             as soon as he opens another client or reloads the page */
+          call("adminShowCode", client.clientId).then(function (result) {
+            document.getElementById("codepanel").innerHTML =
+              '<div class="codebox"><span>كود ' + esc(client.name || "") + ':</span><b>' + esc(result.code) +
+              '</b><button class="btn" data-act="copy-code">انسخ</button></div>' +
+              '<div class="note">الكود ده مايتكتبش في القايمة. اقفله بعد ما تبعته.</div>' +
+              '<div class="actions"><button class="btn ghost" data-act="hide-code">اخفيه</button>' +
+              '<a class="btn gold" target="_blank" rel="noopener" href="' +
+                esc(confirmHref_(client.phone, client.name, client.package, client.duration, result.code)) +
+                '">ابعته على واتساب</a></div>';
+            var copy = document.querySelector('[data-act="copy-code"]');
+            if (copy) copy.addEventListener("click", function () {
+              navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
+            });
+            var hide = document.querySelector('[data-act="hide-code"]');
+            if (hide) hide.addEventListener("click", function () {
+              document.getElementById("codepanel").innerHTML = "";
+            });
+          }).catch(function (e) { toast("فشل: " + (e.message || e), true); });
+        }
 
         if (act === "new-code") {
           if (!confirm("الكود القديم هيقف على طول. تعمل كود جديد لـ " + (client.name || "") + "؟")) return;
