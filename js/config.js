@@ -4,7 +4,7 @@
   VERSION: "2.0.0",
   // registration is closed until the Apps Script behind it is deployed
   SUBMISSIONS_OPEN: false,
-  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbySVUu0qC7i_j2tWIvGyUI6vGyZApd_RMkp309ayCub9eT2WkpeX4YwLqVW1nTs_sAr/exec",
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwrpShMOAfybCBbvfcrZXcquLs0BjZRYUNlLgF8oQ9osk3AyrA34t_do2YnXoEdayHpbA/exec",
   WHATSAPP: "201069856507",
   FACEBOOK: "https://www.facebook.com/profile.php?id=61589409436523",
   INSTAGRAM: "https://www.instagram.com/coach_mohamed_joda",
