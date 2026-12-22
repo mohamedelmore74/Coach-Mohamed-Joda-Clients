@@ -552,7 +552,10 @@
     { key: "visceral", label: "الدهون الحشوية", unit: "", good: -1, max: 2 }
   ];
 
-  function num(value) {
+  /* Named apart on purpose: a second function called num in this same scope
+     used to shadow the formatter above, and every card rendered with an empty
+     value because the two disagreed about what "missing" looks like. */
+  function numInbody(value) {
     var n = parseFloat(String(value == null ? "" : value).replace(",", "."));
     return isFinite(n) ? n : null;
   }
@@ -565,7 +568,7 @@
     if (!sec || !latestBox || !deltaBox) return;
 
     var rows = (periods || []).filter(function (p) {
-      return INBODY.some(function (m) { return num(p[m.key]) !== null; });
+      return INBODY.some(function (m) { return numInbody(p[m.key]) !== null; });
     });
     if (!rows.length) { sec.hidden = true; return; }
     sec.hidden = false;
@@ -574,7 +577,7 @@
     var before = rows[1] || null;
     latestBox.innerHTML = "";
     INBODY.forEach(function (m) {
-      var value = num(now[m.key]);
+      var value = numInbody(now[m.key]);
       if (value === null) return;
       var cell = document.createElement("div");
       cell.className = "inbody-cell";
@@ -591,8 +594,8 @@
     var guarded = false;
     if (before) {
       INBODY.forEach(function (m) {
-        var a = num(now[m.key]);
-        var b = num(before[m.key]);
+        var a = numInbody(now[m.key]);
+        var b = numInbody(before[m.key]);
         if (a === null || b === null) return;
         var diff = Math.round((a - b) * 10) / 10;
         if (!diff) return;

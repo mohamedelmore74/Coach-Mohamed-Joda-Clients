@@ -27,7 +27,8 @@
 .gnote a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4)}
 
 /* ---------- portal ---------- */
-.portal{padding-top:18px}
+.portal{padding-top:18px;padding-bottom:150px}
+@media (max-width:520px){.portal{padding-bottom:180px}}
 
 [hidden]{display:none!important}
 
