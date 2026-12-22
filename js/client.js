@@ -585,7 +585,17 @@
         parts.push(meta.label + " " + v + " سم");
       });
       measLine.hidden = parts.length === 0;
-      measLine.textContent = parts.length ? "القياسات اللي عليها التحليل: " + parts.join(" · ") : "";
+      measLine.textContent = "";
+      if (parts.length) {
+        measLine.appendChild(document.createTextNode("القياسات اللي عليها التحليل: "));
+        parts.forEach(function (part, i) {
+          if (i) measLine.appendChild(document.createTextNode("\u00A0\u00B7 "));
+          var it = document.createElement("span");
+          it.className = "meas-it";
+          it.textContent = part;
+          measLine.appendChild(it);
+        });
+      }
     }
 
     var moreNote = document.getElementById("inbodyMore");
