@@ -733,12 +733,12 @@
 
   function render(data) {
     renderPortrait(data);
-    renderInbodyNote(data);
     renderMeta(data);
     renderStatus(data);
     renderAgreed(data);
     renderHistory(data.periods || []);
     renderInbody(data.periods || []);
+    renderInbodyNote(data);
     var periods = data.periods || [];
     if (periods.length) {
       renderStats(periods, data.package || data.packageLabel || "");
