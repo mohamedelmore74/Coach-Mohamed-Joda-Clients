@@ -90,6 +90,8 @@ img {
   padding: 40px 0;
 }
 
+#clientForm { margin-top: 22px; }
+
 .card {
   overflow: hidden;
   padding: clamp(24px, 4vw, 46px);
@@ -792,7 +794,7 @@ textarea:focus,
 @media (max-width: 720px) {
   .container {
     width: min(100% - 18px, 620px);
-    padding: 12px 0;
+    padding: 12px 0 96px;
   }
 
   .card {
