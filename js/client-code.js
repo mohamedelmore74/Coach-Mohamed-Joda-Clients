@@ -210,11 +210,12 @@
     }
   }
 
-  function advance() {
+  function advance(target) {
+    var to = target || "who";
     if (window.MJApp && window.MJApp.show) {
-      window.MJApp.show("packages");
+      window.MJApp.show(to);
     } else if (window.MJApp && window.MJApp.showStep) {
-      window.MJApp.showStep(1);
+      window.MJApp.showStep(to === "who" ? 1 : 2);
     }
   }
 
@@ -223,7 +224,7 @@
 
     if (entry() === "new") {
       setReturning(false);
-      advance();
+      advance("who");
       return;
     }
 
@@ -234,11 +235,11 @@
         return;
       }
       if (verified) {
-        advance();
+        advance("packages");
         return;
       }
       verify().then(function (ok) {
-        if (ok) advance();
+        if (ok) advance("packages");
       });
       return;
     }
@@ -270,7 +271,7 @@
       setEntry("new");
       setReturning(false);
       showCodeBlock(false);
-      advance();
+      advance("who");
     });
   }
 
