@@ -108,13 +108,13 @@
     if (window.MJState) window.MJState.save();
   }
 
+  /* six characters, uppercase letters and digits, and never O, 0, I or 1 */
   function normalizeCode(value) {
-    return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[O0I1]/g, "").slice(0, 6);
   }
 
   function formatCode(value) {
-    var raw = normalizeCode(value);
-    return raw.length > 4 ? raw.slice(0, 4) + "-" + raw.slice(4) : raw;
+    return normalizeCode(value);
   }
 
   async function verify() {

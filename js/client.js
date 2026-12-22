@@ -536,7 +536,7 @@
     if (busy) return;
     var clean = normalize(code);
     if (clean.length !== 8) {
-      say("الكود 8 حروف. اتأكد إنك كتبته كله.", "warn");
+      say("الكود 6 حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
       return;
     }
     input.value = formatCode(clean);
