@@ -134,9 +134,8 @@
     if (data.minorNote) {
       pStamp.appendChild(el("div", "", data.minorNote));
     }
-    if (data.coachNote) {
-      pStamp.appendChild(el("div", "", "ملاحظة الكوتش: " + data.coachNote));
-    }
+    /* الحالة is the coach's private note ABOUT the client and is never shown here,
+       whatever the payload happens to carry. It lives on the coach page only. */
   }
 
   function renderStats(periods, packageName) {

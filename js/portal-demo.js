@@ -51,7 +51,6 @@ window.MJPortalDemo = (function () {
       endDate: "2026-12-31",
       isMinor: true,
       guardianName: "ولي أمر يازن",
-      coachNote: "شهر كويس. الوزن نزل 1.7 كجم والقياسات كلها اتحسنت من غير ما نضعف العضلات. الشهر الجاي هنثبّت النتيجة.",
       periods: [
         { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 52.4, height: 152, bodyFat: 19.5, muscle: 21.3, visceral: 4, water: 56.2, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
           advice: "الشغل الشهر ده كان على الإفطار والانتظام. مفيش يوم عدّى من غير إفطار، وده اللي فرق معانا في الطاقة طول اليوم.\n\nالسناك بعد المدرسة بقى ثابت: زبادي وفاكهة، بدل الشيبسي. وجبة الغدا زي ما هي بس الخبز قلّ نص رغيف.\n\nالتدريب 3 مرات في الأسبوع، وباقي الأيام مشي 20 دقيقة. ملحوظة: مانع العضلات رجعت 0.5 كجم، فالشهر الجاي هنزوّد البروتين شوية." },
@@ -76,7 +75,6 @@ window.MJPortalDemo = (function () {
       endDate: "2026-12-31",
       isMinor: true,
       guardianName: "ولي أمر ساجد",
-      coachNote: "ساجد صغير في السن، فإحنا مش بنجرّي على الوزن. بنثبّت الأكل الصحي والحركة، والنتيجة بتيجي لوحدها.",
       periods: [
         { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 22.8, height: 121, bodyFat: 17.2, muscle: 15.1, visceral: 2, water: 58.4, chest: 60, waist: 56, hips: 62, abdomen: 58, arm: 17, thigh: 32,
           advice: "الأسبوع الأول كان صعب شوية في الفطار، وبعدها بقى عادي. زوّدنا اللبن والجبن والبيض، وقللنا الحلويات لمرتين في الأسبوع.\n\nالحركة: سباحة مرتين + لعب في النادي. مفيش أي تمرين أثقال في السن ده." },
@@ -98,7 +96,6 @@ window.MJPortalDemo = (function () {
       endDate: "2026-12-31",
       isMinor: true,
       guardianName: "ولي أمر زينب",
-      coachNote: "3 شهور كاملة. نزلت 4.8 كجم والدهون 3.8% من غير ما العضلات تقل. آخر شهر هنشتغل على التثبيت.",
       periods: [
         { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 61.2, height: 163, bodyFat: 27.4, muscle: 24.6, visceral: 6, water: 52.8, chest: 90, waist: 74, hips: 96, abdomen: 82, arm: 28, thigh: 56,
           advice: "الشهر التالت والأخير في الباقة. الالتزام كان عالي جداً، 92% من الأيام.\n\nبنشتغل دلوقتي على تثبيت الوزن: سعرات أعلى شوية، ونفس عدد أيام التمرين. الهدف من الشهر الجاي إن الوزن يفضل ثابت مش ينزل." },
@@ -138,7 +135,6 @@ window.MJPortalDemo = (function () {
       endDate: client.endDate,
       isMinor: client.isMinor,
       guardianName: client.guardianName,
-      coachNote: client.coachNote,
       cover: COVER[client.package] || [],
       periods: client.periods,
       files: client.files,
