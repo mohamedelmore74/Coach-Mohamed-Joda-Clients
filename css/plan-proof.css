@@ -1,0 +1,180 @@
+/* ============================================================
+   Plan proof: the frame on the home page, and the full-size view
+   opened by tapping it. Nothing here is live yet.
+   ============================================================ */
+
+.plan-proof {
+  margin: 30px 0 8px;
+  text-align: center;
+}
+
+.pp-title {
+  font-size: clamp(1.05rem, 4.4vw, 1.35rem);
+  line-height: 1.6;
+  margin: 0 0 16px;
+  color: var(--gold2, #f7d774);
+}
+
+/* the phone frame itself is the button */
+.pp-frame {
+  position: relative;
+  display: block;
+  width: 238px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 34px;
+  border: 1px solid rgba(212, 175, 55, .42);
+  background: linear-gradient(180deg, rgba(28, 25, 20, .95), rgba(12, 12, 12, .95));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  text-decoration: none;
+  cursor: zoom-in;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.pp-frame:hover,
+.pp-frame:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(247, 215, 116, .8);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, .55);
+  outline: none;
+}
+
+.pp-notch {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(212, 175, 55, .35);
+  z-index: 2;
+}
+
+.pp-screen {
+  position: relative;
+  display: block;
+  margin-top: 10px;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+/* the top of the page, kept legible: the frame crops, it does not shrink */
+.pp-screen img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340%;
+  height: auto;
+  max-width: none;
+}
+
+.pp-chip {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  background: rgba(10, 10, 10, .82);
+  border: 1px solid rgba(212, 175, 55, .45);
+  color: #f0d78d;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(2px);
+}
+
+.pp-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #b9ab84;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pp-hint .ic {
+  font-size: 13px;
+}
+
+.pp-line {
+  margin: 14px 0 0;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: #bdbdbd;
+}
+
+/* ---------- the full-size view ---------- */
+
+.pp-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 6, 6, .96);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 54px 0 40px;
+}
+
+.pp-viewer[hidden] {
+  display: none;
+}
+
+.pp-viewer img {
+  display: block;
+  width: 1200px;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pp-viewer-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .92), rgba(0, 0, 0, .55));
+  z-index: 2;
+}
+
+.pp-viewer-note {
+  font-size: 12px;
+  color: #c9bd97;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.pp-close {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, .55);
+  background: rgba(20, 18, 12, .9);
+  color: #f0d78d;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.pp-locked {
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .pp-frame {
+    width: 250px;
+  }
+
+  .pp-viewer img {
+    width: 1000px;
+  }
+}
