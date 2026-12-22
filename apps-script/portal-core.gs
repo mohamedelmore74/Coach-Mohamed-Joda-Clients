@@ -1,0 +1,138 @@
+/**
+ * Portal core - the private-client-page rules, as pure functions.
+ *
+ * This file holds no Apps Script services on purpose: the backend (portal.gs)
+ * injects hashing, sheets and cache, and the Node test injects its own, so the
+ * exact rules that run in production are the ones under test.
+ *
+ * The one place to change what a client may see is PC.CLIENT_FIELDS /
+ * PC.RECORD_FIELDS / PC.FILE_FIELDS below. Anything not listed never leaves
+ * the server.
+ */
+
+var PC = {
+  ALPHABET: "ABCDEFGHJKMNPQRSTUVWXYZ23456789", // no I, L, O, 0, 1
+  LEN: 8,           // 8 chars from 31 symbols = ~39.6 bits (852,891,037,441 codes)
+  GROUP: 4,
+
+  // what one code prefix may fail before it is frozen for a while
+  MAX_ATTEMPTS: 5,
+  ATTEMPT_WINDOW_SEC: 900,
+  // ceiling on failed attempts across the whole site, to blunt spraying.
+  // Successful entries never count against it, so clients cannot lock each other out.
+  GLOBAL_MAX: 200,
+  GLOBAL_WINDOW_SEC: 3600,
+
+  // ---- visibility allowlist (change here only) ----
+  CLIENT_FIELDS: ["clientId", "name", "package", "packageLabel", "duration",
+    "startDate", "endDate", "isMinor", "guardianName", "coachNote", "cover"],
+  RECORD_FIELDS: ["periodLabel", "date", "weight", "height", "bodyFat", "muscle",
+    "visceral", "water", "chest", "waist", "hips", "abdomen", "arm", "thigh", "advice"],
+  FILE_FIELDS: ["id", "label", "kind", "date", "size"],
+  // never returned, whatever the sheet holds
+  NEVER: ["codeHash", "salt", "phone", "email", "internalNote", "revokedAt", "lastAccessAt"]
+};
+
+function pcNormalize(value) {
+  return String(value == null ? "" : value).toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function pcFormat(value) {
+  var raw = pcNormalize(value);
+  var out = [];
+  for (var i = 0; i < raw.length; i += PC.GROUP) out.push(raw.slice(i, i + PC.GROUP));
+  return out.join("-");
+}
+
+function pcIsValid(value) {
+  var raw = pcNormalize(value);
+  if (raw.length !== PC.LEN) return false;
+  for (var i = 0; i < raw.length; i++) {
+    if (PC.ALPHABET.indexOf(raw.charAt(i)) < 0) return false;
+  }
+  return true;
+}
+
+/** hashFn(text) -> hex string. Salt is per client and stored next to the hash. */
+function pcHash(hashFn, salt, code) {
+  return hashFn(String(salt || "") + "|" + pcNormalize(code));
+}
+
+/**
+ * Find the client that owns a code.
+ * status: "invalid" (bad shape), "unknown", "revoked", "ok".
+ * invalid and unknown are reported the same way to the browser.
+ */
+function pcResolve(store, rawCode, hashFn) {
+  var code = pcNormalize(rawCode);
+  if (!pcIsValid(code)) return { status: "invalid" };
+
+  var clients = (store && store.clients) || [];
+  for (var i = 0; i < clients.length; i++) {
+    var client = clients[i];
+    if (!client || !client.codeHash || !client.salt) continue;
+    if (pcHash(hashFn, client.salt, code) !== String(client.codeHash)) continue;
+    if (String(client.status || "").toLowerCase() !== "active") {
+      return { status: "revoked", client: null };
+    }
+    return { status: "ok", client: client };
+  }
+  return { status: "unknown" };
+}
+
+function pcPick(source, fields) {
+  var out = {};
+  for (var i = 0; i < fields.length; i++) {
+    var key = fields[i];
+    if (PC.NEVER.indexOf(key) >= 0) continue;
+    var value = source ? source[key] : undefined;
+    if (value === undefined || value === null || value === "") continue;
+    out[key] = value;
+  }
+  return out;
+}
+
+/**
+ * Build exactly what the browser gets for one client: their own record only,
+ * filtered through the allowlist. Nothing else from the store is read.
+ */
+function pcPayload(store, client) {
+  var id = String(client.clientId);
+
+  var records = ((store && store.records) || [])
+    .filter(function (row) {
+      return String(row.clientId) === id && String(row.visible) !== "false";
+    })
+    .map(function (row) { return pcPick(row, PC.RECORD_FIELDS); })
+    .sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+
+  var files = ((store && store.files) || [])
+    .filter(function (row) {
+      return String(row.clientId) === id && String(row.visible) !== "false";
+    })
+    .map(function (row) { return pcPick(row, PC.FILE_FIELDS); });
+
+  var payload = pcPick(client, PC.CLIENT_FIELDS);
+  payload.clientId = id;
+  payload.periods = records;
+  payload.files = files;
+  return payload;
+}
+
+/**
+ * Attempt limiter on a tiny cache interface:
+ * cache.get(key) / cache.put(key, value, ttlSeconds).
+ */
+function pcRateLimit(cache, key, limit, windowSec) {
+  var used = Number(cache.get(key) || 0);
+  if (used >= limit) return { allowed: false, used: used };
+  cache.put(key, String(used + 1), windowSec);
+  return { allowed: true, used: used + 1 };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    PC: PC, pcNormalize: pcNormalize, pcFormat: pcFormat, pcIsValid: pcIsValid,
+    pcHash: pcHash, pcResolve: pcResolve, pcPayload: pcPayload, pcRateLimit: pcRateLimit
+  };
+}
