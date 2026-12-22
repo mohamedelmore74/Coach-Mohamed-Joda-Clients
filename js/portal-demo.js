@@ -43,14 +43,14 @@ window.MJPortalDemo = (function () {
     {
       code: "MJ4K-7Q2X",
       clientId: "C-0001",
-      name: "يازن",
+      name: "يزن مصطفى يونس",
       package: "انطلاقة",
       packageLabel: "انطلاقة",
       duration: "شهر",
       startDate: "2026-12-01",
       endDate: "2026-12-31",
       isMinor: true,
-      guardianName: "ولي أمر يازن",
+      guardianName: "ولي أمر يزن",
       periods: [
         { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 52.4, height: 152, bodyFat: 19.5, muscle: 21.3, visceral: 4, water: 56.2, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
           advice: "الشغل الشهر ده كان على الإفطار والانتظام. مفيش يوم عدّى من غير إفطار، وده اللي فرق معانا في الطاقة طول اليوم.\n\nالسناك بعد المدرسة بقى ثابت: زبادي وفاكهة، بدل الشيبسي. وجبة الغدا زي ما هي بس الخبز قلّ نص رغيف.\n\nالتدريب 3 مرات في الأسبوع، وباقي الأيام مشي 20 دقيقة. ملحوظة: مانع العضلات رجعت 0.5 كجم، فالشهر الجاي هنزوّد البروتين شوية." },
