@@ -1,3 +1,7 @@
+// NOT THE DEPLOYED VERSION. This copy is behind the live line (no codeSuffix / derived-code
+// path) and must never be deployed as-is: doing that on 22 Dec took every client code down.
+// The intake-profile change is in docs-intake-profile-patch.md, to be applied to the live
+// version 5 copies, not to this file.
 /**
  * Client portal backend: one long code per client, private page, private files.
  *
