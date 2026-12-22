@@ -10,7 +10,7 @@
   "use strict";
 
   var PLAYLIST = [
-    "assets/audio/mj-ambient.mp3",
+    "assets/audio/mj-ambient-lite.mp3",
     "assets/audio/calm-pad.mp3",
     "assets/audio/satie-gymnopedie3.mp3",
     "assets/audio/chopin-nocturne.mp3"
@@ -64,6 +64,11 @@
     try { return window.localStorage.getItem(KEY) === "on"; } catch (error) { return false; }
   }
 
+  function starting(on) {
+    button.classList.toggle("starting", !!on);
+    if (on) button.setAttribute("aria-label", "جاري تشغيل الموسيقى");
+  }
+
   function paint(on) {
     button.classList.toggle("on", on);
     button.setAttribute("aria-pressed", on ? "true" : "false");
@@ -115,13 +120,17 @@
     }, FADE_STEP);
   }
 
-  function startTrack(el, at, onFail) {
-    el.src = PLAYLIST[at];
-    el.loop = false;
-    el.volume = 0;
+  function startTrack(el, at, onFail, instant) {
+    if (el.getAttribute("src") !== PLAYLIST[at]) {
+      el.src = PLAYLIST[at];
+      el.loop = false;
+      el.volume = 0;
+    }
+    el.preload = "auto";
     var attempt = el.play();
     if (attempt && attempt.catch) attempt.catch(onFail);
-    rise(el);
+    // the first track is already in memory, so it comes up at full level with no wait
+    if (instant) { try { el.volume = LEVEL; } catch (error) { /* ignored */ } } else { rise(el); }
   }
 
   function advance() {
@@ -157,6 +166,9 @@
 
   setInterval(watch, 400);
 
+  current.addEventListener("playing", function () { starting(false); });
+  next.addEventListener("playing", function () { starting(false); });
+
   current.addEventListener("error", function () {
     // the first track failing means nothing can play at all
     if (!playing) return;
@@ -169,12 +181,13 @@
       playing = true;
       paint(true);
       remember(true);
+      starting(true);
       if (!current.getAttribute("src")) {
-        startTrack(current, index, function () { fail(); });
+        startTrack(current, index, function () { fail(); }, true);
       } else {
         var attempt = current.play();
         if (attempt && attempt.catch) attempt.catch(function () { fail(); });
-        rise(current);
+        try { current.volume = LEVEL; } catch (error) { /* ignored */ }
       }
     } else {
       playing = false;
@@ -199,14 +212,15 @@
     playing = true;
     paint(true);
     remember(true);
+    starting(true);
     if (!current.getAttribute("src")) {
-      startTrack(current, index, function () { autoTried = false; playing = false; paint(false); });
+      startTrack(current, index, function () { autoTried = false; playing = false; paint(false); starting(false); }, true);
     } else {
       var attempt = current.play();
       if (attempt && attempt.catch) {
         attempt.catch(function () { autoTried = false; playing = false; paint(false); });
       }
-      rise(current);
+      try { current.volume = LEVEL; } catch (error) { /* ignored */ }
     }
     setTimeout(function () { if (playing) detachGestures(); }, 1200);
   }
@@ -232,10 +246,14 @@
     document.body.appendChild(button);
     paint(false);
     if (storedValue() !== "off") attachGestures();
+    // the first track rides along with the page so a tap has nothing to wait for
+    current.preload = "auto";
+    current.src = PLAYLIST[index];
+    try { current.load(); } catch (error) { /* the tap will retry */ }
     if (wanted()) {
       playing = true;
       paint(true);
-      startTrack(current, index, function () { paint(false); playing = false; });
+      startTrack(current, index, function () { paint(false); playing = false; }, true);
     }
   }
 

@@ -78,3 +78,17 @@
   text-align: center;
 }
 .music-credit a { color: #9a927e; }
+
+/* while the first track is still coming in, the button says so instead of looking dead */
+.music-btn.starting { opacity: 0.75; }
+.music-btn.starting::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid rgba(212, 175, 55, 0.35);
+  border-top-color: var(--gold, #d4af37);
+  animation: music-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+@keyframes music-spin { to { transform: rotate(360deg); } }
