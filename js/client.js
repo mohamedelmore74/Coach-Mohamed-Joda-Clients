@@ -468,13 +468,7 @@
   }
 
   function renderStatus(data) {
-    var box = document.getElementById("statusSec");
-    var line = document.getElementById("statusLine");
-    var text = String(data.statusLine || data.coachNote || "").trim();
-    if (box && line) {
-      box.hidden = !text;
-      line.textContent = text;
-    }
+    /* deliberately nothing about the client himself: no assessment, no third-person note */
     var pay = document.getElementById("payState");
     if (pay) {
       var parts = [];

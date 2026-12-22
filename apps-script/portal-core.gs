@@ -24,14 +24,19 @@ var PC = {
   GLOBAL_WINDOW_SEC: 3600,
 
   // ---- visibility allowlist (change here only) ----
+  /* What a client may see about himself. الحالة (coachNote / statusLine) is the
+     coach's private note ABOUT the client and is never in this list: the client
+     would read it, and it can say things about him in the third person that he
+     and his family must never see. It lives on the coach page only. */
   CLIENT_FIELDS: ["clientId", "name", "package", "packageLabel", "duration",
-    "startDate", "endDate", "isMinor", "guardianName", "coachNote", "cover",
-    "statusLine", "agreedList", "paymentStatus", "paidUntil"],
+    "startDate", "endDate", "isMinor", "guardianName", "cover",
+    "agreedList", "paymentStatus", "paidUntil"],
   RECORD_FIELDS: ["periodLabel", "date", "weight", "height", "bodyFat", "muscle",
     "visceral", "water", "chest", "waist", "hips", "abdomen", "arm", "thigh", "advice"],
   FILE_FIELDS: ["id", "label", "kind", "date", "size"],
   // never returned, whatever the sheet holds
-  NEVER: ["codeHash", "salt", "phone", "email", "internalNote", "revokedAt", "lastAccessAt"]
+  NEVER: ["codeHash", "salt", "phone", "email", "internalNote", "revokedAt", "lastAccessAt",
+    "coachNote", "statusLine"]
 };
 
 function pcNormalize(value) {
