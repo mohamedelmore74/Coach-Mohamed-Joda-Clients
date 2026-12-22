@@ -10,5 +10,5 @@
    No entry and no file means no photo, and the page shows no frame.
    ============================================================ */
 window.MJClientPhotos = {
-  "C-0003": "photos/c-0003.jpg"
+  "C-0003": "photos/c-0003.png"
 };

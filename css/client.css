@@ -372,34 +372,33 @@ table.cmp td.r { color: #bdbdbd; }
 
 /* ---------- the client's photo ---------- */
 
-/* The photo arrives as a cut-out on pure black, and the page is black, so the
-   figure sits straight on the page: mix-blend-mode screen drops the black to
-   nothing, and the gold is the site's own gold — a soft glow behind him and a
-   thin open arc over the head. No box, no frame around a rectangle. */
+/* The photo is a real cut-out with a transparent background, so the figure sits
+   straight on the page: no box, no frame around a rectangle. The gold is the
+   site's own gold — a soft glow behind him and a thin open arc over the head. */
 .portrait{
   position:relative;
-  width:min(74%,300px);
-  margin:16px auto 4px;
+  width:min(70%,254px);
+  margin:14px auto 0;
   isolation:isolate;
 }
 .portrait[hidden]{display:none}
 .portrait::before{
   content:"";
   position:absolute;
-  left:50%;top:36%;
-  width:120%;aspect-ratio:1;
+  left:50%;top:46%;
+  width:128%;aspect-ratio:1;
   transform:translate(-50%,-50%);
   border-radius:50%;
-  background:radial-gradient(circle,rgba(212,175,55,.22) 0%,rgba(212,175,55,.08) 44%,rgba(212,175,55,0) 72%);
+  background:radial-gradient(circle,rgba(212,175,55,.24) 0%,rgba(212,175,55,.09) 44%,rgba(212,175,55,0) 72%);
   z-index:-1;
 }
 .portrait-arc{
   position:absolute;
-  left:50%;top:24%;
-  width:86%;aspect-ratio:1;
+  left:50%;top:27%;
+  width:78%;aspect-ratio:1;
   transform:translate(-50%,-50%);
   border-radius:50%;
-  border:1px solid rgba(212,175,55,.42);
+  border:1px solid rgba(212,175,55,.45);
   border-bottom-color:rgba(212,175,55,0);
   border-left-color:rgba(212,175,55,0);
   z-index:-1;
@@ -407,9 +406,8 @@ table.cmp td.r { color: #bdbdbd; }
 .portrait-img{
   display:block;
   width:100%;height:auto;
-  mix-blend-mode:screen;
-  filter:drop-shadow(0 18px 32px rgba(0,0,0,.6));
+  filter:drop-shadow(0 16px 28px rgba(0,0,0,.55));
 }
 @media (max-width:520px){
-  .portrait{width:min(78%,280px);margin:12px auto 2px}
+  .portrait{width:min(74%,236px);margin:12px auto 0}
 }
