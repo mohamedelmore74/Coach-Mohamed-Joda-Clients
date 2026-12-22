@@ -1155,7 +1155,8 @@ body.in-system .hero .rating,
 body.in-system .hero .subtitle,
 body.in-system .hero .subtitle2 { display: none; }
 body.in-system .hero .legallinks { margin-top: 0; }
-body.in-system .hero > *:not(.legallinks):not(.music-credit) { display: none; }
+body.in-system .hero > *:not(.legallinks) { display: none; }
+body.in-system .music-credit { order: 3; }
 body.in-system .hero::before { display: none; }
 body.in-system .hero { border-top: 1px solid var(--line); margin-top: 22px; }
 

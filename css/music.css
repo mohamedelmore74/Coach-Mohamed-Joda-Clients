@@ -64,3 +64,17 @@
   text-decoration: none;
   border-bottom: 1px solid rgba(185, 168, 106, .35);
 }
+
+
+/* the credit sits alone at the very bottom, under the links, and stays quiet */
+.music-credit {
+  margin: 22px auto 0;
+  padding-top: 12px;
+  max-width: 860px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  line-height: 1.9;
+  color: #7d7768;
+  text-align: center;
+}
+.music-credit a { color: #9a927e; }

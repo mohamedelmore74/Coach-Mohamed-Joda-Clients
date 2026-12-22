@@ -49,6 +49,13 @@
     '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>' +
     '<span class="music-slash" aria-hidden="true"></span>';
 
+  var userPaused = false;
+  var autoTried = false;
+
+  function storedValue() {
+    try { return window.localStorage.getItem(KEY); } catch (error) { return null; }
+  }
+
   function remember(on) {
     try { window.localStorage.setItem(KEY, on ? "on" : "off"); } catch (error) { /* private mode */ }
   }
@@ -158,6 +165,7 @@
       }
     } else {
       playing = false;
+      userPaused = true;
       paint(false);
       remember(false);
       fade(current, null);
@@ -167,9 +175,50 @@
     }
   });
 
+  /* Browsers block sound before a real gesture, so the first tap, key or scroll starts it once.
+     If the gesture is not enough (or the track fails), the listeners stay for the next one. */
+  var GESTURES = ["pointerdown", "touchstart", "keydown", "scroll", "wheel"];
+
+  function tryAutoStart() {
+    if (dead || playing || userPaused || autoTried) return;
+    if (storedValue() === "off") { detachGestures(); return; }
+    autoTried = true;
+    playing = true;
+    paint(true);
+    remember(true);
+    if (!current.getAttribute("src")) {
+      startTrack(current, index, function () { autoTried = false; playing = false; paint(false); });
+    } else {
+      var attempt = current.play();
+      if (attempt && attempt.catch) {
+        attempt.catch(function () { autoTried = false; playing = false; paint(false); });
+      }
+      fade(current, null);
+    }
+    setTimeout(function () { if (playing) detachGestures(); }, 1200);
+  }
+
+  function onGesture(event) {
+    if (button.contains(event.target)) { detachGestures(); return; }
+    tryAutoStart();
+  }
+
+  function attachGestures() {
+    GESTURES.forEach(function (name) {
+      window.addEventListener(name, onGesture, { passive: true });
+    });
+  }
+
+  function detachGestures() {
+    GESTURES.forEach(function (name) {
+      window.removeEventListener(name, onGesture, { passive: true });
+    });
+  }
+
   function mount() {
     document.body.appendChild(button);
     paint(false);
+    if (storedValue() !== "off") attachGestures();
     if (wanted()) {
       playing = true;
       paint(true);
