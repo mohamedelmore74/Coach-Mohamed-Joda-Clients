@@ -521,11 +521,94 @@
     });
   }
 
+  /* ---------- InBody: the latest reading, and the change since the one before ----------
+     Numbers only, and a quiet note when a jump is bigger than the device can
+     honestly produce in the interval — that is a measurement artefact, not progress. */
+  var INBODY = [
+    { key: "weight", label: "الوزن", unit: "كجم", good: 0, max: 3 },
+    { key: "muscle", label: "كتلة العضلات", unit: "كجم", good: 1, max: 2 },
+    { key: "bodyFat", label: "نسبة الدهون", unit: "%", good: -1, max: 4 },
+    { key: "water", label: "مية الجسم", unit: "%", good: 1, max: 4 },
+    { key: "visceral", label: "الدهون الحشوية", unit: "", good: -1, max: 2 }
+  ];
+
+  function num(value) {
+    var n = parseFloat(String(value == null ? "" : value).replace(",", "."));
+    return isFinite(n) ? n : null;
+  }
+
+  function renderInbody(periods) {
+    var sec = document.getElementById("inbodySec");
+    var latestBox = document.getElementById("inbodyLatest");
+    var deltaBox = document.getElementById("inbodyDelta");
+    var note = document.getElementById("inbodyNote");
+    if (!sec || !latestBox || !deltaBox) return;
+
+    var rows = (periods || []).filter(function (p) {
+      return INBODY.some(function (m) { return num(p[m.key]) !== null; });
+    });
+    if (!rows.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+
+    var now = rows[0];
+    var before = rows[1] || null;
+    latestBox.innerHTML = "";
+    INBODY.forEach(function (m) {
+      var value = num(now[m.key]);
+      if (value === null) return;
+      var cell = document.createElement("div");
+      cell.className = "inbody-cell";
+      var label = document.createElement("span");
+      label.textContent = m.label;
+      var big = document.createElement("b");
+      big.textContent = value + (m.unit ? " " + m.unit : "");
+      cell.appendChild(label);
+      cell.appendChild(big);
+      latestBox.appendChild(cell);
+    });
+
+    deltaBox.innerHTML = "";
+    var guarded = false;
+    if (before) {
+      INBODY.forEach(function (m) {
+        var a = num(now[m.key]);
+        var b = num(before[m.key]);
+        if (a === null || b === null) return;
+        var diff = Math.round((a - b) * 10) / 10;
+        if (!diff) return;
+        var row = document.createElement("div");
+        row.className = "inbody-row" + (Math.abs(diff) > m.max ? " odd" : "");
+        var name = document.createElement("span");
+        name.textContent = m.label;
+        var change = document.createElement("b");
+        var up = diff > 0;
+        var good = m.good === 0 ? "" : ((up && m.good > 0) || (!up && m.good < 0)) ? " good" : " bad";
+        change.className = "delta" + good;
+        change.textContent = (up ? "▲ " : "▼ ") + Math.abs(diff) + (m.unit ? " " + m.unit : "");
+        row.appendChild(name);
+        row.appendChild(change);
+        deltaBox.appendChild(row);
+        if (Math.abs(diff) > m.max) guarded = true;
+      });
+      var since = document.createElement("p");
+      since.className = "secnote";
+      since.textContent = "المقارنة بقياس " + (before.periodLabel || before.date || "");
+      deltaBox.appendChild(since);
+    }
+    if (note) {
+      note.hidden = !guarded;
+      note.textContent = guarded
+        ? "في رقم اتغير أكتر من المعتاد في المدة دي — غالبًا فرق في جهاز القياس أو في وقت القياس، مش تغيير حقيقي. القياس الجاي هو اللي هيوضح."
+        : "";
+    }
+  }
+
   function render(data) {
     renderMeta(data);
     renderStatus(data);
     renderAgreed(data);
     renderHistory(data.periods || []);
+    renderInbody(data.periods || []);
     var periods = data.periods || [];
     if (periods.length) {
       renderStats(periods, data.package || data.packageLabel || "");
