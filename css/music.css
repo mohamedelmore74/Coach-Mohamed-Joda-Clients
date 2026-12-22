@@ -92,3 +92,28 @@
   pointer-events: none;
 }
 @keyframes music-spin { to { transform: rotate(360deg); } }
+
+/* the way home, next to the music control, same size and quiet */
+.home-fab {
+  position: fixed;
+  right: 66px;
+  bottom: 14px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, .45);
+  background: rgba(15, 15, 15, .82);
+  color: #d4af37;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.home-fab:hover, .home-fab:focus-visible { border-color: #f7d774; color: #f7d774; }
+.home-fab:active { transform: scale(.94); }
+.home-fab svg { display: block; }
+@media (max-width: 520px) {
+  .home-fab { right: 64px; bottom: 12px; width: 42px; height: 42px; }
+}
