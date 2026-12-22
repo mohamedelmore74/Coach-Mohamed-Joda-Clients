@@ -184,6 +184,7 @@
       if (delta) card.appendChild(delta);
       statsBox.appendChild(card);
     });
+    statsBox.hidden = statsBox.children.length === 0;
 
     measBox.innerHTML = "";
     MEAS.forEach(function (meta) {
@@ -203,6 +204,7 @@
       }
       measBox.appendChild(chip);
     });
+    measBox.hidden = measBox.children.length === 0;
 
     var bits = [];
     if (now.periodLabel) bits.push("آخر قياس: " + now.periodLabel);
@@ -380,8 +382,14 @@
 
     var headline = [];
     function add(meta, unit, dec) {
-      var from = Number(first[meta.key]);
-      var to = Number(now[meta.key]);
+      // an empty cell is missing, not zero
+      function strict(value) {
+        if (value === "" || value === null || value === undefined) return NaN;
+        var parsed = Number(value);
+        return isNaN(parsed) ? NaN : parsed;
+      }
+      var from = strict(first[meta.key]);
+      var to = strict(now[meta.key]);
       if (isNaN(from) || isNaN(to)) return;
       var diff = to - from;
       var word = READING[meta.key] || READING.weight;
