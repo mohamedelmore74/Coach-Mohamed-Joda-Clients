@@ -34,6 +34,7 @@
     pages.forEach((item) => item.classList.toggle("active", item === page));
     const step = Number(page.dataset.step);
     document.body.classList.toggle("in-form", Number.isInteger(step));
+    document.body.classList.toggle("in-system", page.classList.contains("system-page"));
     if (Number.isInteger(step)) {
       currentPage = page;
       const list = flowPages();
@@ -42,6 +43,11 @@
       window.MJUI.setProgress(index, list.length);
     } else {
       document.querySelector(".progress-section").hidden = true;
+      if (page.classList.contains("system-page")) {
+        var sc = document.scrollingElement || document.documentElement;
+        if (sc) sc.scrollTop = 0;
+        window.scrollTo(0, 0);
+      }
     }
     window.MJUI.clearMessage();
 

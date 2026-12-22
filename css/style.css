@@ -1137,3 +1137,22 @@ h3.section-title + .ehl { margin-top: 4px; }
 .portallink{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#b8a05a;text-decoration:none;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:2px;margin:10px auto 0;display:inline-flex}
 .portallink:hover{color:#e8c96a;border-color:#d4af37}
 .portallink i{font-size:12px}
+
+
+/* system pages (closed / success / error / loading): the answer first, links and credit below */
+body.in-system .card { display: flex; flex-direction: column; }
+body.in-system main#app { order: 1; }
+body.in-system .hero { order: 2; padding: 18px 0 6px; }
+body.in-system .hero .logo,
+body.in-system .hero .logo-portrait,
+body.in-system .hero h1,
+body.in-system .hero .highlights,
+body.in-system .hero .welcome-box,
+body.in-system .hero .features,
+body.in-system .hero .hero-buttons,
+body.in-system .hero .social-links,
+body.in-system .hero .rating,
+body.in-system .hero .subtitle,
+body.in-system .hero .subtitle2 { display: none; }
+body.in-system .hero .legallinks { margin-top: 0; }
+body.in-system .system-page { min-height: auto; }
