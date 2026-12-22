@@ -62,6 +62,95 @@
     { key: "shoulder", label: "الكتف" }
   ];
 
+  /* ---------- the rest of the record ----------
+     Everything the client wrote on the intake form, shown from the payload and
+     only from it. A field that is empty in the row is not drawn at all. */
+  var PROFILE_ROWS = [
+    { key: "goal", label: "الهدف الأساسي" },
+    { key: "targetWeight", label: "الوزن المستهدف", unit: "كجم" },
+    { key: "mealsPerDay", label: "عدد الوجبات يوميًا" },
+    { key: "breakfast", label: "هل يتناول الإفطار" },
+    { key: "foodAllergy", label: "حساسية من أطعمة" },
+    { key: "dislikedFoods", label: "أطعمة لا يفضلها" },
+    { key: "supplements", label: "مكملات" },
+    { key: "sleepHours", label: "عدد ساعات النوم" },
+    { key: "swimType", label: "نوع السباحة" },
+    { key: "swimDistance", label: "المسافة" }
+  ];
+
+  var PROFILE_MEAS = [
+    { key: "neck", label: "الرقبة" },
+    { key: "chest", label: "الصدر" },
+    { key: "arm", label: "الذراع" },
+    { key: "waist", label: "الخصر" }
+  ];
+
+  /* a bare number in the record gets its unit; anything else is shown as written */
+  function profileValue(row, value) {
+    var text = String(value == null ? "" : value).trim();
+    if (!text) return "";
+    text = text.replace(/\s+-\s+/g, "–");
+    if (row.unit && /^[0-9]+([.][0-9]+)?$/.test(text)) text += " " + row.unit;
+    return text;
+  }
+
+  function renderProfile(data) {
+    var host = document.getElementById("profile");
+    if (!host) return;
+    host.innerHTML = "";
+    host.hidden = true;
+    var p = data && data.profile;
+    if (!p) return;
+
+    PROFILE_ROWS.forEach(function (row) {
+      var text = profileValue(row, p[row.key]);
+      if (!text) return;
+      var line = document.createElement("div");
+      line.className = "prow";
+      var lab = document.createElement("span");
+      lab.textContent = row.label;
+      var val = document.createElement("b");
+      val.textContent = text;
+      line.appendChild(lab);
+      line.appendChild(val);
+      host.appendChild(line);
+    });
+
+    if (!host.children.length) return;
+    host.hidden = false;
+  }
+
+  /* the measurements the record holds, so a chip appears for each one it has,
+     and never twice for the same measurement */
+  function profileMeasureChips(data, now) {
+    var p = (data && data.profile) || {};
+    var have = {};
+    MEAS.forEach(function (meta) {
+      if (num(now[meta.key], 1) !== "") have[meta.key] = true;
+    });
+
+    function add(label, value, unit) {
+      var chip = el("span", "m");
+      chip.appendChild(document.createTextNode(label + " "));
+      chip.appendChild(el("b", "", value));
+      if (unit) chip.appendChild(document.createTextNode(" " + unit));
+      measBox.appendChild(chip);
+    }
+
+    var height = num(now.height, 0) !== "" ? num(now.height, 0) : String(p.height == null ? "" : p.height).trim();
+    if (height) add("الطول", height, "سم");
+    var age = String(p.age == null ? "" : p.age).trim();
+    if (age) add("العمر", age, "");
+
+    PROFILE_MEAS.forEach(function (meta) {
+      if (have[meta.key]) return;
+      var value = String(p[meta.key] == null ? "" : p[meta.key]).trim();
+      if (!value) return;
+      add(meta.label, value, "سم");
+    });
+    measBox.hidden = measBox.children.length === 0;
+  }
+
   var currentCode = "";
   var busy = false;
 
@@ -238,7 +327,7 @@
        whatever the payload happens to carry. It lives on the coach page only. */
   }
 
-  function renderStats(periods, packageName) {
+  function renderStats(periods, packageName, data) {
     var now = periods[0] || {};
     var before = periods[1] || null;
     var compareOpen = !window.MJPackages || window.MJPackages.has("portal.compare", packageName);
@@ -293,6 +382,8 @@
       measBox.appendChild(chip);
     });
     measBox.hidden = measBox.children.length === 0;
+
+    profileMeasureChips(data, now);
 
     var bits = [];
     if (now.periodLabel) bits.push("آخر قياس: " + now.periodLabel);
@@ -686,9 +777,10 @@
     renderHistory(data.periods || []);
     renderInbody(data.periods || []);
     renderInbodyNote(data);
+    renderProfile(data);
     var periods = data.periods || [];
     if (periods.length) {
-      renderStats(periods, data.package || data.packageLabel || "");
+      renderStats(periods, data.package || data.packageLabel || "", data);
       renderReport(periods, data.package || data.packageLabel || "");
       renderAdvice(periods);
       renderHistory(periods);
