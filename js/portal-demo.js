@@ -41,7 +41,7 @@ window.MJPortalDemo = (function () {
 
   var CLIENTS = [
     {
-      code: "TJ-A-100",
+      code: "TJ-A-482",
       clientId: "C-0001",
       name: "عميل تجريبي",
       package: "انطلاقة",
