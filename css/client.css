@@ -377,7 +377,7 @@ table.cmp td.r { color: #bdbdbd; }
    site's own gold — a soft glow behind him and a thin open arc over the head. */
 .portrait{
   position:relative;
-  width:min(70%,254px);
+  width:min(76%,268px);
   margin:14px auto 0;
   isolation:isolate;
 }
@@ -407,8 +407,8 @@ table.cmp td.r { color: #bdbdbd; }
   display:block;
   width:100%;height:auto;
   /* the figure fades into the page instead of ending on a cut line */
-  -webkit-mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,0) 99%);
-  mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,0) 99%);
+  -webkit-mask-image:linear-gradient(180deg,#000 88%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 88%,rgba(0,0,0,0) 100%);
   filter:drop-shadow(0 16px 28px rgba(0,0,0,.55));
 }
 @media (max-width:520px){
