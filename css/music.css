@@ -47,7 +47,7 @@
 }
 
 @media (max-width: 640px) {
-  .music-btn { width: 40px; height: 40px; bottom: 96px; right: 12px; }
+  .music-btn { width: 40px; height: 40px; bottom: 12px; right: 12px; }
 }
 
 /* the credit the licence requires: small, in the footer, next to nothing else */
@@ -118,7 +118,7 @@
 .home-fab svg { display: block; }
 @media (max-width: 520px) {
   /* the music control is lifted to 96px on phones, so this one sits level with it */
-  .home-fab { right: 60px; bottom: 96px; width: 40px; height: 40px; }
+  .home-fab { right: 60px; bottom: 12px; width: 40px; height: 40px; }
 }
 
 
