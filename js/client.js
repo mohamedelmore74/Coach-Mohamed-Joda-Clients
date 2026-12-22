@@ -108,6 +108,16 @@
     return String(text).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
   }
 
+  /* a file size the coach can read: 2210441 bytes is «٢.٢ ميجا», not a number */
+  function fmtSize(value) {
+    if (value === null || value === undefined || value === "") return "";
+    var bytes = Number(value);
+    if (isNaN(bytes) || bytes <= 0) return String(value);
+    if (bytes >= 1000000) return arDigits((bytes / 1000000).toFixed(1).replace(/\.0$/, "")) + " ميجا";
+    if (bytes >= 1000) return arDigits(Math.round(bytes / 1000)) + " كيلو";
+    return arDigits(bytes) + " بايت";
+  }
+
   function fmtDate(iso) {
     var match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
     if (!match) return String(iso || "");
@@ -246,7 +256,7 @@
 
       var text = el("div", "t");
       text.appendChild(el("b", "", item.label || "ملف"));
-      text.appendChild(el("span", "", [fmtDate(item.date), item.size].filter(Boolean).join(" • ")));
+      text.appendChild(el("span", "", [fmtDate(item.date), fmtSize(item.size)].filter(Boolean).join(" • ")));
       row.appendChild(text);
 
       var wrap = el("div", "dl");
@@ -452,7 +462,7 @@
     row.appendChild(ico);
     var text = el("div", "t");
     text.appendChild(el("b", "", next.label || "خطة الشهر القادم"));
-    text.appendChild(el("span", "", [fmtDate(next.date), next.size].filter(Boolean).join(" • ")));
+    text.appendChild(el("span", "", [fmtDate(next.date), fmtSize(next.size)].filter(Boolean).join(" • ")));
     row.appendChild(text);
     var wrap = el("div", "dl");
     var button = el("button", "btn ghost small", "");
