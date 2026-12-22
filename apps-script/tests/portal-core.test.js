@@ -7,7 +7,7 @@
 const crypto = require("crypto");
 const path = require("path");
 const core = require(path.join(__dirname, "..", "portal-core.gs"));
-const { PC, pcResolve, pcPayload, pcRateLimit, pcIsValid, pcFormat, pcNormalize } = core;
+const { PC, pcResolve, pcPayload, pcRateLimit, pcIsValid, pcFormat, pcNormalize, pcIntakeProfile } = core;
 
 const hashFn = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 
@@ -118,6 +118,34 @@ let allowed = 0;
 for (let i = 0; i < 12; i++) if (pcRateLimit(cache, "code:c1", PC.MAX_ATTEMPTS, PC.ATTEMPT_WINDOW_SEC).allowed) allowed++;
 check("a code gets exactly its allowance then freezes", allowed === PC.MAX_ATTEMPTS, String(allowed));
 check("other codes keep their own counter", pcRateLimit(cache, "code:c2", PC.MAX_ATTEMPTS, 900).allowed === true);
+
+
+console.log("intake profile");
+const intakeHeader = ["كود العميل", "الاسم الثلاثي", "رقم الهاتف", "حالة الدفع",
+  "العمر", "الطول (سم)", "الوزن (كجم)", "الهدف الأساسي", "الوزن المستهدف",
+  "عدد الوجبات يومياً", "هل يتناول الإفطار؟", "حساسية من أطعمة", "أطعمة لا يفضلها",
+  "هل يتناول مكملات؟", "عدد ساعات النوم", "نوع السباحة", "مسافة السباحة",
+  "محيط الرقبة (سم)", "صورة الانبودي"];
+const intakeRow = ["SA-B-699", "ساجد هاني حسين", "0100000000", "لم يتم الدفع",
+  "7", "118", "21.1", "تحسين الصحة العامة", "25",
+  "2", "أحياناً", "يوجد", "لا يوجد",
+  "لا", "7 - 8 ساعات", "Freestyle", "50 متر",
+  "27", "drive-file-id"];
+const prof = pcIntakeProfile(intakeRow, intakeHeader);
+check("the fields the page shows come through", prof.goal === "تحسين الصحة العامة" && prof.swimType === "Freestyle" && prof.neck === undefined);
+check("an empty field is left out entirely", !("dislikedFoods" in prof) || prof.dislikedFoods === "لا يوجد");
+check("phone, payment and photos never come through", !("phone" in prof) && !("paymentStatus" in prof) && !Object.values(prof).includes("0100000000") && !Object.values(prof).includes("drive-file-id"));
+check("only whitelisted keys exist", Object.keys(prof).every((k) => Object.values(PC.INTAKE_FIELDS).includes(k)));
+const blank = pcIntakeProfile(intakeRow.map((v, i) => (i > 3 ? "" : v)), intakeHeader);
+check("an all-empty row yields nothing at all", Object.keys(blank).length === 0);
+const renamed = pcIntakeProfile(intakeRow, intakeHeader.map((h) => (h === "الهدف الأساسي" ? "الهدف" : h)));
+check("a renamed column stops being shown", !("goal" in renamed));
+const withProfile = pcPayload(store, store.clients[0], prof);
+check("the payload carries it", withProfile.profile && withProfile.profile.goal === "تحسين الصحة العامة");
+const withoutProfile = pcPayload(store, store.clients[0]);
+check("no intake row means no profile key at all", !("profile" in withoutProfile));
+check("neck, shoulder and calf may ship from the record", PC.RECORD_FIELDS.includes("neck") && PC.RECORD_FIELDS.includes("shoulder") && PC.RECORD_FIELDS.includes("calf"));
+check("the coach's private note still never ships", !PC.RECORD_FIELDS.includes("coachNote") && !PC.CLIENT_FIELDS.includes("statusLine"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

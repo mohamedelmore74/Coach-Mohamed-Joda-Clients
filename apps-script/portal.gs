@@ -14,6 +14,7 @@
 
 var PORTAL = {
   CLIENTS: "بوابة العملاء",
+  INTAKE: "العملاء",
   RECORDS: "سجلات العملاء",
   FILES: "ملفات العملاء",
   LOG: "سجل الدخول",
@@ -322,6 +323,29 @@ function portalLog_(result, prefix, note) {
   }
 }
 
+/* The intake form row that belongs to this code. Matched on the code itself, so
+   a client can only ever reach his own row. Anything else on that row stays here. */
+function portalIntakeRow_(code) {
+  try {
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = book.getSheetByName(PORTAL.INTAKE);
+    if (!sheet) return null;
+    const values = sheet.getDataRange().getValues();
+    if (!values.length) return null;
+    const header = values[0];
+    const col = header.indexOf("كود العميل");
+    if (col < 0) return null;
+    const want = pcNormalize(code);
+    for (let r = 1; r < values.length; r++) {
+      if (pcNormalize(values[r][col]) !== want) continue;
+      return { header: header, row: values[r] };
+    }
+  } catch (error) {
+    return null;
+  }
+  return null;
+}
+
 function portalResolveRequest_(payload) {
   const code = pcNormalize(payload.code);
   const cache = portalCache_();
@@ -353,7 +377,8 @@ function portalResolveRequest_(payload) {
     return { ok: false, code: "RATE", message: "فتحت صفحتك مرات كتير. استنى شوية." };
   }
 
-  const payloadOut = pcPayload(portalStore_(), client);
+  const intake = portalIntakeRow_(code);
+  const payloadOut = pcPayload(portalStore_(), client, intake ? pcIntakeProfile(intake.row, intake.header) : null);
   payloadOut.cover = PORTAL.COVER[client.package] || [];
   payloadOut.minorNote = client.isMinor === "true" && client.guardianName
     ? "الصفحة دي بتاعة " + client.guardianName + " المسؤول عن " + client.name + "، والكود بيفتح الملف لصاحبه."

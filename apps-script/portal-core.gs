@@ -32,7 +32,25 @@ var PC = {
     "startDate", "endDate", "isMinor", "guardianName", "cover",
     "agreedList", "paymentStatus", "paidUntil"],
   RECORD_FIELDS: ["periodLabel", "date", "weight", "height", "bodyFat", "muscle",
-    "visceral", "water", "chest", "waist", "hips", "abdomen", "arm", "thigh", "advice"],
+    "visceral", "water", "chest", "waist", "hips", "abdomen", "arm", "thigh",
+    "neck", "shoulder", "calf", "advice"],
+  /* The intake form, by its own column titles. Only these leave the server:
+     no phone, no payment, no photos, no health details, nothing about anyone else. */
+  INTAKE_FIELDS: {
+    "العمر": "age",
+    "الطول (سم)": "height",
+    "الوزن (كجم)": "weight",
+    "الهدف الأساسي": "goal",
+    "الوزن المستهدف": "targetWeight",
+    "عدد الوجبات يومياً": "mealsPerDay",
+    "هل يتناول الإفطار؟": "breakfast",
+    "حساسية من أطعمة": "foodAllergy",
+    "أطعمة لا يفضلها": "dislikedFoods",
+    "هل يتناول مكملات؟": "supplements",
+    "عدد ساعات النوم": "sleepHours",
+    "نوع السباحة": "swimType",
+    "مسافة السباحة": "swimDistance"
+  },
   FILE_FIELDS: ["id", "label", "kind", "date", "size"],
   // never returned, whatever the sheet holds
   NEVER: ["codeHash", "salt", "phone", "email", "internalNote", "revokedAt", "lastAccessAt",
@@ -102,7 +120,24 @@ function pcPick(source, fields) {
  * Build exactly what the browser gets for one client: their own record only,
  * filtered through the allowlist. Nothing else from the store is read.
  */
-function pcPayload(store, client) {
+/**
+ * Read one client's own intake row into the small set of fields the page shows.
+ * Column titles are matched exactly, so a renamed column stops being shown
+ * rather than silently showing the wrong value.
+ */
+function pcIntakeProfile(row, header) {
+  var out = {};
+  if (!row || !header || !header.length) return out;
+  for (var i = 0; i < header.length; i++) {
+    var key = PC.INTAKE_FIELDS[String(header[i] == null ? "" : header[i]).trim()];
+    if (!key) continue;
+    var text = String(row[i] == null ? "" : row[i]).trim();
+    if (text) out[key] = text;
+  }
+  return out;
+}
+
+function pcPayload(store, client, profile) {
   var id = String(client.clientId);
 
   var records = ((store && store.records) || [])
@@ -122,6 +157,7 @@ function pcPayload(store, client) {
   payload.clientId = id;
   payload.periods = records;
   payload.files = files;
+  if (profile && Object.keys(profile).length) payload.profile = profile;
   return payload;
 }
 
@@ -139,6 +175,7 @@ function pcRateLimit(cache, key, limit, windowSec) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     PC: PC, pcNormalize: pcNormalize, pcFormat: pcFormat, pcIsValid: pcIsValid,
-    pcHash: pcHash, pcResolve: pcResolve, pcPayload: pcPayload, pcRateLimit: pcRateLimit
+    pcHash: pcHash, pcResolve: pcResolve, pcPayload: pcPayload, pcRateLimit: pcRateLimit,
+    pcIntakeProfile: pcIntakeProfile
   };
 }
