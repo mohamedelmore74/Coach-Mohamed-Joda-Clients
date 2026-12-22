@@ -145,6 +145,64 @@
   /* One photo per client, and no photo means no frame at all. The file is
      photos/<clientId>.jpg, or any name set in js/client-photos.js. Adding a
      photo is dropping the file in; nothing here changes again. */
+  /* ---------- Arabic-Indic digits in prose ----------
+     The page speaks Arabic, so a number inside a sentence reads in Arabic-Indic
+     digits. A figure that sits alone in a card or a chip stays Latin. */
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function arDigits(value) {
+    return String(value == null ? "" : value)
+      .replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); })
+      .replace(/\./g, "\u066B");
+  }
+
+  /* ---------- the coach's note on one client's InBody reading ----------
+     Words and the sheet come from js/client-notes.js, keyed by client id, so a
+     second client gets one without the page layout moving. */
+  function renderInbodyNote(data) {
+    var host = document.getElementById("inbodyNoteBlock");
+    if (!host) return;
+    host.innerHTML = "";
+    host.hidden = true;
+    var id = String((data && data.clientId) || "").trim();
+    var note = ((window.MJClientNotes || {})[id] || {}).inbody;
+    if (!note || !note.blocks || !note.blocks.length) return;
+
+    note.blocks.forEach(function (block) {
+      if (block.h) {
+        var head = document.createElement("h3");
+        head.textContent = block.h;
+        host.appendChild(head);
+      }
+      (block.p || []).forEach(function (line) {
+        var para = document.createElement("p");
+        para.textContent = line;
+        host.appendChild(para);
+      });
+      if (block.scan && note.scan) {
+        var link = document.createElement("a");
+        link.className = "inbody-scan";
+        link.href = note.scan;
+        link.target = "_blank";
+        link.rel = "noopener";
+        var pic = document.createElement("img");
+        pic.src = note.scan;
+        pic.alt = "ورقة تحليل InBody";
+        pic.loading = "lazy";
+        pic.decoding = "async";
+        var zoom = document.createElement("span");
+        zoom.className = "zoom";
+        zoom.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
+        link.appendChild(pic);
+        link.appendChild(zoom);
+        host.appendChild(link);
+      }
+    });
+
+    host.hidden = false;
+    var more = document.getElementById("inbodyMore");
+    if (more) { more.hidden = true; more.textContent = ""; }
+  }
+
   function renderPortrait(data) {
     var box = document.getElementById("portrait");
     var img = document.getElementById("portraitImg");
@@ -551,8 +609,8 @@
       when.textContent = p.periodLabel || p.date || "";
       var what = document.createElement("b");
       var bits = [];
-      if (p.height) bits.push(p.height + " سم");
-      if (p.weight) bits.push(p.weight + " كجم");
+      if (p.height) bits.push(arDigits(p.height) + " سم");
+      if (p.weight) bits.push(arDigits(p.weight) + " كجم");
       what.textContent = bits.join(" · ");
       row.appendChild(when);
       row.appendChild(what);
@@ -615,7 +673,7 @@
       MEAS.forEach(function (meta) {
         var v = numInbody(now[meta.key]);
         if (v === null) return;
-        parts.push(meta.label + " " + v + " سم");
+        parts.push(meta.label + " " + arDigits(v) + " سم");
       });
       measLine.hidden = parts.length === 0;
       measLine.textContent = "";
@@ -677,6 +735,7 @@
 
   function render(data) {
     renderPortrait(data);
+    renderInbodyNote(data);
     renderMeta(data);
     renderStatus(data);
     renderAgreed(data);
@@ -757,7 +816,7 @@
     if (busy) return;
     var clean = normalize(code);
     if (clean.length !== 6) {
-      say("الكود 6 حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
+      say("الكود ٦ حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
       return;
     }
     input.value = formatCode(clean);
