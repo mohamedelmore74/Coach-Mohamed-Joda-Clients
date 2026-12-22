@@ -379,7 +379,7 @@ table.cmp td.r { color: #bdbdbd; }
     position:fixed;
     left:0;right:0;bottom:0;
     height:62px;
-    background:rgba(8,8,8,.97);
+    background:#080808;
     border-top:1px solid rgba(212,175,55,.16);
     box-shadow:0 -12px 26px rgba(0,0,0,.55);
     pointer-events:none;
