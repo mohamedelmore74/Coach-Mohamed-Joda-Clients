@@ -125,6 +125,6 @@
 /* on a phone, keep the form clear of the floating column so no label runs under it */
 @media (max-width: 520px) {
   body.in-form main#app,
-  body[data-page="details"] main#app { padding-right: 58px; }
+  body[data-page="details"] main#app { padding-right: 86px; }
   body[data-page="details"] .progress-section { padding-right: 2px; }
 }
