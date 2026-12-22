@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نموذج استقبال عملاء Coach Mohamed Joda للتغذية واللياقة والأداء الرياضي.">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>كمّل بياناتك | Coach Mohamed Joda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Coach Mohamed Joda">
+  <meta property="og:title" content="Coach Mohamed Joda | نظام العميل الذكي">
+  <meta property="og:description" content="استمارة تسجيل العملاء — تغذية وتدريب ودعم نفسي وسلوكي مع Coach Mohamed Joda.">
+  <meta property="og:image" content="https://coach-mohamed-joda-clients.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css?v=2.3.5">
+  <link rel="stylesheet" href="css/package-step.css?v=2.3.0">
+  <link rel="stylesheet" href="css/atmosphere.css?v=1.0.3">
+  <link rel="stylesheet" href="css/steps.css?v=1.0.0">
+    <link rel="stylesheet" href="css/whatsapp.css?v=1.0.4">
+  <link rel="stylesheet" href="css/music.css?v=1.0.5">
+</head>
+<body data-page="details">
+  <div class="background" aria-hidden="true"></div>
+  <div class="container">
+    <div class="card">
+      <header class="hero" id="top">
+        <img src="assets/logo-portrait.jpg" class="logo" alt="Coach Mohamed Joda" width="220" height="220" loading="eager">
+        <h1>كمّل بياناتك</h1>
+        <p class="subtitle">الرياضة، والحالة الصحية، والقياسات، والصور</p>
+        <p class="subtitle2">البيانات دي هي اللي بتخلي الخطة على مقاسك. تقدر ترجع تكملها في أي وقت، وكل حاجة بتتحفظ لوحدها.</p>
+      </header>
+
+      <main id="app">
+        <section class="progress-section" aria-label="تقدم النموذج">
+          <div class="progress-top">
+            <span id="stepText">القسم 1 من 3</span>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </section>
+
+        <form id="clientForm" novalidate>
+          <div id="pages">
+<section class="page" data-step="1" data-page="nutrition" id="nutritionPage">
+              
+              <h3 class="section-title">تفاصيل النشاط الرياضي</h3>
+<div class="en ehl">training activity</div>
+              <p class="field-hint">لو مش بتمرن دلوقتي، سيب الخانات دي فاضية.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="sportName">نوع الرياضة</label><input type="text" id="sportName" name="sportName" placeholder="مثال: سباحة - كرة قدم - جيم"></div>
+                <div class="form-group"><label for="level">المستوى الحالي</label><select id="level" name="level"><option value="">اختر</option><option>مبتدئ</option><option>متوسط</option><option>متقدم</option><option>محترف</option></select></div>
+                <div class="form-group"><label for="sessions">عدد الحصص أسبوعياً</label><input type="number" min="0" max="21" step="any" id="sessions" name="sessions" inputmode="numeric" placeholder="مثال: 3"></div>
+                <div class="form-group"><label for="trainingTime">موعد التمرين المعتاد</label><input type="text" id="trainingTime" name="trainingTime" placeholder="مثال: صباحاً أو 7 مساءً"></div>
+                <div class="form-group"><label for="nextCompDate">تاريخ البطولة القادمة</label><input type="date" id="nextCompDate" name="nextCompDate" dir="ltr"><small class="hint">لو مفيش بطولة قريبة، سيبها فاضية.</small></div>
+              </div>
+              <h2><i class="hic" data-ic="award"></i>الرياضة ونمط يومك</h2>
+<div class="en ehl">sport & daily routine</div>
+              <p class="page-desc">الرياضة اللي بتمارسها، ونومك، وأكلك، وروتين يومك.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="dailyMeals">كم وجبة تتناول يومياً؟</label><input type="number" min="1" max="10" step="any" id="dailyMeals" name="dailyMeals" inputmode="numeric" placeholder="مثال: 3"></div>
+                <div class="form-group"><label for="breakfast">هل تتناول الإفطار؟</label><select id="breakfast" name="breakfast"><option value="">اختر</option><option>دائماً</option><option>أحياناً</option><option>نادراً</option><option>لا</option></select></div>
+                <div class="form-group"><label for="allergy">هل لديك حساسية من أطعمة معينة؟</label><input type="text" id="allergy" name="allergy" placeholder="يرجى التوضيح عند وجودها"></div>
+                <div class="form-group"><label for="dislikedFoods">هل يوجد أطعمة لا تحبها؟</label><input type="text" id="dislikedFoods" name="dislikedFoods"></div>
+                <div class="form-group"><label for="supplements">هل تتناول مكملات غذائية؟</label><select id="supplements" name="supplements"><option value="">اختر</option><option>نعم</option><option>لا</option></select></div>
+                <div class="form-group"><label for="sleepHours">عدد ساعات النوم</label><select id="sleepHours" name="sleepHours"><option value="">اختر</option><option>أقل من 5 ساعات</option><option>5 - 6 ساعات</option><option>7 - 8 ساعات</option><option>أكثر من 8 ساعات</option></select></div>
+                <div class="form-group"><label for="sleepTime">وقت النوم المعتاد</label><input type="time" id="sleepTime" name="sleepTime" dir="ltr"></div>
+                <div class="form-group"><label for="wakeTime">وقت الاستيقاظ المعتاد</label><input type="time" id="wakeTime" name="wakeTime" dir="ltr"></div>
+                <div class="form-group"><label for="caffeine">هل تشرب كافيين؟</label><select id="caffeine" name="caffeine"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="jobType">طبيعة العمل</label><select id="jobType" name="jobType"><option value="">اختر</option><option>طالب</option><option>مكتبي</option><option>نشاط متوسط</option><option>مجهود بدني</option></select></div>
+                <div class="form-group"><label for="smoking">هل تدخن؟</label><select id="smoking" name="smoking"><option value="">اختر</option><option>نعم</option><option>لا</option></select></div>
+                <div class="form-group"><label for="stress">مستوى التوتر</label><select id="stress" name="stress"><option value="">اختر</option><option>منخفض</option><option>متوسط</option><option>مرتفع</option></select></div>
+              </div>
+              <h3 class="section-title"><i class="ic" data-ic="money"></i>ميزانية الأكل</h3>
+<div class="en ehl">food budget</div>
+              <p class="field-hint">اختار المدى اللي يناسب ميزانيتك الأسبوعية، أو اكتبها بنفسك.</p>
+              <fieldset class="choice-fieldset">
+                <legend class="sr-only">ميزانية الأكل الأسبوعية</legend>
+                <div class="budget-grid">
+                  <label class="budget-card"><input type="radio" name="foodBudget" value="أقل من 1000 جنيه"><span>أقل من 1000</span></label>
+                  <label class="budget-card"><input type="radio" name="foodBudget" value="1000 - 1500 جنيه"><span>1000 - 1500</span></label>
+                  <label class="budget-card"><input type="radio" name="foodBudget" value="1500 - 2000 جنيه"><span>1500 - 2000</span></label>
+                  <label class="budget-card"><input type="radio" name="foodBudget" value="2000 - 3000 جنيه"><span>2000 - 3000</span></label>
+                  <label class="budget-card"><input type="radio" name="foodBudget" value="أكثر من 3000 جنيه"><span>أكثر من 3000</span></label>
+                  <label class="budget-card"><input type="radio" name="foodBudget" value="other"><span>ميزانية تانية</span></label>
+                </div>
+              </fieldset>
+              <div class="conditional-panel" hidden data-visible-if="foodBudget:other">
+                <div class="form-group"><label for="foodBudgetOther">اكتب ميزانيتك</label><input type="text" id="foodBudgetOther" name="foodBudgetOther" placeholder="مثال: 1200 جنيه في الأسبوع"></div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="caffeine:نعم">
+                <h3 class="section-title"><i class="ic" data-ic="cup"></i>الكافيين</h3>
+<div class="en ehl">caffeine</div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="caffeineCups">عدد الأكواب يومياً</label><input type="number" min="0" max="20" step="any" id="caffeineCups" name="caffeineCups" inputmode="numeric" placeholder="مثال: 2"></div>
+                  <div class="form-group"><label for="caffeineType">نوع الكافيين</label><input type="text" id="caffeineType" name="caffeineType" placeholder="مثال: قهوة - شاي - مشروب طاقة"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="supplements:نعم">
+                <h3 class="section-title">تفاصيل إضافية</h3>
+<div class="en ehl">extra details</div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="supplementNames">يرجى كتابة أسماء المكملات</label><input type="text" id="supplementNames" name="supplementNames" placeholder="مثال: بروتين - كرياتين - فيتامينات"></div>
+                </div>
+              </div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+<section class="page" data-step="2" data-page="health" id="healthPage">
+              <h2><i class="hic" data-ic="heart"></i>الحالة الصحية والقياسات</h2>
+<div class="en ehl">health & measurements</div>
+              <p class="page-desc">المعلومات دي بتساعدني أبني برنامج آمن ودقيق. أي حقل مش متاح عندك، سيبه فاضي.</p>
+              <div class="form-grid">
+                <div class="form-group"><label for="disease">هل تعاني من أي مرض مزمن؟</label><select id="disease" name="disease"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="injury">هل لديك إصابات سابقة؟</label><select id="injury" name="injury"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="surgery">هل أجريت عمليات جراحية؟</label><select id="surgery" name="surgery"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+                <div class="form-group"><label for="medicine">هل تتناول أدوية باستمرار؟</label><select id="medicine" name="medicine"><option value="">اختر</option><option>لا</option><option>نعم</option></select></div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="disease:نعم">
+                <h3 class="section-title">تفاصيل الحالة الصحية</h3>
+<div class="en ehl">health details</div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="diseaseName">يرجى توضيح الحالة الصحية</label><input type="text" id="diseaseName" name="diseaseName" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="injury:نعم">
+                <h3 class="section-title">تفاصيل الإصابة</h3>
+<div class="en ehl">injury details</div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="injuryDetails">يرجى توضيح تفاصيل الإصابة</label><input type="text" id="injuryDetails" name="injuryDetails" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="surgery:نعم">
+                <h3 class="section-title">تفاصيل العملية</h3>
+<div class="en ehl">surgery details</div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="surgeryDetails">يرجى توضيح تفاصيل العملية</label><input type="text" id="surgeryDetails" name="surgeryDetails" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <div class="conditional-panel" hidden data-visible-if="medicine:نعم">
+                <h3 class="section-title">تفاصيل الدواء</h3>
+<div class="en ehl">medication details</div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="medicineName">يرجى كتابة اسم الدواء</label><input type="text" id="medicineName" name="medicineName" placeholder="إذا لم تكن المعلومة متاحة حالياً، يمكنك ترك الحقل فارغاً"></div>
+                </div>
+              </div>
+              <h3 class="section-title"><i class="ic" data-ic="ruler"></i>القياسات</h3>
+<div class="en ehl">measurements</div>
+              <p class="field-hint">قِس على نفس النقطة، وفي نفس وقت اليوم، بنفس الشريط.</p>
+              <details class="mg">
+                <summary class="mg-sum"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> إزاي أقيس؟</summary>
+                <div class="mg-body">
+                  <figure class="mg-fig">
+                    <svg viewBox="0 0 240 540" role="img" aria-labelledby="mgTitle">
+                      <title id="mgTitle">أماكن القياس على الجسم</title>
+                      <g fill="none" stroke="#d4af37" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+          <ellipse cx="160" cy="44" rx="21" ry="27"/>
+          <path d="M152,66 L152,92 M168,66 L168,92"/>
+          <g id="mgHalf">
+            <path d="M160,92 C148,92 138,94 131,101 C126,110 127,124 130,140 C133,158 136,178 137,196 C136,208 130,220 127,232 C125,242 126,250 130,256 C140,266 150,272 160,278"/>
+            <path d="M128,110 C114,118 106,134 102,158 C98,186 98,216 100,248"/>
+            <path d="M138,122 C128,132 122,148 120,170 C118,196 118,222 120,248"/>
+            <path d="M100,248 C101,256 108,260 120,258"/>
+            <path d="M126,252 C120,272 116,292 114,312 C112,336 114,358 116,380 C114,402 112,426 114,448 C115,462 116,472 118,482"/>
+            <path d="M146,268 C142,288 138,306 136,326 C134,348 136,370 134,392 C136,414 138,436 136,456 C135,468 134,476 132,484"/>
+            <path d="M118,482 C112,488 112,494 122,494 L132,494 C138,494 138,488 132,484"/>
+          </g>
+          <use href="#mgHalf" transform="translate(320,0) scale(-1,1)"/>
+        </g>
+                      <line x1="40" y1="82" x2="145" y2="82" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="150" y1="82" x2="170" y2="82" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M150 82 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M170 82 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="82" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="85.4" text-anchor="middle" font-size="10" fill="#e8cf85">1</text>
+          <line x1="40" y1="110" x2="123" y2="110" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="128" y1="110" x2="192" y2="110" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M128 110 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M192 110 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="110" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="113.4" text-anchor="middle" font-size="10" fill="#e8cf85">2</text>
+          <line x1="40" y1="142" x2="125" y2="142" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="130" y1="142" x2="190" y2="142" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M130 142 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M190 142 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="142" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="145.4" text-anchor="middle" font-size="10" fill="#e8cf85">3</text>
+          <line x1="40" y1="170" x2="95" y2="170" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="100" y1="170" x2="124" y2="170" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M100 170 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M124 170 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="170" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="173.4" text-anchor="middle" font-size="10" fill="#e8cf85">4</text>
+          <line x1="40" y1="196" x2="131" y2="196" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="136" y1="196" x2="184" y2="196" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M136 196 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M184 196 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="196" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="199.4" text-anchor="middle" font-size="10" fill="#e8cf85">5</text>
+          <line x1="40" y1="218" x2="127" y2="218" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="132" y1="218" x2="188" y2="218" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M132 218 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M188 218 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="218" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="221.4" text-anchor="middle" font-size="10" fill="#e8cf85">6</text>
+          <line x1="40" y1="240" x2="121" y2="240" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="126" y1="240" x2="194" y2="240" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M126 240 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M194 240 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="240" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="243.4" text-anchor="middle" font-size="10" fill="#e8cf85">7</text>
+          <line x1="40" y1="312" x2="101" y2="312" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="106" y1="312" x2="146" y2="312" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M106 312 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M146 312 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="312" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="315.4" text-anchor="middle" font-size="10" fill="#e8cf85">8</text>
+          <line x1="40" y1="412" x2="101" y2="412" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+          <line x1="106" y1="412" x2="144" y2="412" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 4" opacity="0.85"/>
+          <path d="M106 412 l8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <path d="M144 412 l-8 -4.2 v8.4 z" fill="#d4af37" opacity="0.9"/>
+          <circle cx="26" cy="412" r="9" fill="#101011" stroke="#d4af37" stroke-width="0.85"/>
+          <text x="26" y="415.4" text-anchor="middle" font-size="10" fill="#e8cf85">9</text>
+                    </svg>
+                  </figure>
+                  <div class="mg-side">
+                    <ol class="mg-legend">
+<li><span class="mg-num">1</span>محيط الرقبة</li>
+<li><span class="mg-num">2</span>محيط الكتف</li>
+<li><span class="mg-num">3</span>محيط الصدر</li>
+<li><span class="mg-num">4</span>محيط الذراع</li>
+<li><span class="mg-num">5</span>محيط الخصر</li>
+<li><span class="mg-num">6</span>محيط البطن</li>
+<li><span class="mg-num">7</span>محيط الأرداف</li>
+<li><span class="mg-num">8</span>محيط الفخذ</li>
+<li><span class="mg-num">9</span>محيط السمانة</li>
+                    </ol>
+                    <p class="mg-note">الشريط يكون ملامس للجسم ومش مشدود. نسبة الدهون مش قياس شريط، فلو الرقم مش عندك سيبها فاضية.</p>
+                  </div>
+                </div>
+              </details>
+                            <div class="form-grid">
+                <div class="form-group"><label for="neck">محيط الرقبة (سم)</label><input type="number" min="15" max="80" id="neck" name="neck" step="any" inputmode="decimal" placeholder="مثال: 38"><small class="field-note">قيس تحت تفاحة آدم، والشريط مشدودش</small></div>
+                <div class="form-group"><label for="shoulder">محيط الكتف (سم)</label><input type="number" min="40" max="180" id="shoulder" name="shoulder" step="any" inputmode="decimal" placeholder="مثال: 120"><small class="field-note">من أعرض نقطة في الكتف للكتف التاني</small></div>
+                <div class="form-group"><label for="chest">محيط الصدر (سم)</label><input type="number" min="40" max="200" id="chest" name="chest" step="any" inputmode="decimal" placeholder="مثال: 100"></div>
+                <div class="form-group"><label for="arm">محيط الذراع (سم)</label><input type="number" min="10" max="80" id="arm" name="arm" step="any" inputmode="decimal" placeholder="مثال: 35"></div>
+                <div class="form-group"><label for="waist">محيط الخصر (سم)</label><input type="number" min="35" max="200" id="waist" name="waist" step="any" inputmode="decimal" placeholder="مثال: 85"><small class="field-note">عند أعرض نقطة، والشريط مشدودش</small></div>
+                <div class="form-group"><label for="abdomen">محيط البطن (سم)</label><input type="number" min="35" max="200" id="abdomen" name="abdomen" step="any" inputmode="decimal" placeholder="مثال: 90"></div>
+                <div class="form-group"><label for="hips">محيط الأرداف (سم)</label><input type="number" min="40" max="200" id="hips" name="hips" step="any" inputmode="decimal" placeholder="مثال: 95"></div>
+                <div class="form-group"><label for="thigh">محيط الفخذ (سم)</label><input type="number" min="20" max="120" id="thigh" name="thigh" step="any" inputmode="decimal" placeholder="مثال: 55"></div>
+                <div class="form-group"><label for="calf">محيط السمانة (سم)</label><input type="number" min="15" max="80" id="calf" name="calf" step="any" inputmode="decimal" placeholder="مثال: 38"></div>
+                <div class="form-group"><label for="bodyFat">نسبة الدهون %</label><input type="number" min="4" max="65" id="bodyFat" name="bodyFat" step="any" inputmode="decimal" placeholder="مثال: 20"><small class="field-note">لو الرقم مش عندك، سيبها فاضية</small></div>
+              </div>
+              <h3 class="section-title"><i class="ic" data-ic="file"></i>صورة الانبودي</h3>
+<div class="en ehl">inbody report</div>
+              <p class="field-hint">لو عندك تقرير انبودي، ارفع صورته. بتساعدني أقرا تكوين جسمك بدقة أكتر.</p>
+              <div class="upload-grid upload-grid-single">
+                <div class="upload-card"><label for="inbodyPhoto">صورة تقرير الانبودي</label><input type="file" id="inbodyPhoto" name="inbodyPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="inbodyPhoto" aria-live="polite"></div></div>
+              </div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+<section class="page" data-step="3" data-page="photos" id="photosPage">
+<h2><i class="hic" data-ic="camera"></i>الصور والملاحظات</h2>
+<div class="en ehl">photos & notes</div>
+<p class="page-desc">الصور اختيارية، لكنها بتفرق في دقة التقييم. ولو عندك ملاحظة مهمة، اكتبها في آخر القسم.</p>
+<div class="upload-grid">
+                <div class="upload-card"><label for="frontPhoto">أمامي</label><input type="file" id="frontPhoto" name="frontPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="frontPhoto" aria-live="polite"></div></div>
+                <div class="upload-card"><label for="backPhoto">خلفي</label><input type="file" id="backPhoto" name="backPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="backPhoto" aria-live="polite"></div></div>
+                <div class="upload-card"><label for="rightPhoto">الجانب الأيمن</label><input type="file" id="rightPhoto" name="rightPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="rightPhoto" aria-live="polite"></div></div>
+                <div class="upload-card"><label for="leftPhoto">الجانب الأيسر</label><input type="file" id="leftPhoto" name="leftPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="leftPhoto" aria-live="polite"></div></div>
+              </div>
+<p class="hint">الحد الأقصى لكل صورة 5MB. بعد إعادة فتح الصفحة قد تحتاج لاختيار الصور مرة أخرى لأسباب أمنية في المتصفح.</p>
+<h3 class="section-title"><i class="ic" data-ic="book"></i>ملاحظات إضافية</h3>
+<div class="en ehl">extra notes</div>
+<label class="sr-only" for="notes">ملاحظات إضافية</label>
+<textarea id="notes" name="notes" rows="7" placeholder="أضف أي معلومات إضافية ترغب في توضيحها..."></textarea>
+<div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+            <section class="page system-page" data-page="loading" aria-live="polite">
+              <div class="status-card">
+                <div class="spinner" aria-hidden="true"></div>
+                <h2>جاري الحفظ</h2>
+                <p>يرجى عدم إغلاق الصفحة.</p>
+              </div>
+            </section>
+
+            <section class="page system-page" data-page="closed">
+              <div class="status-card">
+                <h2>الموقع لسه بيتجهز</h2>
+                <p>التسجيل مش مفتوح دلوقتي. بنجهز آخر حاجات في الموقع، وهيشتغل قريب إن شاء الله.</p>
+                <p class="hint">اللي كتبته محفوظ في المتصفح بتاعك، ومحصلش أي إرسال — مفيش أي بيانات وصلت للكوتش.</p>
+                <div class="navigation centered">
+                  <a class="button-link" href="https://wa.me/201069856507" target="_blank" rel="noopener">
+                    <span class="primary-btn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> كلم الكوتش على واتساب</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <section class="page system-page" data-page="error">
+              <div class="status-card error-card">
+                <h2>حدث خطأ</h2>
+                <p id="errorText">يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.</p>
+              </div>
+            </section>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=2.3.0" defer></script>
+  <script src="js/navigation.js?v=2.3.0" defer></script>
+  <script src="js/validation.js?v=2.3.1" defer></script>
+  <script src="js/upload.js?v=2.3.0" defer></script>
+  <script src="js/ui.js?v=2.3.0" defer></script>
+  <script src="js/details.js?v=1.0.0" defer></script>
+  <script src="js/icons.js?v=1.0.2"></script>
+  <script src="js/whatsapp.js?v=1.0.1" defer></script>
+  <script src="js/music.js?v=1.0.3" defer></script>
+  <script src="js/home-btn.js?v=1.0.0" defer></script>
+</body>
+</html>
