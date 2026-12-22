@@ -102,13 +102,26 @@
     }, FADE_STEP);
   }
 
+  /* a fresh track starts at zero and is lifted to the level; fade() only ever lowers */
+  function rise(el) {
+    stopFade();
+    var steps = Math.max(1, Math.round(FADE_MS / FADE_STEP));
+    var i = 0;
+    fading = setInterval(function () {
+      i += 1;
+      var t = i / steps;
+      try { el.volume = Math.min(LEVEL, LEVEL * t); } catch (error) { stopFade(); return; }
+      if (i >= steps) stopFade();
+    }, FADE_STEP);
+  }
+
   function startTrack(el, at, onFail) {
     el.src = PLAYLIST[at];
     el.loop = false;
     el.volume = 0;
     var attempt = el.play();
     if (attempt && attempt.catch) attempt.catch(onFail);
-    fade(el, null);
+    rise(el);
   }
 
   function advance() {
@@ -161,7 +174,7 @@
       } else {
         var attempt = current.play();
         if (attempt && attempt.catch) attempt.catch(function () { fail(); });
-        fade(current, null);
+        rise(current);
       }
     } else {
       playing = false;
@@ -193,7 +206,7 @@
       if (attempt && attempt.catch) {
         attempt.catch(function () { autoTried = false; playing = false; paint(false); });
       }
-      fade(current, null);
+      rise(current);
     }
     setTimeout(function () { if (playing) detachGestures(); }, 1200);
   }
