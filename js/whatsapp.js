@@ -11,8 +11,13 @@
 
   var DEFAULT_TEXT = "أهلاً كوتش محمد، عايز أعرف تفاصيل الباقات.";
 
+  /** On a system page (closed, success, error) no package is in play, so the button stays plain. */
+  function onSystemPage() {
+    return document.body.classList.contains("in-system");
+  }
+
   function buildText() {
-    if (!state.package) return DEFAULT_TEXT;
+    if (!state.package || onSystemPage()) return DEFAULT_TEXT;
     var parts = ["أهلاً كوتش محمد، عايز أبدأ في باقة " + state.package];
     if (state.duration) parts.push(state.duration);
     if (state.total) parts.push(state.total + " جنيه");
@@ -28,13 +33,14 @@
   function paint() {
     if (!fab) return;
     fab.href = link();
-    var label = state.package
+    var named = state.package && !onSystemPage();
+    var label = named
       ? "كلم الكوتش عن " + state.package
       : "كلم الكوتش على واتساب";
     fab.setAttribute("aria-label", label);
     var tip = fab.querySelector(".wa-tip");
     if (tip) {
-      tip.textContent = state.package
+      tip.textContent = named
         ? "ابعت طلب باقة " + state.package
         : "كلم الكوتش";
     }
@@ -63,6 +69,9 @@
       '<span class="wa-tip">كلم الكوتش</span>';
     document.body.appendChild(fab);
     paint();
+    if (window.MutationObserver) {
+      new MutationObserver(paint).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
   }
 
   /** Reads ?package= and any preselected radio, so the button is right on first paint. */

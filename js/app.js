@@ -230,7 +230,13 @@
     });
   }
 
+  function applySubmissionFlag() {
+    var note = document.getElementById("regNote");
+    if (note) note.hidden = !(window.MJ_CONFIG && window.MJ_CONFIG.SUBMISSIONS_OPEN === false);
+  }
+
   function init() {
+    applySubmissionFlag();
     window.MJState.restore();
     window.MJUpload.bind();
     bindEvents();

@@ -30,6 +30,9 @@
 
 .wa-fab .wa-tip {
   white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f0d98a;
 }
 
 .wa-fab:hover,
@@ -66,6 +69,7 @@
     font-size: 12px;
   }
   .wa-fab i { font-size: 18px; }
+  .wa-fab .wa-tip { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
