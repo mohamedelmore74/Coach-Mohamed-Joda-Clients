@@ -25,7 +25,8 @@ var PC = {
 
   // ---- visibility allowlist (change here only) ----
   CLIENT_FIELDS: ["clientId", "name", "package", "packageLabel", "duration",
-    "startDate", "endDate", "isMinor", "guardianName", "coachNote", "cover"],
+    "startDate", "endDate", "isMinor", "guardianName", "coachNote", "cover",
+    "statusLine", "agreedList", "paymentStatus", "paidUntil"],
   RECORD_FIELDS: ["periodLabel", "date", "weight", "height", "bodyFat", "muscle",
     "visceral", "water", "chest", "waist", "hips", "abdomen", "arm", "thigh", "advice"],
   FILE_FIELDS: ["id", "label", "kind", "date", "size"],

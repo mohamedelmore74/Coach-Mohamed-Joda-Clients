@@ -20,7 +20,8 @@ var PORTAL = {
 
   CLIENT_HEADERS: ["clientId", "codeHash", "salt", "status", "name", "package",
     "packageLabel", "duration", "startDate", "endDate", "isMinor", "guardianName",
-    "coachNote", "createdAt", "revokedAt", "lastAccessAt", "phone"],
+    "coachNote", "createdAt", "revokedAt", "lastAccessAt", "phone",
+    "statusLine", "agreedList", "paymentStatus", "paidUntil", "codeSuffix"],
   RECORD_HEADERS: ["clientId", "periodLabel", "date", "weight", "height", "bodyFat",
     "muscle", "visceral", "water", "chest", "waist", "hips", "abdomen", "arm",
     "thigh", "advice", "visible"],

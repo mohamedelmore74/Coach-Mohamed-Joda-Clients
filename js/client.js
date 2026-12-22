@@ -459,8 +459,80 @@
     nextPlanBox.appendChild(row);
   }
 
+  /* ---------- status, agreement, payment, history ---------- */
+
+  function lines(value) {
+    return String(value || "").split(/\r?\n|\|/).map(function (line) {
+      return line.trim();
+    }).filter(Boolean);
+  }
+
+  function renderStatus(data) {
+    var box = document.getElementById("statusSec");
+    var line = document.getElementById("statusLine");
+    var text = String(data.statusLine || data.coachNote || "").trim();
+    if (box && line) {
+      box.hidden = !text;
+      line.textContent = text;
+    }
+    var pay = document.getElementById("payState");
+    if (pay) {
+      var parts = [];
+      var pkg = data.packageLabel || data.package || "";
+      if (pkg) parts.push("الباقة: " + pkg);
+      if (data.duration) parts.push("المدة: " + data.duration);
+      var state = String(data.paymentStatus || "").trim();
+      var until = String(data.paidUntil || "").trim();
+      if (state) parts.push("الدفع: " + state + (until ? " حتى " + until : ""));
+      pay.textContent = parts.join(" · ");
+      pay.hidden = !parts.length;
+    }
+  }
+
+  function renderAgreed(data) {
+    var box = document.getElementById("agreedSec");
+    var list = document.getElementById("agreedList");
+    if (!box || !list) return;
+    var items = lines(data.agreedList);
+    box.hidden = !items.length;
+    list.innerHTML = "";
+    items.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+    });
+  }
+
+  function renderHistory(periods) {
+    var host = document.getElementById("history");
+    if (!host) return;
+    var rows = (periods || []).filter(function (p) {
+      return String(p.weight || "") || String(p.height || "");
+    });
+    host.innerHTML = "";
+    if (!rows.length) { host.hidden = true; return; }
+    host.hidden = false;
+    rows.forEach(function (p) {
+      var row = document.createElement("div");
+      row.className = "hist-row";
+      var when = document.createElement("span");
+      when.textContent = p.periodLabel || p.date || "";
+      var what = document.createElement("b");
+      var bits = [];
+      if (p.height) bits.push(p.height + " سم");
+      if (p.weight) bits.push(p.weight + " كجم");
+      what.textContent = bits.join(" · ");
+      row.appendChild(when);
+      row.appendChild(what);
+      host.appendChild(row);
+    });
+  }
+
   function render(data) {
     renderMeta(data);
+    renderStatus(data);
+    renderAgreed(data);
+    renderHistory(data.periods || []);
     var periods = data.periods || [];
     if (periods.length) {
       renderStats(periods, data.package || data.packageLabel || "");

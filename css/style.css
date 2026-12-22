@@ -1186,3 +1186,8 @@ body.in-system .system-page { min-height: auto; }
 .reg-note a { color: var(--gold); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .reg-note a:hover, .reg-note a:focus-visible { text-decoration: underline; }
 body.in-form .reg-note { display: none; }
+
+/* the record: a short history of measurements, oldest to newest */
+.hist { margin-top: 14px; border-inline-start: 2px solid rgba(212, 175, 55, .28); padding-inline-start: 14px; }
+.hist-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; color: #d8d0bd; }
+.hist-row span { color: #a99f88; }
