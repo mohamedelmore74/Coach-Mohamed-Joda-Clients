@@ -212,7 +212,28 @@
               </div>
             </section>
 
-<section class="page" data-step="2" data-page="packages" id="packagesPage">
+<section class="page" data-step="2" data-page="who" id="whoPage">
+              <h2>مين إنت؟</h2>
+<div class="en ehl">who you are</div>
+              <p class="page-desc">اسمك ورقمك، وعمرك لو محتاج. الباقي هيكمّل بعدين.</p>
+<div class="form-group"><label for="fullName">الاسم الثلاثي *</label><input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="3"></div>
+                <div class="form-group"><label for="gender">الجنس *</label><select id="gender" name="gender" required><option value="">اختر</option><option>ذكر</option><option>أنثى</option></select></div>
+                <div class="form-group"><label for="age">العمر *</label><input type="number" min="4" max="90" step="any" id="age" name="age" inputmode="numeric" required placeholder="مثال: 28"></div>
+                <div class="form-group"><label for="phone">رقم الهاتف *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+                <div class="form-group"><label for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" autocomplete="email"></div>
+              </div>
+              
+              <h3 class="section-title"><i class="ic" data-ic="users"></i>بيانات ولي الأمر <span class="field-hint">لو العميل تحت 18</span></h3>
+                <div class="form-grid">
+                  <div class="form-group"><label for="guardianName">اسم ولي الأمر</label><input type="text" id="guardianName" name="guardianName" autocomplete="off" placeholder="اسم الأب أو الأم"></div>
+                  <div class="form-group"><label for="guardianPhone">رقم ولي الأمر</label><input type="tel" id="guardianPhone" name="guardianPhone" dir="ltr" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></div>
+                </div>
+                <p class="hint">بيتنطبق على كل عميل تحت 18 سنة، وبيظهر للكوتش في صفحته.</p>
+              </div>
+                            <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+            </section>
+
+<section class="page" data-step="3" data-page="packages" id="packagesPage">
               <h2>اختار الباقة</h2>
 <div class="en ehl">choose your package</div>
               <p class="page-desc">الأسعار بالجنيه المصري، إجمالية للمدة. اختار الباقة والمدة والسعر بيتحدّث فورًا.</p>
@@ -302,28 +323,11 @@
               <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
             </section>
 
-<section class="page" data-step="3" data-page="personal" data-returning-skip="1">
-              <h2>بياناتك وهدفك</h2>
-<div class="en ehl">your details & goal</div>
-              <p class="page-desc">بياناتك الأساسية، ونوعك، والهدف اللي بتشتغل عليه.</p>
-              <div class="locked-note" id="lockedNote" hidden>
-                <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                <span>دي بياناتك الأساسية من تسجيلك قبل كده، مقفولة عشان متكتبهاش تاني. لو فيها حاجة غلط، كلّم الكوتش على واتساب وهو يعدّلها لك.</span>
-              </div>
-              <div class="form-grid">
-                <div class="form-group"><label for="fullName">الاسم الثلاثي *</label><input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="3"></div>
-                <div class="form-group"><label for="gender">الجنس *</label><select id="gender" name="gender" required><option value="">اختر</option><option>ذكر</option><option>أنثى</option></select></div>
-                <div class="form-group"><label for="age">العمر *</label><input type="number" min="4" max="90" step="any" id="age" name="age" inputmode="numeric" required placeholder="مثال: 28"></div>
-                <div class="form-group"><label for="height">الطول (سم) *</label><input type="number" min="80" max="220" step="any" id="height" name="height" inputmode="decimal" required placeholder="مثال: 175"></div>
-                <div class="form-group"><label for="weight">الوزن (كجم) *</label><input type="number" min="10" max="250" id="weight" name="weight" step="any" inputmode="decimal" required placeholder="مثال: 80"></div>
-                <div class="form-group"><label for="phone">رقم الهاتف *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
-                <div class="form-group"><label for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" autocomplete="email"></div>
-              </div>
-              
-              <h2>من أنت وما هدفك؟</h2>
-<div class="en ehl">about you & your goal</div>
-              <p class="page-desc">اختار فئتك، وبعدها الهدف الأساسي.</p>
-              <fieldset class="choice-fieldset">
+<section class="page" data-step="4" data-page="goal" id="goalPage">
+              <h2>هدفك</h2>
+<div class="en ehl">your goal</div>
+              <p class="page-desc">نوعك، والهدف اللي بتشتغل عليه، وطولك ووزنك.</p>
+<fieldset class="choice-fieldset">
                 <legend class="sr-only">نوع العميل</legend>
                 <div class="type-grid">
                   <label class="type-card"><input type="radio" name="clientType" value="gym" required><span>🏋️</span><strong>لاعب جيم</strong></label>
@@ -331,7 +335,6 @@
                   <label class="type-card"><input type="radio" name="clientType" value="athlete" required><span>⚽</span><strong>رياضي</strong></label>
                   <label class="type-card"><input type="radio" name="clientType" value="normal" required><span>👤</span><strong>شخص عادي</strong></label>
                 </div>
-              </fieldset>
               <h3 class="section-title"><i class="ic" data-ic="target"></i>الهدف الأساسي</h3>
 <div class="en ehl">main goal</div>
               <fieldset class="choice-fieldset">
@@ -346,7 +349,6 @@
                   <label class="goal-card"><input type="radio" name="goal" value="competition" required><span class="goal-icon">🥇</span><strong>الاستعداد لبطولة</strong><small>تجهيز غذائي وتدريبي مناسب لفترة المنافسة.</small></label>
                   <label class="goal-card"><input type="radio" name="goal" value="other" required><span class="goal-icon">✍️</span><strong>هدف آخر</strong><small>حدد هدفاً مختلفاً عن الاختيارات السابقة.</small></label>
                 </div>
-              </fieldset>
               <div class="conditional-panel" id="otherGoalGroup" hidden>
                 <h3 class="section-title">تفاصيل إضافية</h3>
 <div class="en ehl">extra details</div>
@@ -354,19 +356,47 @@
                   <div class="form-group"><label for="otherGoal">ما الهدف الذي ترغب في تحقيقه؟</label><input type="text" id="otherGoal" name="otherGoal" placeholder="يرجى توضيح الهدف المطلوب"></div>
                 </div>
               </div>
-              <div class="form-group"><label for="goalWeight">الوزن المستهدف</label><input type="number" min="10" max="250" id="goalWeight" name="goalWeight" step="any" inputmode="decimal" placeholder="مثال: 75"></div>
+              <div class="form-group"><label for="height">الطول (سم) *</label><input type="number" min="80" max="220" step="any" id="height" name="height" inputmode="decimal" required placeholder="مثال: 175"></div>
+                <div class="form-group"><label for="weight">الوزن (كجم) *</label><input type="number" min="10" max="250" id="weight" name="weight" step="any" inputmode="decimal" required placeholder="مثال: 80"></div>
+                <div class="form-group"><label for="goalWeight">الوزن المستهدف</label><input type="number" min="10" max="250" id="goalWeight" name="goalWeight" step="any" inputmode="decimal" placeholder="مثال: 75"></div>
               <div class="guardian" id="guardianBlock" hidden>
-                <h3 class="section-title"><i class="ic" data-ic="users"></i>بيانات ولي الأمر <span class="field-hint">لو العميل تحت 18</span></h3>
-                <div class="form-grid">
-                  <div class="form-group"><label for="guardianName">اسم ولي الأمر</label><input type="text" id="guardianName" name="guardianName" autocomplete="off" placeholder="اسم الأب أو الأم"></div>
-                  <div class="form-group"><label for="guardianPhone">رقم ولي الأمر</label><input type="tel" id="guardianPhone" name="guardianPhone" dir="ltr" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"></div>
-                </div>
-                <p class="hint">بيتنطبق على كل عميل تحت 18 سنة، وبيظهر للكوتش في صفحته.</p>
-              </div>
-              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
+                              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
             </section>
 
-<section class="page" data-step="4" data-page="nutrition" data-returning-skip="1">
+<section class="page" data-step="5" data-page="agreement" id="agreementPage">
+              <h2><i class="ic" data-ic="check"></i> الإقرار</h2>
+<div class="en ehl">confirmation</div>
+              <p class="page-desc">أؤكد إن البيانات اللي كتبتها صحيحة على قد ما أعرف، وموافق إنها تُستخدم لإعداد البرنامج الغذائي أو التدريبي ومتابعتي بس.</p>
+              <p class="page-desc">بياناتي محفوظة، ومش بتتشارك مع أي طرف تاني من غير موافقتي.</p>
+              <label class="agree"><input type="checkbox" id="agree" name="agree" required> لقد قرأت وأوافق على <a class="legal-link" href="terms.html" target="_blank" rel="noopener">الشروط</a> و<a class="legal-link" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</label>
+              <p class="hint"><i class="ic" data-ic="shield"></i> جميع الصور تُعامل بسرية تامة، ولا يتم نشرها أو استخدامها في أي مواد دعائية إلا بعد الحصول على موافقة كتابية منك.</p>
+              <div id="formMessage" class="form-message" role="alert" aria-live="assertive"></div>
+              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn" id="agreeNext">التالي</button></div>
+            </section>
+
+<section class="page" data-step="6" data-page="payment" id="paymentPage">
+              <h2>الدفع</h2>
+<div class="en ehl">payment</div>
+              <p class="page-desc">حوّل المبلغ، وارفع صورة التحويل — أو ابعت الإثبات على واتساب.</p>
+<h3 class="section-title"><i class="ic" data-ic="money"></i>الدفع</h3>
+<div class="en ehl">payment</div>
+              <div class="pay-panel">
+                <div class="pay-due"><span>المطلوب للباقة والمدة اللي اخترتها</span><b id="payAmount">—</b></div>
+                <div class="pay-methods" id="payMethods"></div>
+                <p class="hint">حوّل المبلغ على الطريقة اللي تريحك، وبعدها ارفع صورة التحويل تحت.</p>
+              </div>
+              <div class="pay-upload">
+                <h3 class="section-title"><i class="ic" data-ic="money"></i>صورة تحويل الدفع</h3>
+<div class="en ehl">transfer receipt</div>
+                <div class="upload-grid upload-grid-single">
+                  <div class="upload-card"><label for="transferPhoto">صورة التحويل</label><input type="file" id="transferPhoto" name="transferPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="transferPhoto" aria-live="polite"></div></div>
+                </div>
+                <label class="agree agree-inline"><input type="checkbox" id="transferOnWhatsApp" name="transferOnWhatsApp"> مش قادر أرفعها دلوقتي — هبعت إثبات التحويل على واتساب.</label>
+              </div>
+                            <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="submit" id="submitBtn" class="submit-btn">إرسال الطلب</button></div>
+            </section>
+
+<section class="page" data-step="7" data-page="nutrition" id="nutritionPage">
               
               <h3 class="section-title">تفاصيل النشاط الرياضي</h3>
 <div class="en ehl">training activity</div>
@@ -430,7 +460,7 @@
               <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
             </section>
 
-<section class="page" data-step="5" data-page="health">
+<section class="page" data-step="8" data-page="health" id="healthPage">
               <h2><i class="hic" data-ic="heart"></i>الحالة الصحية والقياسات</h2>
 <div class="en ehl">health & measurements</div>
               <p class="page-desc">المعلومات دي بتساعدني أبني برنامج آمن ودقيق. أي حقل مش متاح عندك، سيبه فاضي.</p>
@@ -584,7 +614,7 @@
               <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
             </section>
 
-<section class="page" data-step="6" data-page="photos">
+<section class="page" data-step="9" data-page="photos" id="photosPage">
               <h2><i class="hic" data-ic="camera"></i>الصور والملاحظات</h2>
 <div class="en ehl">photos & notes</div>
               <p class="page-desc">الصور اختيارية، لكنها بتفرق في دقة التقييم. ولو عندك ملاحظة مهمة، اكتبها في آخر القسم.</p>
@@ -595,37 +625,11 @@
                 <div class="upload-card"><label for="leftPhoto">الجانب الأيسر</label><input type="file" id="leftPhoto" name="leftPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="leftPhoto" aria-live="polite"></div></div>
               </div>
               <p class="hint">الحد الأقصى لكل صورة 5MB. بعد إعادة فتح الصفحة قد تحتاج لاختيار الصور مرة أخرى لأسباب أمنية في المتصفح.</p>
-              <h3 class="section-title"><i class="ic" data-ic="money"></i>الدفع</h3>
-<div class="en ehl">payment</div>
-              <div class="pay-panel">
-                <div class="pay-due"><span>المطلوب للباقة والمدة اللي اخترتها</span><b id="payAmount">—</b></div>
-                <div class="pay-methods" id="payMethods"></div>
-                <p class="hint">حوّل المبلغ على الطريقة اللي تريحك، وبعدها ارفع صورة التحويل تحت.</p>
-              </div>
-              <div class="pay-upload">
-                <h3 class="section-title"><i class="ic" data-ic="money"></i>صورة تحويل الدفع</h3>
-<div class="en ehl">transfer receipt</div>
-                <div class="upload-grid upload-grid-single">
-                  <div class="upload-card"><label for="transferPhoto">صورة التحويل</label><input type="file" id="transferPhoto" name="transferPhoto" accept="image/jpeg,image/png,image/webp"><div class="preview" data-preview-for="transferPhoto" aria-live="polite"></div></div>
-                </div>
-                <label class="agree agree-inline"><input type="checkbox" id="transferOnWhatsApp" name="transferOnWhatsApp"> مش قادر أرفعها دلوقتي — هبعت إثبات التحويل على واتساب.</label>
-              </div>
               <h3 class="section-title"><i class="ic" data-ic="book"></i>ملاحظات إضافية</h3>
 <div class="en ehl">extra notes</div>
               <label class="sr-only" for="notes">ملاحظات إضافية</label>
               <textarea id="notes" name="notes" rows="7" placeholder="أضف أي معلومات إضافية ترغب في توضيحها..."></textarea>
-              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
-            </section>
-
-<section class="page" data-step="7" data-page="agreement">
-              <h2><i class="ic" data-ic="check"></i> الإقرار</h2>
-<div class="en ehl">confirmation</div>
-              <p class="page-desc">أؤكد إن البيانات اللي كتبتها صحيحة على قد ما أعرف، وموافق إنها تُستخدم لإعداد البرنامج الغذائي أو التدريبي ومتابعتي بس.</p>
-              <p class="page-desc">بياناتي محفوظة، ومش بتتشارك مع أي طرف تاني من غير موافقتي.</p>
-              <label class="agree"><input type="checkbox" id="agree" name="agree" required> لقد قرأت وأوافق على <a class="legal-link" href="terms.html" target="_blank" rel="noopener">الشروط</a> و<a class="legal-link" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</label>
-              <p class="hint"><i class="ic" data-ic="shield"></i> جميع الصور تُعامل بسرية تامة، ولا يتم نشرها أو استخدامها في أي مواد دعائية إلا بعد الحصول على موافقة كتابية منك.</p>
-              <div id="formMessage" class="form-message" role="alert" aria-live="assertive"></div>
-              <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="submit" id="submitBtn" class="submit-btn">إرسال الطلب</button></div>
+                            <div class="navigation"><button type="button" class="prev-btn">السابق</button><button type="button" class="next-btn">التالي</button></div>
             </section>
 
             <section class="page system-page" data-page="loading" aria-live="polite">
@@ -683,7 +687,7 @@
 
   <script src="js/config.js?v=2.3.0" defer></script>
   <script src="js/navigation.js?v=2.3.0" defer></script>
-  <script src="js/validation.js?v=2.3.0" defer></script>
+  <script src="js/validation.js?v=2.3.1" defer></script>
   <script src="js/upload.js?v=2.3.0" defer></script>
   <script src="js/api.js?v=2.3.0" defer></script>
   <script src="js/ui.js?v=2.3.0" defer></script>

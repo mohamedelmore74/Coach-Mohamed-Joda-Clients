@@ -31,7 +31,7 @@ window.MJValidation = (() => {
   function validateStep(page) {
     clearErrors(page);
 
-    if (page.dataset.page === "photos") {
+    if (page.dataset.page === "photos" || page.dataset.page === "payment") {
       return window.MJUpload.validate(page);
     }
 
