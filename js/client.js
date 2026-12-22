@@ -787,6 +787,7 @@
     }
     renderFiles(data);
     renderCover(data);
+    if (window.MJUpsell) window.MJUpsell.render(data.package || data.packageLabel || "");
     renderPrivacy(data);
   }
 
