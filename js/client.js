@@ -309,7 +309,7 @@
       return;
     }
     adviceSec.hidden = false;
-    adviceBox.textContent = now.advice;
+    adviceBox.textContent = arDigits(now.advice);
   }
 
   function fileIcon(kind) {
@@ -358,7 +358,7 @@
     }
     coverSec.hidden = false;
     items.forEach(function (text) {
-      coverBox.appendChild(el("li", "", text));
+      coverBox.appendChild(el("li", "", arDigits(text)));
     });
   }
 
@@ -533,7 +533,7 @@
     list.innerHTML = "";
     items.forEach(function (text) {
       var li = document.createElement("li");
-      li.textContent = text;
+      li.textContent = arDigits(text);
       list.appendChild(li);
     });
   }
