@@ -152,6 +152,14 @@
     const valid = window.MJValidation.validateStep(currentPage);
     if (!valid) return;
 
+    // nothing leaves the page while registration is closed: the answers stay in
+    // this browser and the visitor is told plainly that nothing was sent
+    if (window.MJ_CONFIG.SUBMISSIONS_OPEN === false) {
+      window.MJState.save();
+      showPage(getPageByName("closed"));
+      return;
+    }
+
     showPage(getPageByName("loading"));
     try {
       const client = window.MJState.collect();

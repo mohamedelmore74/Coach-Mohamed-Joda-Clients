@@ -4,6 +4,9 @@ window.MJApi = (() => {
   }
 
   async function submit(payload) {
+    if (window.MJ_CONFIG && window.MJ_CONFIG.SUBMISSIONS_OPEN === false) {
+      return { ok: false, closed: true, message: "التسجيل مش مفتوح دلوقتي." };
+    }
     const endpoint = getEndpoint();
     if (!endpoint) {
       throw new Error("لم يتم ضبط رابط Google Apps Script في ملف config.js.");
