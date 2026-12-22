@@ -41,69 +41,25 @@ window.MJPortalDemo = (function () {
 
   var CLIENTS = [
     {
-      code: "YZ-A-274",
+      code: "TJ-A-100",
       clientId: "C-0001",
-      name: "يزن مصطفى يونس",
+      name: "عميل تجريبي",
       package: "انطلاقة",
       packageLabel: "انطلاقة",
       duration: "شهر — ديسمبر ٢٠٢٦",
       startDate: "2026-12-01",
       endDate: "2026-12-31",
-      isMinor: true,
-      guardianName: "ولي أمر يزن",
+      isMinor: false,
+      guardianName: "",
       paymentStatus: "مدفوع",
       paidUntil: "ديسمبر ٢٠٢٦",
-      agreedList: "الباقة الأولى (انطلاقة) — شهر، مدفوع ديسمبر.\nالخطة من ٢١ ديسمبر ٢٠٢٦ لـ ٤ يناير ٢٠٢٧.\n٤ سباحة + ٢ فيتنس + يوم راحة.\nقياسات ووزن كل أسبوعين مع صورة.\nأي استفسار على واتساب مباشرة.",
+      agreedList: "دي صفحة تجريبية للعرض بس — مش عميل حقيقي.\nالباقة (انطلاقة) — شهر.\nالخطة بتتحدّث مرة في الشهر.\nالقياسات كل أسبوعين مع صورة.\nأي استفسار على واتساب مباشرة.",
       periods: [
-        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 49.5, height: 152, bodyFat: 3.6, muscle: 43.6, visceral: 1.8, water: 61.7, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
-          advice: "جسمك جاهز. اللي فاضل في دماغك — والسباح اللي بيكمّل هو اللي بيفوز، مش اللي بيبدأ أسرع.\nالفينش مش قوة، الفينش عادة. في كل تمرين خلّي آخر ٥٠ متر أقوى من أول ٥٠. مش أسرع — أقوى.\nنام ٨–٩ ساعات. النوم هو اللي بيبني التركيز، أكتر من أي تمرين.\nاشرب كل نص ساعة أثناء التمرين. أول حاجة بتضيع منك لما تقل مية هي تركيزك.\nلو حسيت إنك مش مركز، قف ١٠ ثواني، خد نفس، وارجع. مش مطلوب منك تكون مركز ١٠٠٪ طول الوقت، المطلوب ترجع بسرعة.\nقيس كل أسبوعين وابعتلي. الأرقام بتوريك إنك بتتحسن في الأيام اللي حاسس فيها إنك واقف." },
-      ],
-      files: []
-    },
-    {
-      code: "PN8H-3VY6",
-      clientId: "C-0002",
-      name: "ساجد",
-      package: "انطلاقة",
-      packageLabel: "انطلاقة",
-      duration: "شهر",
-      startDate: "2026-12-01",
-      endDate: "2026-12-31",
-      isMinor: true,
-      guardianName: "ولي أمر ساجد",
-      periods: [
-        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 22.8, height: 121, bodyFat: 17.2, muscle: 15.1, visceral: 2, water: 58.4, chest: 60, waist: 56, hips: 62, abdomen: 58, arm: 17, thigh: 32,
-          advice: "الأسبوع الأول كان صعب شوية في الفطار، وبعدها بقى عادي. زوّدنا اللبن والجبن والبيض، وقللنا الحلويات لمرتين في الأسبوع.\n\nالحركة: سباحة مرتين + لعب في النادي. مفيش أي تمرين أثقال في السن ده." },
-        { periodLabel: "نوفمبر ٢٠٢٦", date: "2026-11-01", weight: 23.5, height: 120.5, bodyFat: 18.1, muscle: 14.9, visceral: 2, water: 57.9, chest: 60, waist: 58, hips: 62, abdomen: 60, arm: 16.8, thigh: 32,
-          advice: "قياسات البداية." }
+        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 62.4, height: 165, bodyFat: 21.5, muscle: 34.8, visceral: 5, water: 56.2, chest: 88, waist: 74, hips: 92, abdomen: 80, arm: 27, thigh: 52,
+          advice: "دي صفحة تجريبية عشان تشوف شكل الصفحة بس.\nالأرقام والنصيحة اللي هنا معمولة للعرض، مش بتاعة حد.\nلما يبقى فيه عميل حقيقي، نصيحته بتتكتب له من الكوتش." }
       ],
       files: [
-        { id: "sajed-plan", label: "خطة ديسمبر", kind: "plan", date: "2026-12-01", size: "1.1 ميجا" }
-      ]
-    },
-    {
-      code: "TW5D-9BXN",
-      clientId: "C-0003",
-      name: "زينب",
-      package: "تحوّل",
-      packageLabel: "تحوّل",
-      duration: "3 شهور",
-      startDate: "2026-10-01",
-      endDate: "2026-12-31",
-      isMinor: true,
-      guardianName: "ولي أمر زينب",
-      periods: [
-        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 61.2, height: 163, bodyFat: 27.4, muscle: 24.6, visceral: 6, water: 52.8, chest: 90, waist: 74, hips: 96, abdomen: 82, arm: 28, thigh: 56,
-          advice: "الشهر التالت والأخير في الباقة. الالتزام كان عالي جداً، 92% من الأيام.\n\nبنشتغل دلوقتي على تثبيت الوزن: سعرات أعلى شوية، ونفس عدد أيام التمرين. الهدف من الشهر الجاي إن الوزن يفضل ثابت مش ينزل." },
-        { periodLabel: "نوفمبر ٢٠٢٦", date: "2026-11-01", weight: 63.8, height: 163, bodyFat: 29.1, muscle: 24.1, visceral: 7, water: 51.9, chest: 91, waist: 78, hips: 97, abdomen: 86, arm: 27.5, thigh: 56.5,
-          advice: "الشهر التاني: زوّدنا الكارديو وثبّتنا البروتين. الفرق بان في الوسط والأرداف." },
-        { periodLabel: "أكتوبر ٢٠٢٦", date: "2026-10-01", weight: 66, height: 162, bodyFat: 31.2, muscle: 23.8, visceral: 8, water: 51.2, chest: 92, waist: 82, hips: 98, abdomen: 90, arm: 27, thigh: 57,
-          advice: "قياسات البداية قبل الباقة." }
-      ],
-      files: [
-        { id: "zainab-next", label: "خطة يناير — التثبيت", kind: "next", date: "2026-12-20", size: "1.3 ميجا" },
-        { id: "zainab-plan", label: "خطة ديسمبر", kind: "plan", date: "2026-12-01", size: "1.3 ميجا" },
-        { id: "zainab-report", label: "تقرير التقدّم — 3 شهور", kind: "report", date: "2026-12-15", size: "0.8 ميجا" }
+        { id: "demo-plan", label: "ملف تجريبي", kind: "plan", date: "2026-12-01", size: "0.2 ميجا" }
       ]
     }
   ];
