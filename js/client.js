@@ -145,14 +145,12 @@
   /* One photo per client, and no photo means no frame at all. The file is
      photos/<clientId>.jpg, or any name set in js/client-photos.js. Adding a
      photo is dropping the file in; nothing here changes again. */
-  /* ---------- Arabic-Indic digits in prose ----------
-     The page speaks Arabic, so a number inside a sentence reads in Arabic-Indic
-     digits. A figure that sits alone in a card or a chip stays Latin. */
-  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-  function arDigits(value) {
-    return String(value == null ? "" : value)
-      .replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); })
-      .replace(/\./g, "\u066B");
+  /* ---------- a number inside a sentence ----------
+     The page speaks Arabic, so a number in a sentence reads in Arabic-Indic
+     digits with the Arabic decimal separator. A figure that sits alone in a
+     card or a chip stays Latin. */
+  function arNum(value) {
+    return arDigits(String(value == null ? "" : value).replace(/\./g, "\u066B"));
   }
 
   /* ---------- the coach's note on one client's InBody reading ----------
@@ -609,8 +607,8 @@
       when.textContent = p.periodLabel || p.date || "";
       var what = document.createElement("b");
       var bits = [];
-      if (p.height) bits.push(arDigits(p.height) + " سم");
-      if (p.weight) bits.push(arDigits(p.weight) + " كجم");
+      if (p.height) bits.push(arNum(p.height) + " سم");
+      if (p.weight) bits.push(arNum(p.weight) + " كجم");
       what.textContent = bits.join(" · ");
       row.appendChild(when);
       row.appendChild(what);
@@ -673,7 +671,7 @@
       MEAS.forEach(function (meta) {
         var v = numInbody(now[meta.key]);
         if (v === null) return;
-        parts.push(meta.label + " " + arDigits(v) + " سم");
+        parts.push(meta.label + " " + arNum(v) + " سم");
       });
       measLine.hidden = parts.length === 0;
       measLine.textContent = "";
