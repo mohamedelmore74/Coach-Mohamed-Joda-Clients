@@ -155,7 +155,7 @@ tr.on td{background:rgba(212,175,55,.07)}
 
 <div class="toast" id="toast"></div>
 
-<script src="js/config.js?v=2.4.0"></script>
+<script src="js/config.js?v=2.4.1"></script>
 <script>
 (function () {
   "use strict";
@@ -190,7 +190,7 @@ tr.on td{background:rgba(212,175,55,.07)}
       (duration ? " لمدة " + duration : "") + ".\n" +
       "كود العميل: " + (code || "") + " — احتفظ بيه، بيه تفتح صفحتك الخاصة على الموقع وتشوف بياناتك وخطتك.\n" +
       "خطتك توصلك في خلال 48 ساعة بحد أقصى.\n" +
-      "أي استفسار أنا موجود على واتساب في مواعيد العمل.\n" +
+      "أي استفسار أنا موجود على WhatsApp في مواعيد العمل.\n" +
       "كوتش محمد جودة";
   }
 
@@ -493,11 +493,11 @@ tr.on td{background:rgba(212,175,55,.07)}
         document.getElementById("newcode").innerHTML =
           '<div class="codebox"><span>الكود بتاع ' + esc(fields.name) + ' (بيظهر مرة واحدة):</span><b>' + esc(result.code) +
           '</b><button class="btn" id="copyNew">انسخ</button></div>' +
-          '<div class="note">الكود بيظهر مرة واحدة بس. ابعتهوله من زرار الواتساب ده، والرسالة جاهزة.' +
+          '<div class="note">الكود بيظهر مرة واحدة بس. ابعتهوله من زرار WhatsApp ده، والرسالة جاهزة.' +
             (result.linked ? ' اتربطت ' + result.linked + ' استمارة قديمة بنفس الرقم، فتاريخه محفوظ.' : '') + '</div>' +
           '<div class="actions"><a class="btn gold" target="_blank" rel="noopener" href="' +
             esc(confirmHref_(fields.phone, fields.name, fields.package, fields.duration, result.code)) +
-            '">ابعت التأكيد على واتساب</a></div>';
+            '">ابعت التأكيد على WhatsApp</a></div>';
         document.getElementById("copyNew").addEventListener("click", function () {
           navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
         });
@@ -608,7 +608,7 @@ tr.on td{background:rgba(212,175,55,.07)}
           '<td><button class="btn danger" data-act="remove-file" data-id="' + esc(f.id) + '">شيل</button></td></tr>';
       }).join("") || '<tr><td colspan="4" style="color:#9c9c9c">مفيش ملفات.</td></tr>') + '</tbody></table></div>';
     html += '<div class="grid" id="fileform" style="margin-top:12px">' +
-      '<div class="f wide"><label>لينك ملف الدرايف</label><input data-file="link" type="text" placeholder="https://drive.google.com/file/d/..."></div>' +
+      '<div class="f wide"><label>Link ملف Drive</label><input data-file="link" type="text" placeholder="https://drive.google.com/file/d/..."></div>' +
       '<div class="f"><label>اسم الملف</label><input data-file="label" type="text" placeholder="خطة ديسمبر"></div>' +
       '<div class="f"><label>النوع</label><select data-file="kind"><option value="plan">خطة</option><option value="training">تدريب</option><option value="report">تقرير</option><option value="next">خطة الشهر القادم</option></select></div>' +
       '</div><div class="actions" style="margin-top:10px"><button class="btn" data-act="attach-file">اربط الملف</button></div>';
@@ -660,7 +660,7 @@ tr.on td{background:rgba(212,175,55,.07)}
               '<div class="actions"><button class="btn ghost" data-act="hide-code">اخفيه</button>' +
               '<a class="btn gold" target="_blank" rel="noopener" href="' +
                 esc(confirmHref_(client.phone, client.name, client.package, client.duration, result.code)) +
-                '">ابعته على واتساب</a></div>';
+                '">ابعته على WhatsApp</a></div>';
             var copy = document.querySelector('[data-act="copy-code"]');
             if (copy) copy.addEventListener("click", function () {
               navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
@@ -681,7 +681,7 @@ tr.on td{background:rgba(212,175,55,.07)}
               '<div class="note">القديم بطل شغال. ابعتهوله من هنا والرسالة جاهزة.</div>' +
               '<div class="actions"><a class="btn gold" target="_blank" rel="noopener" href="' +
                 esc(confirmHref_(client.phone, client.name, client.package, client.duration, result.code)) +
-                '">ابعت التأكيد على واتساب</a></div>';
+                '">ابعت التأكيد على WhatsApp</a></div>';
             document.querySelector('[data-act="copy-code"]').addEventListener("click", function () {
               navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
             });
@@ -742,7 +742,7 @@ tr.on td{background:rgba(212,175,55,.07)}
           var link = panel.querySelector('[data-file="link"]').value.trim();
           var label = panel.querySelector('[data-file="label"]').value.trim();
           var kind = panel.querySelector('[data-file="kind"]').value;
-          if (!link) { toast("حط لينك الملف الأول", true); return; }
+          if (!link) { toast("حط Link الملف الأول", true); return; }
           call("adminAttachFile", client.clientId, link, label, kind)
             .then(function () { toast("الملف اتربط"); openClient(client.clientId); })
             .catch(function (e) { toast("فشل: " + (e.message || e), true); });
@@ -806,7 +806,7 @@ tr.on td{background:rgba(212,175,55,.07)}
       button.disabled = false;
       if (!result || !result.ok) {
         var msg = (result && result.message) || "مش قادر أدخل.";
-        if (state.notReady) msg = "السيرفر لسه محتاج النشر. لو لسه ما نزّلتش سكربت جوجل، ده السبب.";
+        if (state.notReady) msg = "السيرفر لسه محتاج النشر. لو لسه ما نزّلتش سكربت Google، ده السبب.";
         $("loginMsg").textContent = msg;
         $("secretInput").value = "";
         $("secretInput").focus();
@@ -824,7 +824,7 @@ tr.on td{background:rgba(212,175,55,.07)}
       button.disabled = false;
       var text = String((error && error.message) || error || "");
       if (state.notReady || /UNKNOWN|Unexpected|JSON|Failed|NetworkError|load failed/i.test(text)) {
-        text = "السيرفر لسه محتاج النشر. لو لسه ما نزّلتش سكربت جوجل، ده السبب.";
+        text = "السيرفر لسه محتاج النشر. لو لسه ما نزّلتش سكربت Google، ده السبب.";
       }
       $("loginMsg").textContent = "مش قادر أدخل: " + text;
     });
@@ -861,11 +861,11 @@ tr.on td{background:rgba(212,175,55,.07)}
       }
       if (!info || typeof info.configured === "undefined") {
         state.notReady = true;
-        $("gateFoot").textContent = "الصفحة متصلة، بس سكربت جوجل لسه محتاج النشر قبل ما الدخول يشتغل.";
+        $("gateFoot").textContent = "الصفحة متصلة، بس سكربت Google لسه محتاج النشر قبل ما الدخول يشتغل.";
       }
     }).catch(function () {
       state.notReady = true;
-      $("gateFoot").textContent = "مش قادر أوصل للسيرفر. سكربت جوجل لسه محتاج النشر.";
+      $("gateFoot").textContent = "مش قادر أوصل للسيرفر. سكربت Google لسه محتاج النشر.";
     });
     showGate("");
   } else {

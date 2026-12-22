@@ -11,7 +11,7 @@
   TIKTOK: "https://vt.tiktok.com/ZSCQErKAA/",
   REQUIRED_PHOTOS: ["frontPhoto", "backPhoto", "rightPhoto", "leftPhoto"],
   UPLOAD_FIELDS: {
-    inbodyPhoto: { label: "صورة الانبودي", required: false },
+    inbodyPhoto: { label: "صورة InBody", required: false },
     transferPhoto: { label: "صورة تحويل الدفع", required: true, waivableBy: "transferOnWhatsApp" }
   },
   PAYMENT_METHODS: [

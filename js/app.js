@@ -194,7 +194,7 @@
 
       showPage(getPageByName("success"));
     } catch (error) {
-      document.getElementById("errorText").textContent = error.message || "يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.";
+      document.getElementById("errorText").textContent = error.message || "يرجى المحاولة مرة أخرى أو التواصل عبر WhatsApp.";
       showPage(getPageByName("error"));
     }
   }

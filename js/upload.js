@@ -97,7 +97,7 @@ window.MJUpload = (() => {
         host.classList.add("field-error");
         const error = document.createElement("small");
         error.className = "error-text";
-        error.textContent = "لازم ترفع " + spec.label + "، أو علّم على إنك هتبعت على واتساب.";
+        error.textContent = "لازم ترفع " + spec.label + "، أو علّم على إنك هتبعت على WhatsApp.";
         host.appendChild(error);
       }
       ok = false;

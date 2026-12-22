@@ -36,7 +36,7 @@
     var named = state.package && !onSystemPage();
     var label = named
       ? "كلم الكوتش عن " + state.package
-      : "كلم الكوتش على واتساب";
+      : "كلم الكوتش على WhatsApp";
     fab.setAttribute("aria-label", label);
     var tip = fab.querySelector(".wa-tip");
     if (tip) {

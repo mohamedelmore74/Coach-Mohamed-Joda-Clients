@@ -11,7 +11,7 @@
     p.className = "reg-note reg-note-inline";
     p.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i>' +
       '<span>التسجيل مش مفتوح دلوقتي — هيفتح قريب إن شاء الله.</span>' +
-      '<a href="https://wa.me/201069856507" target="_blank" rel="noopener">كلم الكوتش على واتساب</a>';
+      '<a href="https://wa.me/201069856507" target="_blank" rel="noopener">كلم الكوتش على WhatsApp</a>';
     return p;
   }
 

@@ -103,7 +103,7 @@
 
     if (out.whats) {
       var msg = "أهلاً كوتش محمد، حسبت احتياجي على الحاسبة في الموقع: " +
-        kcal + " سعرة في اليوم — بروتين " + protein + " جم، كارب " + carbs + " جم، دهون " + fat + " جم. " +
+        kcal + " سعرة في اليوم — Protein " + protein + " جم، كارب " + carbs + " جم، دهون " + fat + " جم. " +
         "عايز أعرف إزاي أطبّقها.";
       out.whats.href = "https://wa.me/201069856507?text=" + encodeURIComponent(msg);
     }

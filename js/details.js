@@ -59,7 +59,7 @@
       showPage(byName("ready"));
     }).catch(function (error) {
       var box = document.getElementById("errorText");
-      if (box) box.textContent = error.message || "يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.";
+      if (box) box.textContent = error.message || "يرجى المحاولة مرة أخرى أو التواصل عبر WhatsApp.";
       showPage(byName("error"));
     });
   }
