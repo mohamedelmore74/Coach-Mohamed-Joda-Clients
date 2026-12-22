@@ -310,3 +310,41 @@ table.cmp td.r { color: #bdbdbd; }
 @media (max-width: 720px) {
   .upkgs { grid-template-columns: 1fr; }
 }
+
+/* ---------- a locked feature inside the client page ---------- */
+.lockedbox {
+  padding: 16px 14px;
+  border: 1px dashed rgba(212, 175, 55, .42);
+  border-radius: 14px;
+  background: rgba(212, 175, 55, .05);
+}
+
+.lk-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lk-head .ic { width: 18px; height: 18px; }
+.lk-head b { color: #f7d774; font-size: .95rem; }
+
+.lk-note {
+  margin: 0 0 4px;
+  color: #e2d3a8;
+  font-size: .84rem;
+}
+
+.lk-hint {
+  margin: 0 0 10px;
+  color: #bdbdbd;
+  font-size: .78rem;
+  line-height: 1.7;
+}
+
+.delta-note a.delta-ask {
+  color: #f7d774;
+  margin-inline-start: 6px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 215, 116, .5);
+}

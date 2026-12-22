@@ -219,3 +219,14 @@ a.legal-link {
   text-decoration: none;
   border-bottom: 1px solid rgba(247, 215, 116, .45);
 }
+
+/* the coach's own door: findable, but not shouting */
+.legallinks a.coachlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f7d774;
+  border-bottom-color: rgba(247, 215, 116, .45);
+}
+
+.legallinks a.coachlink i { font-size: .72em; }

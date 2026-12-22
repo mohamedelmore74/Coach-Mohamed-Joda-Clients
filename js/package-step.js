@@ -42,15 +42,38 @@
   function toggleColourBlock(pkgKey) {
     var block = document.getElementById("pkgColourBlock");
     if (!block) return;
-    var show = Boolean(COLOUR_PACKAGES[pkgKey]);
-    block.hidden = !show;
+    // the colour choice is always on screen: locked, never hidden
+    var open = Boolean(COLOUR_PACKAGES[pkgKey]);
+    block.hidden = false;
+    block.classList.toggle("locked", !open);
     block.querySelectorAll("input").forEach(function (input) {
-      input.disabled = !show;
-      if (!show) input.checked = false;
+      input.disabled = !open;
+      if (!open) input.checked = false;
     });
-    if (show && !block.querySelector("input:checked")) {
+    if (open && !block.querySelector("input:checked")) {
       var first = block.querySelector("input");
       if (first) first.checked = true;
+    }
+    var note = document.getElementById("colourLock");
+    if (note) {
+      var locked = !open && Boolean(pkgKey);
+      note.hidden = !locked;
+      if (locked && window.MJPackages) {
+        var own = window.MJPackages.byKey(pkgKey);
+        var target = window.MJPackages.owners("form.colour")[0];
+        var text = window.MJPackages.note("form.colour") + ". لو عايز اللون، ";
+        note.textContent = text;
+        if (target) {
+          var link = document.createElement("a");
+          link.href = "https://wa.me/201069856507?text=" + encodeURIComponent(
+            "أهلاً كوتش محمد، أنا على باقة " + (own ? own.name : "") + " وعايز أعرف تفاصيل الترقية لباقة " + target.name + "."
+          );
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "اسأل عن الترقية";
+          note.appendChild(link);
+        }
+      }
     }
   }
 

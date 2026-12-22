@@ -618,3 +618,26 @@
 .lock-chip i { font-size: 10px; color: var(--gold-2); }
 
 .plan-current .hint { display: block; font-size: 12px; line-height: 1.8; color: var(--muted); }
+
+/* a package-gated block: visible, dimmed, and named */
+.pkg-extra.locked { opacity: .62; }
+.pkg-extra.locked .col-card { cursor: not-allowed; }
+.pkg-extra.locked .sw { filter: grayscale(.55); }
+
+.lockline {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px dashed rgba(212, 175, 55, .45);
+  border-radius: 10px;
+  background: rgba(212, 175, 55, .06);
+  color: #e8d9a8;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+.lockline a {
+  color: #f7d774;
+  margin-inline-start: 6px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 215, 116, .5);
+}

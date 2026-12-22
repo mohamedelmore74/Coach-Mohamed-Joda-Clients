@@ -139,9 +139,11 @@
     }
   }
 
-  function renderStats(periods) {
+  function renderStats(periods, packageName) {
     var now = periods[0] || {};
     var before = periods[1] || null;
+    var compareOpen = !window.MJPackages || window.MJPackages.has("portal.compare", packageName);
+    if (!compareOpen) before = null;
 
     statsBox.innerHTML = "";
     STATS.forEach(function (meta) {
@@ -151,8 +153,9 @@
       card.appendChild(el("div", "lab", meta.label));
       card.appendChild(el("div", "val", value));
       if (meta.unit) card.appendChild(el("div", "unit", meta.unit));
-      var delta = el("div", "d");
-      if (before) {
+      var delta = null;
+      if (compareOpen) delta = el("div", "d");
+      if (compareOpen && before) {
         var prev = Number(before[meta.key]);
         var cur = Number(now[meta.key]);
         if (!isNaN(prev) && !isNaN(cur)) {
@@ -164,10 +167,10 @@
             delta.textContent = (diff > 0 ? "▲ " : "▼ ") + text;
           }
         }
-      } else {
+      } else if (compareOpen) {
         delta.textContent = "أول قياس";
       }
-      card.appendChild(delta);
+      if (delta) card.appendChild(delta);
       statsBox.appendChild(card);
     });
 
@@ -193,8 +196,23 @@
     var bits = [];
     if (now.periodLabel) bits.push("آخر قياس: " + now.periodLabel);
     if (before && before.periodLabel) bits.push("المقارنة مع " + before.periodLabel);
-    deltaNote.hidden = bits.length === 0;
-    deltaNote.textContent = bits.join("  ·  ");
+    deltaNote.hidden = bits.length === 0 && compareOpen;
+    if (!compareOpen) {
+      deltaNote.hidden = false;
+      deltaNote.innerHTML = "";
+      deltaNote.appendChild(document.createTextNode(
+        (window.MJPackages ? window.MJPackages.note("portal.compare") : "") + ". "));
+      var ask = document.createElement("a");
+      ask.href = "https://wa.me/201069856507?text=" + encodeURIComponent(
+        "أهلاً كوتش محمد، أنا على باقة " + (packageName || "") + " وعايز أعرف تفاصيل الترقية لباقة توازن.");
+      ask.target = "_blank";
+      ask.rel = "noopener";
+      ask.textContent = "اسأل عن الترقية";
+      ask.className = "delta-ask";
+      deltaNote.appendChild(ask);
+    } else {
+      deltaNote.textContent = bits.join("  ·  ");
+    }
   }
 
   function renderAdvice(periods) {
@@ -318,10 +336,24 @@
     thigh:    { up: "زاد", down: "قلّ", flat: "ثابت" }
   };
 
-  function renderReport(periods) {
+  function renderReport(periods, packageName) {
     var now = periods[0] || {};
     var first = periods[periods.length - 1] || {};
     reportBox.innerHTML = "";
+
+    if (window.MJPackages && !window.MJPackages.has("portal.report", packageName)) {
+      reportSec.hidden = false;
+      if (cmpTable) cmpTable.closest(".cmpwrap").hidden = true;
+      if (window.MJLocked) {
+        window.MJLocked.render(reportBox, {
+          feature: "portal.report",
+          title: "التقرير والمقارنة والتحليل",
+          ownPackage: packageName,
+          hint: "المقارنة مع الفترة اللي فاتت، وتقرير مصغر، وتحليل لكل رقم في قياساتك."
+        });
+      }
+      return;
+    }
     if (cmpTable) cmpTable.querySelector("tbody").innerHTML = "";
 
     if (periods.length < 2) {
@@ -384,10 +416,25 @@
 
   function renderNextPlan(data) {
     var files = data.files || [];
+    var packageName = data.package || data.packageLabel || "";
     var next = null;
     for (var i = 0; i < files.length; i++) {
       if (files[i].kind === "next") { next = files[i]; break; }
     }
+
+    if (window.MJPackages && !window.MJPackages.has("portal.nextPlan", packageName)) {
+      nextPlanSec.hidden = false;
+      if (window.MJLocked) {
+        window.MJLocked.render(nextPlanBox, {
+          feature: "portal.nextPlan",
+          title: "خطة الشهر القادم",
+          ownPackage: packageName,
+          hint: "خطة الشهر اللي جاي بتبقى جاهزة في صفحتك قبل ما يبدأ."
+        });
+      }
+      return;
+    }
+
     if (!next) {
       nextPlanSec.hidden = true;
       return;
@@ -416,8 +463,8 @@
     renderMeta(data);
     var periods = data.periods || [];
     if (periods.length) {
-      renderStats(periods);
-      renderReport(periods);
+      renderStats(periods, data.package || data.packageLabel || "");
+      renderReport(periods, data.package || data.packageLabel || "");
       renderAdvice(periods);
       renderHistory(periods);
     }

@@ -12,19 +12,8 @@
   var sec = document.getElementById("packagesSec");
   if (!box || !sec) return;
 
-  var ORDER = [
-    { key: "start", name: "انطلاقة", en: "start" },
-    { key: "balance", name: "توازن", en: "balance" },
-    { key: "transform", name: "تحوّل", en: "transform" }
-  ];
-
-  function normalize(name) {
-    var text = String(name || "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").trim();
-    if (text.indexOf("انطلا") === 0) return "start";
-    if (text.indexOf("توازن") === 0) return "balance";
-    if (text.indexOf("تحول") === 0 || text.indexOf("تحوّل") === 0) return "transform";
-    return "";
-  }
+  var ORDER = (window.MJPackages && window.MJPackages.list()) || [];
+  function normalize(name) { return window.MJPackages ? window.MJPackages.normalize(name) : ""; }
 
   function card(item, state, ownKey) {
     var node = document.createElement("article");
@@ -51,7 +40,7 @@
 
     var list = document.createElement("ul");
     list.className = "ufeats";
-    (window.MJ_PACKAGES[item.key] || []).forEach(function (text) {
+    ((item.features) || []).forEach(function (text) {
       var li = document.createElement("li");
       li.textContent = text;
       list.appendChild(li);
