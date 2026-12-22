@@ -1155,4 +1155,6 @@ body.in-system .hero .rating,
 body.in-system .hero .subtitle,
 body.in-system .hero .subtitle2 { display: none; }
 body.in-system .hero .legallinks { margin-top: 0; }
+body.in-system .hero > *:not(.legallinks):not(.music-credit) { display: none; }
+
 body.in-system .system-page { min-height: auto; }
