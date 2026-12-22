@@ -55,7 +55,7 @@ window.MJPortalDemo = (function () {
       paidUntil: "ديسمبر ٢٠٢٦",
       agreedList: "الباقة الأولى (انطلاقة) — شهر، مدفوع ديسمبر.\nالخطة من ٢١ ديسمبر ٢٠٢٦ لـ ٤ يناير ٢٠٢٧.\n٤ سباحة + ٢ فيتنس + يوم راحة.\nقياسات ووزن كل أسبوعين مع صورة.\nأي استفسار على واتساب مباشرة.",
       periods: [
-        { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 49.5, height: 152, bodyFat: 3.6, muscle: 43.6, visceral: 1.8, water: 61.7, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
+        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 49.5, height: 152, bodyFat: 3.6, muscle: 43.6, visceral: 1.8, water: 61.7, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
           advice: "جسمك جاهز. اللي فاضل في دماغك — والسباح اللي بيكمّل هو اللي بيفوز، مش اللي بيبدأ أسرع.\nالفينش مش قوة، الفينش عادة. في كل تمرين خلّي آخر ٥٠ متر أقوى من أول ٥٠. مش أسرع — أقوى.\nنام ٨–٩ ساعات. النوم هو اللي بيبني التركيز، أكتر من أي تمرين.\nاشرب كل نص ساعة أثناء التمرين. أول حاجة بتضيع منك لما تقل مية هي تركيزك.\nلو حسيت إنك مش مركز، قف ١٠ ثواني، خد نفس، وارجع. مش مطلوب منك تكون مركز ١٠٠٪ طول الوقت، المطلوب ترجع بسرعة.\nقيس كل أسبوعين وابعتلي. الأرقام بتوريك إنك بتتحسن في الأيام اللي حاسس فيها إنك واقف." },
       ],
       files: []
@@ -72,9 +72,9 @@ window.MJPortalDemo = (function () {
       isMinor: true,
       guardianName: "ولي أمر ساجد",
       periods: [
-        { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 22.8, height: 121, bodyFat: 17.2, muscle: 15.1, visceral: 2, water: 58.4, chest: 60, waist: 56, hips: 62, abdomen: 58, arm: 17, thigh: 32,
+        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 22.8, height: 121, bodyFat: 17.2, muscle: 15.1, visceral: 2, water: 58.4, chest: 60, waist: 56, hips: 62, abdomen: 58, arm: 17, thigh: 32,
           advice: "الأسبوع الأول كان صعب شوية في الفطار، وبعدها بقى عادي. زوّدنا اللبن والجبن والبيض، وقللنا الحلويات لمرتين في الأسبوع.\n\nالحركة: سباحة مرتين + لعب في النادي. مفيش أي تمرين أثقال في السن ده." },
-        { periodLabel: "نوفمبر 2026", date: "2026-11-01", weight: 23.5, height: 120.5, bodyFat: 18.1, muscle: 14.9, visceral: 2, water: 57.9, chest: 60, waist: 58, hips: 62, abdomen: 60, arm: 16.8, thigh: 32,
+        { periodLabel: "نوفمبر ٢٠٢٦", date: "2026-11-01", weight: 23.5, height: 120.5, bodyFat: 18.1, muscle: 14.9, visceral: 2, water: 57.9, chest: 60, waist: 58, hips: 62, abdomen: 60, arm: 16.8, thigh: 32,
           advice: "قياسات البداية." }
       ],
       files: [
@@ -93,11 +93,11 @@ window.MJPortalDemo = (function () {
       isMinor: true,
       guardianName: "ولي أمر زينب",
       periods: [
-        { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 61.2, height: 163, bodyFat: 27.4, muscle: 24.6, visceral: 6, water: 52.8, chest: 90, waist: 74, hips: 96, abdomen: 82, arm: 28, thigh: 56,
+        { periodLabel: "ديسمبر ٢٠٢٦", date: "2026-12-01", weight: 61.2, height: 163, bodyFat: 27.4, muscle: 24.6, visceral: 6, water: 52.8, chest: 90, waist: 74, hips: 96, abdomen: 82, arm: 28, thigh: 56,
           advice: "الشهر التالت والأخير في الباقة. الالتزام كان عالي جداً، 92% من الأيام.\n\nبنشتغل دلوقتي على تثبيت الوزن: سعرات أعلى شوية، ونفس عدد أيام التمرين. الهدف من الشهر الجاي إن الوزن يفضل ثابت مش ينزل." },
-        { periodLabel: "نوفمبر 2026", date: "2026-11-01", weight: 63.8, height: 163, bodyFat: 29.1, muscle: 24.1, visceral: 7, water: 51.9, chest: 91, waist: 78, hips: 97, abdomen: 86, arm: 27.5, thigh: 56.5,
+        { periodLabel: "نوفمبر ٢٠٢٦", date: "2026-11-01", weight: 63.8, height: 163, bodyFat: 29.1, muscle: 24.1, visceral: 7, water: 51.9, chest: 91, waist: 78, hips: 97, abdomen: 86, arm: 27.5, thigh: 56.5,
           advice: "الشهر التاني: زوّدنا الكارديو وثبّتنا البروتين. الفرق بان في الوسط والأرداف." },
-        { periodLabel: "أكتوبر 2026", date: "2026-10-01", weight: 66, height: 162, bodyFat: 31.2, muscle: 23.8, visceral: 8, water: 51.2, chest: 92, waist: 82, hips: 98, abdomen: 90, arm: 27, thigh: 57,
+        { periodLabel: "أكتوبر ٢٠٢٦", date: "2026-10-01", weight: 66, height: 162, bodyFat: 31.2, muscle: 23.8, visceral: 8, water: 51.2, chest: 92, waist: 82, hips: 98, abdomen: 90, arm: 27, thigh: 57,
           advice: "قياسات البداية قبل الباقة." }
       ],
       files: [
