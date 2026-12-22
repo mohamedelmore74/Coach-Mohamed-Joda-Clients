@@ -41,29 +41,28 @@ window.MJPortalDemo = (function () {
 
   var CLIENTS = [
     {
-      code: "MJ4K-7Q2X",
+      code: "YZ-A-274",
       clientId: "C-0001",
       name: "يزن مصطفى يونس",
       package: "انطلاقة",
       packageLabel: "انطلاقة",
-      duration: "شهر",
+      duration: "شهر — ديسمبر ٢٠٢٦",
       startDate: "2026-12-01",
       endDate: "2026-12-31",
       isMinor: true,
       guardianName: "ولي أمر يزن",
+      paymentStatus: "مدفوع",
+      paidUntil: "ديسمبر ٢٠٢٦",
       agreedList: "الباقة الأولى (انطلاقة) — شهر، مدفوع ديسمبر.\nالخطة من ٢١ ديسمبر ٢٠٢٦ لـ ٤ يناير ٢٠٢٧.\n٤ سباحة + ٢ فيتنس + يوم راحة.\nقياسات ووزن كل أسبوعين مع صورة.\nأي استفسار على واتساب مباشرة.",
       periods: [
-        { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 52.4, height: 152, bodyFat: 19.5, muscle: 21.3, visceral: 4, water: 56.2, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
+        { periodLabel: "ديسمبر 2026", date: "2026-12-01", weight: 49.5, height: 152, bodyFat: 3.6, muscle: 43.6, visceral: 1.8, water: 61.7, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
           advice: "جسمك جاهز. اللي فاضل في دماغك — والسباح اللي بيكمّل هو اللي بيفوز، مش اللي بيبدأ أسرع.\nالفينش مش قوة، الفينش عادة. في كل تمرين خلّي آخر ٥٠ متر أقوى من أول ٥٠. مش أسرع — أقوى.\nنام ٨–٩ ساعات. النوم هو اللي بيبني التركيز، أكتر من أي تمرين.\nاشرب كل نص ساعة أثناء التمرين. أول حاجة بتضيع منك لما تقل مية هي تركيزك.\nلو حسيت إنك مش مركز، قف ١٠ ثواني، خد نفس، وارجع. مش مطلوب منك تكون مركز ١٠٠٪ طول الوقت، المطلوب ترجع بسرعة.\nقيس كل أسبوعين وابعتلي. الأرقام بتوريك إنك بتتحسن في الأيام اللي حاسس فيها إنك واقف." },,
         { periodLabel: "نوفمبر 2026", date: "2026-11-01", weight: 54.1, height: 151, bodyFat: 21.4, muscle: 20.8, visceral: 5, water: 55.1, chest: 78, waist: 71, hips: 77, abdomen: 75, arm: 24, thigh: 43.5,
           advice: "أول شهر: ثبّتنا مواعيد الأكل. الهدف كان نوقف المشروبات الغازية، وده حصل." },
         { periodLabel: "أكتوبر 2026", date: "2026-10-01", weight: 55.6, height: 151, bodyFat: 22.8, muscle: 20.4, visceral: 5, water: 54.6, chest: 79, waist: 73, hips: 78, abdomen: 77, arm: 23.5, thigh: 44,
           advice: "قياسات البداية قبل ما نبدأ." }
       ],
-      files: [
-        { id: "yazan-plan", label: "خطة ديسمبر", kind: "plan", date: "2026-12-01", size: "1.2 ميجا" },
-        { id: "yazan-gym", label: "برنامج التدريب — ديسمبر", kind: "training", date: "2026-12-01", size: "0.9 ميجا" }
-      ]
+      files: []
     },
     {
       code: "PN8H-3VY6",

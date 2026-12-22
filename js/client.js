@@ -526,7 +526,7 @@
      honestly produce in the interval — that is a measurement artefact, not progress. */
   var INBODY = [
     { key: "weight", label: "الوزن", unit: "كجم", good: 0, max: 3 },
-    { key: "muscle", label: "كتلة العضلات", unit: "كجم", good: 1, max: 2 },
+    { key: "muscle", label: "كتلة العضلات", unit: "%", good: 1, max: 2 },
     { key: "bodyFat", label: "نسبة الدهون", unit: "%", good: -1, max: 4 },
     { key: "water", label: "مية الجسم", unit: "%", good: 1, max: 4 },
     { key: "visceral", label: "الدهون الحشوية", unit: "", good: -1, max: 2 }
