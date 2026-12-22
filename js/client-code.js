@@ -108,9 +108,15 @@
     if (window.MJState) window.MJState.save();
   }
 
-  /* six characters, uppercase letters and digits, and never O, 0, I or 1 */
+  /* Forgiving: uppercase, spaces and dashes ignored, O read as 0 and I as 1,
+     six to eight characters. YZ-A-482 and YZA482 are the same code. */
   function normalizeCode(value) {
-    return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[O0I1]/g, "").slice(0, 6);
+    return String(value || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .replace(/O/g, "0")
+      .replace(/I/g, "1")
+      .slice(0, 8);
   }
 
   function formatCode(value) {
