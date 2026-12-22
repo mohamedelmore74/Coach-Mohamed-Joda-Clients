@@ -427,3 +427,6 @@ table.cmp td.r { color: #bdbdbd; }
 .inbody-scan img{display:block;width:100%;height:auto}
 .inbody-scan .zoom{position:absolute;inset-inline-end:8px;bottom:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,11,.82);border:1px solid rgba(212,175,55,.45);color:#e8d49a;font-size:12px}
 @media (max-width:520px){.inbody-note{padding:12px 13px 14px}.inbody-note p,.inbody-note h3{font-size:13px}}
+
+/* the one plain line about the money: no box, no sell */
+.payline{margin:30px 0 0;padding:12px 14px;border:1px solid rgba(212,175,55,.18);border-radius:12px;background:rgba(255,255,255,.02);font-size:13.5px;line-height:1.9;color:#cfc6b2}

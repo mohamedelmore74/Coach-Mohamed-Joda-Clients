@@ -28,6 +28,7 @@
   var adviceBox = document.getElementById("advice");
   var adviceSec = document.getElementById("adviceSec");
   var filesBox = document.getElementById("files");
+  var filesSec = document.getElementById("filesSec");
   var fileMsg = document.getElementById("fileMsg");
   var coverBox = document.getElementById("cover");
   var coverSec = document.getElementById("coverSec");
@@ -37,8 +38,6 @@
   var reportSec = document.getElementById("reportSec");
   var reportBox = document.getElementById("report");
   var cmpTable = document.getElementById("cmp");
-  var nextPlanSec = document.getElementById("nextPlanSec");
-  var nextPlanBox = document.getElementById("nextPlan");
 
   var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
     "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
@@ -324,9 +323,10 @@
     sayFile("");
     var files = data.files || [];
     if (!files.length) {
-      filesBox.appendChild(el("p", "secnote", "مفيش ملفات في الفترة دي لسه."));
+      filesSec.hidden = true;
       return;
     }
+    filesSec.hidden = false;
     files.forEach(function (item) {
       var row = el("div", "file");
       var ico = el("div", "ico");
@@ -430,16 +430,7 @@
     reportBox.innerHTML = "";
 
     if (window.MJPackages && !window.MJPackages.has("portal.report", packageName)) {
-      reportSec.hidden = false;
-      if (cmpTable) cmpTable.closest(".cmpwrap").hidden = true;
-      if (window.MJLocked) {
-        window.MJLocked.render(reportBox, {
-          feature: "portal.report",
-          title: "التقرير والمقارنة والتحليل",
-          ownPackage: packageName,
-          hint: "المقارنة مع الفترة اللي فاتت، وتقرير مصغر، وتحليل لكل رقم في قياساتك."
-        });
-      }
+      reportSec.hidden = true;
       return;
     }
     if (cmpTable) cmpTable.querySelector("tbody").innerHTML = "";
@@ -508,50 +499,7 @@
     reportBox.appendChild(el("p", "rsub", "عدد القياسات في الملف: " + periods.length + "."));
   }
 
-  function renderNextPlan(data) {
-    var files = data.files || [];
-    var packageName = data.package || data.packageLabel || "";
-    var next = null;
-    for (var i = 0; i < files.length; i++) {
-      if (files[i].kind === "next") { next = files[i]; break; }
-    }
 
-    if (window.MJPackages && !window.MJPackages.has("portal.nextPlan", packageName)) {
-      nextPlanSec.hidden = false;
-      if (window.MJLocked) {
-        window.MJLocked.render(nextPlanBox, {
-          feature: "portal.nextPlan",
-          title: "خطة الشهر القادم",
-          ownPackage: packageName,
-          hint: "خطة الشهر اللي جاي بتبقى جاهزة في صفحتك قبل ما يبدأ."
-        });
-      }
-      return;
-    }
-
-    if (!next) {
-      nextPlanSec.hidden = true;
-      return;
-    }
-    nextPlanSec.hidden = false;
-    nextPlanBox.innerHTML = "";
-    var row = el("div", "file");
-    var ico = el("div", "ico");
-    ico.innerHTML = '<i class="fa-solid fa-calendar-check" aria-hidden="true"></i>';
-    row.appendChild(ico);
-    var text = el("div", "t");
-    text.appendChild(el("b", "", next.label || "خطة الشهر القادم"));
-    text.appendChild(el("span", "", [fmtDate(next.date), fmtSize(next.size)].filter(Boolean).join(" • ")));
-    row.appendChild(text);
-    var wrap = el("div", "dl");
-    var button = el("button", "btn ghost small", "");
-    button.type = "button";
-    button.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i> نزّل';
-    button.addEventListener("click", function () { download(next, button); });
-    wrap.appendChild(button);
-    row.appendChild(wrap);
-    nextPlanBox.appendChild(row);
-  }
 
   /* ---------- status, agreement, payment, history ---------- */
 
@@ -563,17 +511,16 @@
 
   function renderStatus(data) {
     /* deliberately nothing about the client himself: no assessment, no third-person note */
-    var pay = document.getElementById("payState");
+    /* one plain line: which package she is on, and whether the money is in.
+       The state comes from the sheet's payment column; a blank column means it
+       has not been paid yet. No selling on a client page. */
+    var pay = document.getElementById("payLine");
     if (pay) {
-      var parts = [];
       var pkg = data.packageLabel || data.package || "";
-      if (pkg) parts.push("الباقة: " + pkg);
-      if (data.duration) parts.push("المدة: " + data.duration);
-      var state = String(data.paymentStatus || "").trim();
-      var until = String(data.paidUntil || "").trim();
-      if (state) parts.push("الدفع: " + state + (until ? " حتى " + until : ""));
-      pay.textContent = parts.join(" · ");
-      pay.hidden = !parts.length;
+      if (!pkg) { pay.hidden = true; pay.textContent = ""; return; }
+      var state = String(data.paymentStatus || "").trim() || "لم يتم الدفع بعد";
+      pay.textContent = "الباقة " + pkg + "، والدفع «" + state + "».";
+      pay.hidden = false;
     }
   }
 
@@ -746,8 +693,6 @@
       renderAdvice(periods);
       renderHistory(periods);
     }
-    renderNextPlan(data);
-    if (window.MJUpsell) window.MJUpsell.render(data.package || data.packageLabel || "");
     renderFiles(data);
     renderCover(data);
     renderPrivacy(data);
