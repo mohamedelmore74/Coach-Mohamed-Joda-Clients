@@ -369,3 +369,17 @@ table.cmp td.r { color: #bdbdbd; }
 .hist { margin-top: 14px; border-inline-start: 2px solid rgba(212, 175, 55, .28); padding-inline-start: 14px; }
 .hist-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; color: #d8d0bd; }
 .hist-row span { color: #a99f88; }
+
+/* the page fades out under the floating controls instead of running into them:
+   a soft dark scrim, below the buttons and never in the way of a tap */
+@media (max-width:520px){
+  body[data-page="client"]::after{
+    content:"";
+    position:fixed;
+    left:0;right:0;bottom:0;
+    height:74px;
+    background:linear-gradient(180deg,rgba(9,9,9,0) 0%,rgba(9,9,9,.86) 62%,rgba(9,9,9,.96) 100%);
+    pointer-events:none;
+    z-index:55;
+  }
+}
