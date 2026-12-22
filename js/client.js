@@ -422,6 +422,7 @@
       renderHistory(periods);
     }
     renderNextPlan(data);
+    if (window.MJUpsell) window.MJUpsell.render(data.package || data.packageLabel || "");
     renderFiles(data);
     renderCover(data);
     renderPrivacy(data);

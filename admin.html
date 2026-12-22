@@ -155,11 +155,12 @@ tr.on td{background:rgba(212,175,55,.07)}
 
 <div class="toast" id="toast"></div>
 
+<script src="js/config.js?v=2.3.0"></script>
 <script>
 (function () {
   "use strict";
 
-  var DEMO = /[?&]demo=1\b/.test(location.search) || !(window.google && window.google.script && window.google.script.run);
+  var DEMO = /[?&]demo=1\b/.test(location.search) || !(window.MJ_CONFIG && window.MJ_CONFIG.GOOGLE_SCRIPT_URL);
   if (DEMO) {
     var strip = document.getElementById("demostrip");
     if (strip) strip.hidden = false;
@@ -224,11 +225,17 @@ tr.on td{background:rgba(212,175,55,.07)}
     var args = Array.prototype.slice.call(arguments, 1);
     if (!PUBLIC[name]) args = [state.token].concat(args);
     if (DEMO) return Promise.resolve(demoApi(name, args));
-    return new Promise(function (resolve, reject) {
-      window.google.script.run
-        .withSuccessHandler(resolve)
-        .withFailureHandler(function (error) { reject(error); })[name].apply(null, args);
-    });
+    var url = window.MJ_CONFIG && window.MJ_CONFIG.GOOGLE_SCRIPT_URL;
+    if (!url) return Promise.reject(new Error("NOT_CONFIGURED"));
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "admin", name: name, args: args })
+    }).then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (result && result.ok === false && result.code === "ERR") throw new Error(result.message || "حصل خطأ.");
+        return result;
+      });
   }
 
   function sessionDead(error) {
@@ -724,7 +731,9 @@ tr.on td{background:rgba(212,175,55,.07)}
     call("adminLogin", typed).then(function (result) {
       button.disabled = false;
       if (!result || !result.ok) {
-        $("loginMsg").textContent = (result && result.message) || "مش قادر أدخل.";
+        var msg = (result && result.message) || "مش قادر أدخل.";
+        if (state.notReady) msg = "السيرفر لسه محتاج النشر. لو لسه ما نزّلتش سكربت جوجل، ده السبب.";
+        $("loginMsg").textContent = msg;
         $("secretInput").value = "";
         $("secretInput").focus();
         if (result && result.code === "NOT_SET") {
@@ -739,7 +748,11 @@ tr.on td{background:rgba(212,175,55,.07)}
       enterPanel({ minutesLeft: Math.round(((result.expiresAt || 0) - Date.now() / 1000) / 60) });
     }).catch(function (error) {
       button.disabled = false;
-      $("loginMsg").textContent = "مش قادر أدخل: " + ((error && error.message) || error);
+      var text = String((error && error.message) || error || "");
+      if (state.notReady || /UNKNOWN|Unexpected|JSON|Failed|NetworkError|load failed/i.test(text)) {
+        text = "السيرفر لسه محتاج النشر. لو لسه ما نزّلتش سكربت جوجل، ده السبب.";
+      }
+      $("loginMsg").textContent = "مش قادر أدخل: " + text;
     });
   });
 
@@ -770,8 +783,16 @@ tr.on td{background:rgba(212,175,55,.07)}
     call("adminConfigured").then(function (info) {
       if (info && info.configured === false) {
         $("gateFoot").textContent = "لسه مفيش كود سري متسجل. افتح الشيت ← القائمة ← «كود الأدمن» واعمله مرة واحدة.";
+        return;
       }
-    }).catch(function () {});
+      if (!info || typeof info.configured === "undefined") {
+        state.notReady = true;
+        $("gateFoot").textContent = "الصفحة متصلة، بس سكربت جوجل لسه محتاج النشر قبل ما الدخول يشتغل.";
+      }
+    }).catch(function () {
+      state.notReady = true;
+      $("gateFoot").textContent = "مش قادر أوصل للسيرفر. سكربت جوجل لسه محتاج النشر.";
+    });
     showGate("");
   } else {
     state.token = saved;
