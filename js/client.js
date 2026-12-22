@@ -65,15 +65,20 @@
 
   /* ---------- small helpers ---------- */
 
+  /* The code reads YZ-A-274. Typed flat or lowercase it is the same code, and
+     O, 0, I and 1 never appear in one, so they are dropped rather than guessed at. */
   function normalize(value) {
-    return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    return String(value || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .replace(/[O0I1]/g, "")
+      .slice(0, 6);
   }
 
   function formatCode(value) {
     var raw = normalize(value);
-    var out = [];
-    for (var i = 0; i < raw.length; i += 4) out.push(raw.slice(i, i + 4));
-    return out.join("-");
+    if (raw.length === 6) return raw.slice(0, 2) + "-" + raw.slice(2, 3) + "-" + raw.slice(3);
+    return raw;
   }
 
   function say(text, kind) {
@@ -683,7 +688,7 @@
   function open(code) {
     if (busy) return;
     var clean = normalize(code);
-    if (clean.length !== 8) {
+    if (clean.length !== 6) {
       say("الكود 6 حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
       return;
     }
