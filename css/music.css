@@ -1,0 +1,66 @@
+/* background music button: bottom right, out of the way of everything */
+.music-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, .45);
+  background: rgba(15, 15, 15, .82);
+  color: #d4af37;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.music-btn:hover { border-color: #f7d774; color: #f7d774; }
+.music-btn:active { transform: scale(.94); }
+.music-btn svg { display: block; }
+
+.music-slash {
+  position: absolute;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  border-radius: 2px;
+  transition: opacity 160ms ease;
+}
+
+.music-btn.on .music-slash { opacity: 0; }
+
+.music-btn.on {
+  border-color: rgba(247, 215, 116, .75);
+  color: #f7d774;
+  animation: music-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, .28); }
+  50% { box-shadow: 0 0 0 7px rgba(212, 175, 55, 0); }
+}
+
+@media (max-width: 640px) {
+  .music-btn { width: 40px; height: 40px; bottom: 96px; right: 12px; }
+}
+
+/* the credit the licence requires: small, in the footer, next to nothing else */
+.music-credit {
+  margin: 6px 0 0;
+  text-align: center;
+  color: #9a9a9a;
+  font-size: .7rem;
+  line-height: 1.6;
+}
+
+.music-credit a {
+  color: #b9a86a;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 168, 106, .35);
+}
