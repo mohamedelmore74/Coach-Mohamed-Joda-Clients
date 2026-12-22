@@ -91,7 +91,7 @@
     if (!text) return "";
     text = text.replace(/\s+-\s+/g, "–");
     if (row.unit && /^[0-9]+([.][0-9]+)?$/.test(text)) text += " " + row.unit;
-    return text;
+    return arNum(text);
   }
 
   function renderProfile(data) {
@@ -137,14 +137,14 @@
       measBox.appendChild(chip);
     }
 
-    var height = num(now.height, 0) !== "" ? num(now.height, 0) : String(p.height == null ? "" : p.height).trim();
+    var height = num(now.height, 0) !== "" ? num(now.height, 0) : arNum(String(p.height == null ? "" : p.height).trim());
     if (height) add("الطول", height, "سم");
-    var age = String(p.age == null ? "" : p.age).trim();
+    var age = arNum(String(p.age == null ? "" : p.age).trim());
     if (age) add("العمر", age, "");
 
     PROFILE_MEAS.forEach(function (meta) {
       if (have[meta.key]) return;
-      var value = String(p[meta.key] == null ? "" : p[meta.key]).trim();
+      var value = arNum(String(p[meta.key] == null ? "" : p[meta.key]).trim());
       if (!value) return;
       add(meta.label, value, "سم");
     });
@@ -201,8 +201,8 @@
     if (value === null || value === undefined || value === "") return "";
     var bytes = Number(value);
     if (isNaN(bytes) || bytes <= 0) return String(value);
-    if (bytes >= 1000000) return arDigits((bytes / 1000000).toFixed(1).replace(/\.0$/, "")) + " ميجا";
-    if (bytes >= 1000) return arDigits(Math.round(bytes / 1000)) + " كيلو";
+    if (bytes >= 1000000) return arNum((bytes / 1000000).toFixed(1).replace(/\.0$/, "")) + " ميجا";
+    if (bytes >= 1000) return arNum(Math.round(bytes / 1000)) + " كيلو";
     return arDigits(bytes) + " بايت";
   }
 
@@ -216,7 +216,8 @@
     var n = Number(value);
     if (value === "" || value === null || value === undefined || isNaN(n)) return "";
     var text = dec === 0 ? String(Math.round(n)) : n.toFixed(dec);
-    return text.replace(/\.0$/, "");
+    /* a card and a chip are no exception: the whole page reads Arabic-Indic */
+    return arNum(text.replace(/\.0$/, ""));
   }
 
   function el(tag, className, text) {
@@ -234,9 +235,9 @@
      photos/<clientId>.jpg, or any name set in js/client-photos.js. Adding a
      photo is dropping the file in; nothing here changes again. */
   /* ---------- a number inside a sentence ----------
-     The page speaks Arabic, so a number in a sentence reads in Arabic-Indic
-     digits with the Arabic decimal separator. A figure that sits alone in a
-     card or a chip stays Latin. */
+     The page speaks Arabic, so a number reads in Arabic-Indic digits with the
+     Arabic decimal separator wherever it sits — in a sentence, a card, or a
+     chip. Only a client code stays Latin, because it is typed on a keyboard. */
   function arNum(value) {
     return arDigits(String(value == null ? "" : value).replace(/\./g, "\u066B"));
   }
@@ -311,8 +312,8 @@
     pName.textContent = data.name || "أهلاً بيك";
     pMeta.innerHTML = "";
     [
-      { text: data.package || "", plain: false },
-      { text: data.duration ? "مدة: " + data.duration : "", plain: true },
+      { text: arNum(data.package || ""), plain: false },
+      { text: data.duration ? "مدة: " + arNum(data.duration) : "", plain: true },
       { text: data.startDate ? "بدأنا " + fmtDate(data.startDate) : "", plain: true }
     ].forEach(function (item) {
       if (!item.text) return;
@@ -386,8 +387,8 @@
     profileMeasureChips(data, now);
 
     var bits = [];
-    if (now.periodLabel) bits.push("آخر قياس: " + now.periodLabel);
-    if (before && before.periodLabel) bits.push("المقارنة مع " + before.periodLabel);
+    if (now.periodLabel) bits.push("آخر قياس: " + arDigits(now.periodLabel));
+    if (before && before.periodLabel) bits.push("المقارنة مع " + arDigits(before.periodLabel));
     deltaNote.innerHTML = "";
     deltaNote.hidden = !compareOpen || bits.length === 0;
     if (compareOpen && bits.length) deltaNote.textContent = bits.join("  ·  ");
@@ -425,7 +426,7 @@
       row.appendChild(ico);
 
       var text = el("div", "t");
-      text.appendChild(el("b", "", item.label || "ملف"));
+      text.appendChild(el("b", "", arNum(item.label || "ملف")));
       text.appendChild(el("span", "", [fmtDate(item.date), fmtSize(item.size)].filter(Boolean).join(" • ")));
       row.appendChild(text);
 
@@ -465,7 +466,7 @@
     older.forEach(function (period) {
       var box = el("details", "h");
       var summary = el("summary");
-      summary.appendChild(el("span", "", period.periodLabel || fmtDate(period.date)));
+      summary.appendChild(el("span", "", arDigits(period.periodLabel || fmtDate(period.date))));
       var bits = [];
       if (num(period.weight, 1)) bits.push(num(period.weight, 1) + " كجم");
       if (num(period.bodyFat, 1)) bits.push("دهون " + num(period.bodyFat, 1) + "%");
@@ -587,7 +588,7 @@
     line.appendChild(document.createTextNode(
       headline.length ? headline.join("، ") + "." : "الأرقام كلها زي ما هي."));
     reportBox.appendChild(line);
-    reportBox.appendChild(el("p", "rsub", "عدد القياسات في الملف: " + periods.length + "."));
+    reportBox.appendChild(el("p", "rsub", "عدد القياسات في الملف: " + arNum(periods.length) + "."));
   }
 
 
@@ -610,7 +611,7 @@
       var pkg = data.packageLabel || data.package || "";
       if (!pkg) { pay.hidden = true; pay.textContent = ""; return; }
       var state = String(data.paymentStatus || "").trim() || "لم يتم الدفع بعد";
-      pay.textContent = "الباقة " + pkg + "، والدفع «" + state + "».";
+      pay.textContent = "الباقة " + arNum(pkg) + "، والدفع «" + arNum(state) + "».";
       pay.hidden = false;
     }
   }
@@ -697,7 +698,7 @@
       var label = document.createElement("span");
       label.textContent = m.label;
       var big = document.createElement("b");
-      big.textContent = value + (m.unit ? " " + m.unit : "");
+      big.textContent = arNum(value + (m.unit ? " " + m.unit : ""));
       cell.appendChild(label);
       cell.appendChild(big);
       latestBox.appendChild(cell);
@@ -750,7 +751,7 @@
         var up = diff > 0;
         var good = m.good === 0 ? "" : ((up && m.good > 0) || (!up && m.good < 0)) ? " good" : " bad";
         change.className = "delta" + good;
-        change.textContent = (up ? "▲ " : "▼ ") + Math.abs(diff) + (m.unit ? " " + m.unit : "");
+        change.textContent = (up ? "▲ " : "▼ ") + arNum(Math.abs(diff)) + (m.unit ? " " + m.unit : "");
         row.appendChild(name);
         row.appendChild(change);
         deltaBox.appendChild(row);
@@ -758,7 +759,7 @@
       });
       var since = document.createElement("p");
       since.className = "secnote";
-      since.textContent = "المقارنة بقياس " + (before.periodLabel || before.date || "");
+      since.textContent = "المقارنة بقياس " + arDigits(before.periodLabel || before.date || "");
       deltaBox.appendChild(since);
     }
     if (note) {
