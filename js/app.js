@@ -18,6 +18,18 @@
     return formPages.filter((page) => !isSkipped(page));
   }
 
+  var lastShownPage = null;
+
+  /** Put the scroll back where the visitor left it after a keystroke changed the page. */
+  function keepScroll() {
+    var sc = document.scrollingElement || document.documentElement;
+    var y = sc.scrollTop || window.pageYOffset || 0;
+    requestAnimationFrame(function () {
+      var now = sc.scrollTop || window.pageYOffset || 0;
+      if (Math.abs(now - y) > 2) sc.scrollTop = y;
+    });
+  }
+
   function showPage(page) {
     pages.forEach((item) => item.classList.toggle("active", item === page));
     const step = Number(page.dataset.step);
@@ -32,6 +44,16 @@
       document.querySelector(".progress-section").hidden = true;
     }
     window.MJUI.clearMessage();
+
+    if (page !== lastShownPage) {
+      lastShownPage = page;
+      if (Number.isInteger(step)) {
+        requestAnimationFrame(function () {
+          try { page.scrollIntoView({ block: "start", behavior: "instant" }); }
+          catch (error) { page.scrollIntoView(); }
+        });
+      }
+    }
   }
 
   function showStep(index) {
@@ -101,6 +123,7 @@
       const isVisible = getFieldValue(fieldName) === expectedValue;
       group.hidden = !isVisible;
       group.querySelectorAll("input, select, textarea").forEach((field) => {
+        if (field === document.activeElement && isVisible) return;
         field.disabled = !isVisible;
         if (!isVisible) {
           if (field.type === "checkbox" || field.type === "radio") {
@@ -176,6 +199,7 @@
       if (event.target.name === "goal") toggleOtherGoal();
       if (event.target.name === "age") toggleGuardian();
       if (event.target.matches("select, input[type='radio']")) toggleConditionalFields();
+      keepScroll();
     });
 
     form.addEventListener("input", (event) => {
@@ -188,6 +212,7 @@
       if (field.name === "clientType") toggleSwimming();
       if (field.name === "goal") toggleOtherGoal();
       toggleConditionalFields();
+      keepScroll();
     });
   }
 
