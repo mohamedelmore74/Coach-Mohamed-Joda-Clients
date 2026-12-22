@@ -230,3 +230,40 @@ a.legal-link {
 }
 
 .legallinks a.coachlink i { font-size: .72em; }
+
+/* the client's own door, in the page's own buttons */
+a.clientdoor .helpBtn,
+a.btn.clientdoor {
+  border-color: rgba(247, 215, 116, .55);
+  color: #f7d774;
+}
+
+a.btn.clientdoor i,
+a.clientdoor .helpBtn i { color: #f7d774; }
+
+/* the doors on a phone: two columns instead of a stack of seven */
+@media (max-width: 640px) {
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .hero-buttons > #startBtn,
+  .hero-buttons > .primary-btn {
+    grid-column: 1 / -1;
+  }
+
+  .hero-buttons > .button-link {
+    display: block;
+    min-width: 0;
+  }
+
+  .hero-buttons > .button-link .helpBtn {
+    width: 100%;
+    font-size: .84rem;
+    padding: 12px 8px;
+    white-space: nowrap;
+  }
+}
