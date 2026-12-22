@@ -108,19 +108,21 @@
     if (window.MJState) window.MJState.save();
   }
 
-  /* Forgiving: uppercase, spaces and dashes ignored, O read as 0 and I as 1,
-     six to eight characters. YZ-A-482 and YZA482 are the same code. */
+  /* The code reads YZ-A-482: two initials, the package letter, three digits.
+     Typed without dashes or in lower case it is the same code, and O, 0, I and 1
+     never appear in one, so they are dropped rather than guessed at. */
   function normalizeCode(value) {
     return String(value || "")
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .replace(/O/g, "0")
-      .replace(/I/g, "1")
-      .slice(0, 8);
+      .replace(/[O0I1]/g, "")
+      .slice(0, 6);
   }
 
   function formatCode(value) {
-    return normalizeCode(value);
+    var raw = normalizeCode(value);
+    if (raw.length === 6) return raw.slice(0, 2) + "-" + raw.slice(2, 3) + "-" + raw.slice(3);
+    return raw;
   }
 
   async function verify() {
