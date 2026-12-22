@@ -369,3 +369,47 @@ table.cmp td.r { color: #bdbdbd; }
 .hist { margin-top: 14px; border-inline-start: 2px solid rgba(212, 175, 55, .28); padding-inline-start: 14px; }
 .hist-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; color: #d8d0bd; }
 .hist-row span { color: #a99f88; }
+
+/* ---------- the client's photo ---------- */
+
+/* The photo arrives as a cut-out on pure black, and the page is black, so the
+   figure sits straight on the page: mix-blend-mode screen drops the black to
+   nothing, and the gold is the site's own gold — a soft glow behind him and a
+   thin open arc over the head. No box, no frame around a rectangle. */
+.portrait{
+  position:relative;
+  width:min(74%,300px);
+  margin:16px auto 4px;
+  isolation:isolate;
+}
+.portrait[hidden]{display:none}
+.portrait::before{
+  content:"";
+  position:absolute;
+  left:50%;top:36%;
+  width:120%;aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.22) 0%,rgba(212,175,55,.08) 44%,rgba(212,175,55,0) 72%);
+  z-index:-1;
+}
+.portrait-arc{
+  position:absolute;
+  left:50%;top:24%;
+  width:86%;aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid rgba(212,175,55,.42);
+  border-bottom-color:rgba(212,175,55,0);
+  border-left-color:rgba(212,175,55,0);
+  z-index:-1;
+}
+.portrait-img{
+  display:block;
+  width:100%;height:auto;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 18px 32px rgba(0,0,0,.6));
+}
+@media (max-width:520px){
+  .portrait{width:min(78%,280px);margin:12px auto 2px}
+}

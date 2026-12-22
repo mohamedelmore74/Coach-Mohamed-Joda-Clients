@@ -1,0 +1,14 @@
+/* ============================================================
+   One photo per client, by client id.
+
+   A client page asks for photos/<clientId>.jpg on its own, so most
+   of the time you only need to drop the file in. Put a line here
+   when the file has another name or another extension:
+
+     "C-0002": "photos/sajid.jpg"
+
+   No entry and no file means no photo, and the page shows no frame.
+   ============================================================ */
+window.MJClientPhotos = {
+  "C-0002": "photos/c-0002.jpg"
+};

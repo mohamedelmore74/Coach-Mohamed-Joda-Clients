@@ -140,6 +140,29 @@
 
   /* ---------- render ---------- */
 
+  /* ---------- the client's photo ---------- */
+
+  /* One photo per client, and no photo means no frame at all. The file is
+     photos/<clientId>.jpg, or any name set in js/client-photos.js. Adding a
+     photo is dropping the file in; nothing here changes again. */
+  function renderPortrait(data) {
+    var box = document.getElementById("portrait");
+    var img = document.getElementById("portraitImg");
+    if (!box || !img) return;
+    var id = String((data && data.clientId) || "").trim();
+    var named = (window.MJClientPhotos || {})[id];
+    var src = id ? (named || ("photos/" + id.toLowerCase() + ".jpg")) : "";
+
+    box.hidden = true;
+    img.removeAttribute("src");
+    if (!src) return;
+
+    img.alt = data.name ? "صورة " + data.name : "";
+    img.onload = function () { box.hidden = false; };
+    img.onerror = function () { box.hidden = true; img.removeAttribute("src"); };
+    img.src = src;
+  }
+
   function renderMeta(data) {
     pName.textContent = data.name || "أهلاً بيك";
     pMeta.innerHTML = "";
@@ -653,6 +676,7 @@
   }
 
   function render(data) {
+    renderPortrait(data);
     renderMeta(data);
     renderStatus(data);
     renderAgreed(data);
