@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>صفحتك الخاصة | Coach Mohamed Joda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/packages.css?v=2.3.0">
+  <link rel="stylesheet" href="css/client.css?v=1.0.0">
+  <link rel="stylesheet" href="css/atmosphere.css?v=1.0.3">
+  <link rel="stylesheet" href="css/whatsapp.css?v=1.0.2">
+</head>
+<body data-page="client">
+<div class="page client">
+
+  <header>
+    <div class="avatar"><img src="assets/logo-portrait.jpg" alt="Coach Mohamed Joda"></div>
+    <div class="coach">C O A C H</div>
+    <div class="name">MOHAMED JODA</div>
+    <div class="tagline">تغذية علمية<i>•</i>تدريب احترافي<i>•</i>دعم نفسي وسلوكي</div>
+    <div class="credential">باحث ماجستير في العلوم التربوية والنفسية والاجتماعية</div>
+  </header>
+
+  <div class="rule"><span class="dia"></span></div>
+
+  <div class="demo-bar" id="demoBar" hidden>
+    <b>نسخة تجريبية</b>
+    <span>بيانات وهمية للعرض. دوس على كود:</span>
+    <span class="demo-codes" id="demoCodes"></span>
+  </div>
+
+  <!-- ============ gate ============ -->
+  <section id="gate" class="gate">
+    <div class="kick">صفحتك الخاصة</div>
+    <h1>ادخل بكودك</h1>
+    <p class="lead">الكود اللي وصلك من الكوتش على واتساب. مش محتاج تسجل أو تعمل حساب.</p>
+
+    <form id="codeForm" novalidate>
+      <div class="codefield">
+        <input id="codeInput" type="text" dir="ltr" inputmode="text" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" maxlength="9"
+               placeholder="XXXX-XXXX" aria-label="كود العميل">
+        <button class="btn gold" type="submit" id="codeBtn">ادخل</button>
+      </div>
+      <p class="cmsg" id="gateMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <ul class="gnote">
+      <li><i class="ic" data-ic="lock"></i> الكود بتاعك لوحدك، ومحدش بيشوف ملفك غيره.</li>
+      <li><i class="ic" data-ic="mobile"></i> الكود 8 حروف ورام، مش رقم موبايل.</li>
+      <li><i class="ic" data-ic="chat"></i> مش لاقي كودك؟ <a href="https://wa.me/201069856507" target="_blank" rel="noopener">كلم الكوتش</a>.</li>
+    </ul>
+  </section>
+
+  <!-- ============ portal ============ -->
+  <section id="portal" class="portal" hidden>
+    <div class="phead">
+      <div class="phead-main">
+        <div class="kick">صفحتك</div>
+        <h1 id="pName">—</h1>
+        <div class="pmeta" id="pMeta"></div>
+      </div>
+      <button class="btn ghost small" id="exitBtn" type="button"><i class="fa-solid fa-arrow-left-from-bracket" aria-hidden="true"></i> خروج</button>
+    </div>
+
+    <div class="stamp" id="pStamp"></div>
+
+    <div class="sec">
+      <h2 class="shead"><i class="ic" data-ic="chart"></i>بياناتك <span class="e">your numbers</span></h2>
+      <div class="stats" id="stats"></div>
+      <div class="meas" id="meas"></div>
+      <p class="delta-note" id="deltaNote" hidden></p>
+    </div>
+
+    <div class="sec" id="reportSec" hidden>
+      <h2 class="shead"><i class="ic" data-ic="chart"></i>التقرير المصغر <span class="e">mini report</span></h2>
+      <div class="report" id="report"></div>
+      <div class="cmpwrap">
+        <table class="cmp" id="cmp">
+          <thead><tr><th>الرقم</th><th>أول قياس</th><th>آخر قياس</th><th>الفرق</th><th>القراءة</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="secnote">الأرقام من قياساتك إنت، من أول قياس لآخره. مفيش أي تقدير ولا توقع.</p>
+    </div>
+
+    <div class="sec" id="nextPlanSec" hidden>
+      <h2 class="shead"><i class="ic" data-ic="file"></i>خطة الشهر القادم <span class="e">next month</span></h2>
+      <div class="nextplan" id="nextPlan"></div>
+    </div>
+
+    <div class="sec" id="adviceSec">
+      <h2 class="shead"><i class="ic" data-ic="chat"></i>النصيحة <span class="e">your advice</span></h2>
+      <div class="advice" id="advice"></div>
+    </div>
+
+    <div class="sec" id="filesSec">
+      <h2 class="shead"><i class="ic" data-ic="file"></i>النظام بتاعك <span class="e">your files</span></h2>
+      <p class="secnote">الملفات بتاعتك بس، وبتنزل من هنا مباشرة.</p>
+      <div class="files" id="files"></div>
+      <p class="cmsg" id="fileMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="sec" id="coverSec">
+      <h2 class="shead"><i class="ic" data-ic="shield"></i>الباقة بتشمل <span class="e">what your package covers</span></h2>
+      <ul class="cover" id="cover"></ul>
+    </div>
+
+    <div class="sec" id="historySec">
+      <h2 class="shead"><i class="ic" data-ic="clock"></i>الملف القديم <span class="e">past months</span></h2>
+      <div class="history" id="history"></div>
+    </div>
+
+    <div class="privacy" id="privacy"></div>
+  </section>
+
+  <footer>
+        <div class="legallinks"><a href="terms.html">الشروط</a><span aria-hidden="true">·</span><a href="privacy.html">الخصوصية</a><span aria-hidden="true">·</span><a href="faq.html">أسئلة شائعة</a></div>
+<div class="fname">— &nbsp;COACH MOHAMED JODA&nbsp; —</div>
+    <a class="coachlink" href="admin.html">دخول الكوتش</a>
+  </footer>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/demo-files.js"></script>
+<script src="js/portal-demo.js"></script>
+<script src="js/client.js"></script>
+  <script src="js/icons.js?v=1.0.2"></script>
+  <script src="js/whatsapp.js?v=1.0.0"></script>
+  <script src="js/track.js?v=1.0.0" defer></script>
+</body>
+</html>

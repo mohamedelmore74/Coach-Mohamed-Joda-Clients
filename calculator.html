@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="description" content="حاسبة مجانية للسعرات والماكروز عند Coach Mohamed Joda — تعرف احتياجك اليومي في دقيقة.">
+  <title>حاسبة السعرات | Coach Mohamed Joda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="حاسبة السعرات | Coach Mohamed Joda">
+  <meta property="og:description" content="احسب سعراتك وماكروزك في دقيقة — مجانًا.">
+  <meta property="og:type" content="website">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/packages.css?v=2.3.0">
+  <link rel="stylesheet" href="css/calculator.css?v=1.0.0">
+  <link rel="stylesheet" href="css/atmosphere.css?v=1.0.3">
+  <link rel="stylesheet" href="css/whatsapp.css?v=1.0.2">
+</head>
+<body data-page="calculator">
+<div class="page">
+
+  <header>
+    <div class="avatar"><img src="assets/logo-portrait.jpg" alt="Coach Mohamed Joda"></div>
+    <div class="coach">C O A C H</div>
+    <div class="name">MOHAMED JODA</div>
+    <div class="tagline">تغذية علمية<i>•</i>تدريب احترافي<i>•</i>دعم نفسي وسلوكي</div>
+    <div class="en ensub">nutrition &nbsp;•&nbsp; training &nbsp;•&nbsp; psychological &amp; behavioural support</div>
+    <div class="credential">باحث ماجستير في العلوم التربوية والنفسية والاجتماعية</div>
+  </header>
+
+  <div class="rule"><span class="dia"></span></div>
+
+  <div class="hero">
+    <div class="kick">مجانًا</div>
+    <h1>حاسبة السعرات والماكروز</h1>
+    <div class="en ens">calorie &amp; macro calculator</div>
+    <p class="calc-intro">اكتب طولك ووزنك وسنك ومستوى حركتك، وتعرف في ثانية احتياجك اليومي من السعرات، وتقسيمه على البروتين والكارب والدهون.</p>
+  </div>
+
+  <section class="calc-card" aria-label="حاسبة السعرات">
+    <form id="calcForm" novalidate>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="cAge">العمر</label>
+          <input type="number" id="cAge" name="age" inputmode="numeric" min="18" max="90" step="1" placeholder="مثال: 28" required>
+          <span class="calc-hint">من 18 لـ 90 سنة</span>
+        </div>
+        <div class="calc-field">
+          <label for="cHeight">الطول (سم)</label>
+          <input type="number" id="cHeight" name="height" inputmode="numeric" min="120" max="220" step="1" placeholder="مثال: 175" required>
+        </div>
+        <div class="calc-field">
+          <label for="cWeight">الوزن (كجم)</label>
+          <input type="number" id="cWeight" name="weight" inputmode="decimal" min="35" max="250" step="0.1" placeholder="مثال: 82" required>
+        </div>
+      </div>
+
+      <div class="calc-field calc-field-wide">
+        <span class="calc-label">النوع</span>
+        <div class="calc-chips" role="radiogroup" aria-label="النوع">
+          <label class="calc-chip"><input type="radio" name="sex" value="male" checked><span>ذكر</span></label>
+          <label class="calc-chip"><input type="radio" name="sex" value="female"><span>أنثى</span></label>
+        </div>
+      </div>
+
+      <div class="calc-field calc-field-wide">
+        <label for="cActivity">مستوى الحركة في يومك</label>
+        <select id="cActivity" name="activity">
+          <option value="1.2">قاعد معظم اليوم، مفيش تمرين</option>
+          <option value="1.375" selected>تمرين خفيف 1–3 أيام في الأسبوع</option>
+          <option value="1.55">تمرين 3–5 أيام في الأسبوع</option>
+          <option value="1.725">تمرين 6–7 أيام في الأسبوع</option>
+          <option value="1.9">شغل بدني أو تمرين مرتين في اليوم</option>
+        </select>
+      </div>
+
+      <div class="calc-field calc-field-wide">
+        <span class="calc-label">هدفك</span>
+        <div class="calc-chips" role="radiogroup" aria-label="الهدف">
+          <label class="calc-chip"><input type="radio" name="goal" value="loss" checked><span>تنزيل وزن</span></label>
+          <label class="calc-chip"><input type="radio" name="goal" value="keep"><span>أثبّت وزني</span></label>
+          <label class="calc-chip"><input type="radio" name="goal" value="gain"><span>أزود وزن</span></label>
+        </div>
+      </div>
+
+      <div class="calc-actions">
+        <button type="submit" class="btn gold" id="calcBtn">احسب</button>
+      </div>
+      <p class="calc-error" id="calcError" role="alert" hidden></p>
+    </form>
+
+    <div class="calc-result" id="calcResult" hidden aria-live="polite">
+      <div class="calc-kcal"><span id="calcKcal">—</span><small>سعرة في اليوم</small></div>
+      <div class="calc-macros">
+        <div class="calc-macro"><b id="calcProtein">—</b><span>بروتين (جم)</span></div>
+        <div class="calc-macro"><b id="calcCarbs">—</b><span>كارب (جم)</span></div>
+        <div class="calc-macro"><b id="calcFat">—</b><span>دهون (جم)</span></div>
+      </div>
+      <p class="calc-note" id="calcNote"></p>
+      <div class="calc-result-actions">
+        <a class="btn gold" id="calcWhats" href="https://wa.me/201069856507" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ابعت الأرقام للكوتش</a>
+        <a class="btn ghost" href="packages.html">شوف الباقات</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-fine" aria-label="ملاحظات">
+    <h2>قبل ما تعتمد على الأرقام</h2>
+    <ul>
+      <li>الحساب بمعادلة معروفة (Mifflin-St Jeor) وبيطلع تقدير، مش رقم نهائي.</li>
+      <li>الرقم ده نقطة بداية، والكوتش بيعدّله على قياساتك وتحاليلك ونومك وشغلك.</li>
+      <li>الحاسبة للبالغين من 18 سنة وطالع. لو أصغر، الأرقام مش مناسبة وسيبها للكوتش.</li>
+      <li>لو عندك مرض مزمن أو أدوية أو حمل، متعتمدش على الحاسبة لوحدها.</li>
+      <li>مفيش بيانات بتتسجل من الحاسبة، والأرقام بتتحسب في متصفحك بس.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a class="portallink" href="client.html"><i class="fa-solid fa-lock" aria-hidden="true"></i> عندك كود؟ افتح صفحتك الخاصة</a>
+        <div class="legallinks"><a href="terms.html">الشروط</a><span aria-hidden="true">·</span><a href="privacy.html">الخصوصية</a><span aria-hidden="true">·</span><a href="faq.html">أسئلة شائعة</a></div>
+<div class="fname">— &nbsp;COACH MOHAMED JODA&nbsp; —</div>
+  </footer>
+</div>
+
+<script src="js/icons.js?v=1.0.2"></script>
+<script src="js/whatsapp.js?v=1.0.0"></script>
+<script src="js/calculator.js?v=1.0.0"></script>
+  <script src="js/track.js?v=1.0.0" defer></script>
+</body>
+</html>

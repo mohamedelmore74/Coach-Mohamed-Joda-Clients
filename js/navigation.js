@@ -1,13 +1,13 @@
 window.MJState = (() => {
   const STORAGE_KEY = "MJ_CLIENT_DATA_V2";
-  const fileFields = new Set(window.MJ_CONFIG.REQUIRED_PHOTOS);
+  const fileFields = new Set(window.MJ_CONFIG.REQUIRED_PHOTOS.concat(Object.keys(window.MJ_CONFIG.UPLOAD_FIELDS || {})));
 
   function getForm() {
     return document.getElementById("clientForm");
   }
 
   function getFields() {
-    return Array.from(getForm().elements).filter((field) => field.name && !fileFields.has(field.name));
+    return Array.from(getForm().elements).filter((field) => field.name && field.type !== "file" && !fileFields.has(field.name));
   }
 
   function collect() {
@@ -27,9 +27,6 @@ window.MJState = (() => {
     data.userAgent = navigator.userAgent;
     data.app = window.MJ_CONFIG.APP_NAME;
     data.coach = window.MJ_CONFIG.COACH_NAME;
-    if (data.birthDay || data.birthMonth || data.birthYear) {
-      data.birthDate = [data.birthDay, data.birthMonth, data.birthYear].filter(Boolean).join("/");
-    }
     return data;
   }
 

@@ -1,0 +1,221 @@
+/* ============================================================
+   Atmosphere — one quiet background layer and one line-icon set,
+   shared by every page so the site reads as one piece.
+
+   Loaded after each page's own stylesheet, on purpose: it only
+   adds, and overrides nothing except the emoji-sized icon slots.
+
+   Layers are drawn, never photographic: hairlines, soft gold
+   glows, two thin arcs. All of it sits behind the text.
+   ============================================================ */
+
+:root {
+  --gold-line: 212, 175, 55;
+}
+
+body {
+  position: relative;
+}
+
+/* ---------- the background layer ---------- */
+/* z-index:-1 paints it above the page's own background and below
+   every bit of text, so nothing is ever covered. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    /* two soft glows */
+    radial-gradient(58% 38% at 84% -8%, rgba(var(--gold-line), 0.11), transparent 70%),
+    radial-gradient(46% 32% at 6% 106%, rgba(var(--gold-line), 0.075), transparent 72%),
+    /* a fine 46px hairline grid */
+    repeating-linear-gradient(0deg, rgba(var(--gold-line), 0.055) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(var(--gold-line), 0.055) 0 1px, transparent 1px 46px),
+    /* a sparse dot texture, offset so it does not sit on the grid */
+    radial-gradient(rgba(var(--gold-line), 0.10) 0.7px, transparent 0.8px);
+  background-size: auto, auto, auto, auto, 23px 23px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 11px 11px;
+  /* the grid fades out toward the middle of the page so text stays clean */
+  -webkit-mask-image: radial-gradient(130% 105% at 50% -5%, #000 20%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+          mask-image: radial-gradient(130% 105% at 50% -5%, #000 20%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    /* one long hairline arc, top right */
+    radial-gradient(circle at 108% 8%, transparent 0 34vmin, rgba(var(--gold-line), 0.10) 34vmin 34.15vmin, transparent 34.3vmin),
+    /* a second, wider one, bottom left */
+    radial-gradient(circle at -12% 96%, transparent 0 42vmin, rgba(var(--gold-line), 0.07) 42vmin 42.15vmin, transparent 42.3vmin),
+    /* a soft vignette so the edges settle */
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* ============================================================
+   Icons: thin gold lines, 1.5px, drawn inline from js/icons.js
+   ============================================================ */
+
+.ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.14em;
+  color: var(--gold, #d4af37);
+}
+
+.ic svg,
+.hic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ic svg *,
+.hic svg * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hic svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* the round gold chip used before a section heading */
+.hic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  margin-inline-end: 10px;
+  border: 1px solid rgba(var(--gold-line), 0.34);
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--gold, #d4af37);
+  background: radial-gradient(circle at 50% 28%, rgba(var(--gold-line), 0.14), transparent 72%);
+  vertical-align: -8px;
+}
+
+/* section titles inside the form: icon sits on the text baseline */
+.section-title .ic {
+  font-size: 17px;
+  margin-inline-end: 7px;
+  vertical-align: -0.18em;
+}
+
+/* the four numbers on the welcome screen: a drawn chip instead of an emoji */
+.highlight-card .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+  border: 1px solid rgba(var(--gold-line), 0.34);
+  border-radius: 50%;
+  font-size: 25px;
+  color: var(--gold, #d4af37);
+  background: radial-gradient(circle at 50% 28%, rgba(var(--gold-line), 0.15), transparent 72%);
+}
+
+/* package cards: the small circle at the top of each card */
+.pkg .star {
+  width: 34px;
+  height: 34px;
+}
+
+.pkg .star .ic {
+  font-size: 20px;
+}
+
+/* packages / about section headings: the chip sits on its own line, centred */
+.shead .hic {
+  display: flex;
+  margin: 0 auto 9px;
+  vertical-align: 0;
+}
+
+/* about page service cards */
+.ab-ico .ic {
+  font-size: 22px;
+}
+
+/* client page section headings */
+.shead .ic {
+  font-size: 21px;
+  margin-inline-end: 8px;
+  vertical-align: -0.16em;
+}
+
+/* client page gate notes: line icons instead of the filled ones */
+.gnote .ic {
+  font-size: 14px;
+  margin-inline-end: 8px;
+  vertical-align: -0.15em;
+}
+
+@media (max-width: 620px) {
+  body::before {
+    background-size: auto, auto, auto, auto, 20px 20px;
+  }
+  .highlight-card .icon {
+    width: 46px;
+    height: 46px;
+    font-size: 21px;
+  }
+  .hic {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    /* nothing animates; kept for symmetry with the rest of the sheet */
+    opacity: 1;
+  }
+}
+
+/* footer legal links, on every page */
+.legallinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 2px;
+  font-size: .8rem;
+  flex-wrap: wrap;
+}
+
+.legallinks a {
+  color: #cfcfcf;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 175, 55, .25);
+  padding-bottom: 1px;
+}
+
+.legallinks a:hover { color: #f7d774; border-bottom-color: #f7d774; }
+.legallinks span { color: rgba(212, 175, 55, .55); }
+
+a.legal-link {
+  color: #f7d774;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 215, 116, .45);
+}

@@ -1,0 +1,88 @@
+/* The fixed WhatsApp button, shared by every page. */
+
+.wa-fab {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--gold-line, 212, 175, 55), 0.42);
+  background: linear-gradient(180deg, rgba(24, 22, 18, 0.96), rgba(12, 12, 12, 0.96));
+  color: var(--gold, #d4af37);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.wa-fab i {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.wa-fab .wa-tip {
+  white-space: nowrap;
+}
+
+.wa-fab:hover,
+.wa-fab:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(var(--gold-line, 212, 175, 55), 0.75);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(var(--gold-line, 212, 175, 55), 0.09);
+  outline: none;
+}
+
+/* a slow ring so the eye finds it without it shouting */
+.wa-fab::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(var(--gold-line, 212, 175, 55), 0.5);
+  opacity: 0;
+  animation: wa-ring 3.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  55% { transform: scale(1.12); opacity: 0; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+
+@media (max-width: 620px) {
+  .wa-fab {
+    left: 12px;
+    bottom: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+  .wa-fab i { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab::after { animation: none; opacity: 0; }
+  .wa-fab { transition: none; }
+}
+
+/* room so the button never sits on the last line of a page */
+@media (max-width: 900px) {
+  body {
+    padding-bottom: 92px;
+  }
+  footer {
+    padding-bottom: 0;
+  }
+  /* the form's own bottom buttons clear the button too */
+  .navigation {
+    padding-bottom: 58px;
+  }
+}

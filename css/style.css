@@ -97,7 +97,27 @@ img {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   text-align: center;
+}
+
+/* branded ground behind the hero: gold glow and a fine diagonal texture, no photograph */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * clamp(24px, 4vw, 46px));
+  left: calc(-1 * clamp(24px, 4vw, 46px));
+  right: calc(-1 * clamp(24px, 4vw, 46px));
+  height: calc(100% + clamp(24px, 4vw, 46px));
+  border-radius: 28px 28px 0 0;
+  background:
+    radial-gradient(70% 130% at 16% 0%, rgba(212, 175, 55, 0.20), transparent 62%),
+    radial-gradient(70% 130% at 84% 0%, rgba(212, 175, 55, 0.13), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(212, 175, 55, 0.055) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, rgba(23, 20, 15, 0.9) 0%, rgba(11, 11, 11, 0) 100%);
+  pointer-events: none;
 }
 
 .logo {
@@ -583,6 +603,30 @@ textarea:focus,
 
 .upload-card input[type="file"] {
   padding: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #cfc9b8;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-card input[type="file"]::file-selector-button {
+  margin-inline-end: 12px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f0d47a, #d4af37);
+  color: #14110a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.upload-card input[type="file"]::file-selector-button:hover {
+  filter: brightness(1.06);
 }
 
 .preview {
@@ -792,3 +836,300 @@ textarea:focus,
     text-align: center;
   }
 }
+
+/* ---- round 3: budget chips, payment block, single upload card ---- */
+.upload-grid-single { grid-template-columns: minmax(0, 340px); justify-content: center; }
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.budget-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.budget-card input { position: absolute; opacity: 0; pointer-events: none; }
+
+.budget-card:has(input:checked) {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.budget-card:focus-within { outline: 2px solid rgba(212, 175, 55, 0.6); outline-offset: 2px; }
+
+.pay-panel {
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(212, 175, 55, 0.05);
+  margin-bottom: 18px;
+}
+
+.pay-due {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.25);
+}
+
+.pay-due b { font-size: 20px; color: #d4af37; }
+
+.pay-methods { display: grid; gap: 10px; }
+
+.pay-method {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.pay-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.5px;
+}
+
+.pay-copy {
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.12);
+  color: #f2d98b;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pay-copy:hover { background: rgba(212, 175, 55, 0.22); }
+
+.code-msg.bad {
+  color: #ffc2b8;
+  font-weight: 600;
+  background: rgba(220, 80, 60, 0.14);
+  border: 1px solid rgba(220, 80, 60, 0.38);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+@media (max-width: 520px) {
+  .pay-method { grid-template-columns: 1fr auto; grid-auto-rows: auto; }
+  .pay-method .pay-copy { grid-column: 2; }
+}
+
+/* compact header once the form starts, so every step opens at the question */
+body.in-form .hero .highlights,
+body.in-form .hero .welcome-box,
+body.in-form .hero .features,
+body.in-form .hero .hero-buttons,
+body.in-form .hero .social-links,
+body.in-form .hero .rating,
+body.in-form .hero .subtitle2,
+body.in-form .hero .subtitle {
+  display: none;
+}
+
+body.in-form .hero {
+  padding-bottom: 10px;
+}
+
+body.in-form .hero .logo,
+body.in-form .hero .logo-portrait {
+  width: 74px;
+  height: 74px;
+}
+
+.pay-upload {
+  margin-top: 6px;
+  padding: 18px 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.pay-upload .section-title { margin-top: 0; }
+.pay-upload .agree-inline { display: flex; justify-content: center; margin-top: 8px; font-size: 13px; }
+
+
+/* soft guidance inside numeric fields: examples and plain-language notes, never limits */
+.form-group input::placeholder {
+  color: #8b8b8b;
+  opacity: 1;
+}
+
+.field-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #9c9c9c;
+}
+
+
+/* measuring guide */
+.mg {
+  margin: 14px 0 18px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.035);
+}
+
+.mg-sum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  list-style: none;
+  cursor: pointer;
+  color: #f0dfae;
+  font-size: 14px;
+}
+
+.mg-sum::-webkit-details-marker { display: none; }
+
+.mg-sum i { color: #d4af37; font-size: 13px; }
+
+.mg-sum::after {
+  content: "+";
+  margin-inline-start: auto;
+  color: #d4af37;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.mg[open] .mg-sum::after { content: "\2212"; }
+
+.mg-body {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 430px);
+  justify-content: center;
+  gap: 30px;
+  align-items: start;
+  padding: 2px 18px 18px;
+}
+
+.mg-fig { margin: 0; }
+
+.mg-fig svg { display: block; width: 100%; height: auto; }
+
+.mg-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.mg-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d8cfba;
+}
+
+.mg-num {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #d4af37;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.mg-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.85;
+  color: #a89050;
+}
+
+@media (max-width: 700px) {
+  .mg-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 2px 12px 16px;
+  }
+
+  .mg-fig { max-width: 290px; margin: 0 auto; }
+
+  .mg-legend { grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+
+  .mg-legend li { font-size: 12.5px; }
+}
+
+@media (min-width: 701px) {
+  .mg-body {
+    grid-template-columns: 250px minmax(0, 420px);
+    justify-content: center;
+  }
+
+  .mg-side { max-width: 420px; }
+}
+
+@media (min-width: 701px) {
+  .mg-body {
+    max-width: 780px;
+    margin-inline: auto;
+    grid-template-columns: 250px minmax(0, 1fr);
+    justify-content: stretch;
+  }
+}
+
+@media (min-width: 701px) {
+  .mg-body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 34px;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .mg-fig { flex: 0 0 248px; }
+
+  .mg-side { flex: 0 1 400px; max-width: 400px; }
+}
+
+/* english line under every heading */
+.ehl {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #ddc47e;
+  font-weight: 600;
+  text-align: center;
+}
+
+h3.section-title + .ehl { margin-top: 4px; }
+
+/* client portal entry */
+.portallink{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#b8a05a;text-decoration:none;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:2px;margin:10px auto 0;display:inline-flex}
+.portallink:hover{color:#e8c96a;border-color:#d4af37}
+.portallink i{font-size:12px}

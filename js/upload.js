@@ -1,11 +1,14 @@
 window.MJUpload = (() => {
   const files = new Map();
+  const extra = window.MJ_CONFIG.UPLOAD_FIELDS || {};
   const labels = {
     frontPhoto: "الصورة الأمامية",
     backPhoto: "الصورة الخلفية",
     rightPhoto: "صورة الجانب الأيمن",
     leftPhoto: "صورة الجانب الأيسر"
   };
+  Object.keys(extra).forEach((id) => { labels[id] = extra[id].label; });
+  const allIds = window.MJ_CONFIG.REQUIRED_PHOTOS.concat(Object.keys(extra));
 
   function readAsDataUrl(file) {
     return new Promise((resolve, reject) => {
@@ -65,21 +68,46 @@ window.MJUpload = (() => {
   }
 
   function bind() {
-    window.MJ_CONFIG.REQUIRED_PHOTOS.forEach((id) => {
+    allIds.forEach((id) => {
       const input = document.getElementById(id);
       if (!input) return;
       input.addEventListener("change", () => handleChange(input));
     });
   }
 
+  function isRequired(id, spec) {
+    if (!spec.required) return false;
+    if (spec.waivableBy) {
+      const waiver = document.getElementById(spec.waivableBy);
+      if (waiver && waiver.checked) return false;
+    }
+    return true;
+  }
+
   function validate(page) {
     window.MJValidation.clearErrors(page);
-    return true;
+    let ok = true;
+    Object.keys(extra).forEach((id) => {
+      const spec = extra[id];
+      if (!isRequired(id, spec)) return;
+      if (files.get(id)) return;
+      const input = document.getElementById(id);
+      const host = input ? input.closest(".upload-card") : null;
+      if (host) {
+        host.classList.add("field-error");
+        const error = document.createElement("small");
+        error.className = "error-text";
+        error.textContent = "لازم ترفع " + spec.label + "، أو علّم على إنك هتبعت على واتساب.";
+        host.appendChild(error);
+      }
+      ok = false;
+    });
+    return ok;
   }
 
   async function toPayload() {
     const photos = {};
-    for (const id of window.MJ_CONFIG.REQUIRED_PHOTOS) {
+    for (const id of allIds) {
       const file = files.get(id);
       if (!file) continue;
       const dataUrl = await readAsDataUrl(file);
@@ -94,7 +122,7 @@ window.MJUpload = (() => {
   }
 
   function summary() {
-    return window.MJ_CONFIG.REQUIRED_PHOTOS
+    return allIds
       .map((id) => files.get(id) ? labels[id] : "")
       .filter(Boolean)
       .join("، ");

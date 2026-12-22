@@ -2,19 +2,32 @@
   const pages = Array.from(document.querySelectorAll(".page"));
   const formPages = pages.filter((page) => page.dataset.step);
   const form = document.getElementById("clientForm");
-  let currentStep = 0;
+  let currentPage = formPages[0];
+
+  window.MJFlow = window.MJFlow || { returning: false };
 
   function getPageByName(name) {
     return pages.find((page) => page.dataset.page === name);
   }
 
+  function isSkipped(page) {
+    return window.MJFlow.returning && page.dataset.returningSkip === "1";
+  }
+
+  function flowPages() {
+    return formPages.filter((page) => !isSkipped(page));
+  }
+
   function showPage(page) {
     pages.forEach((item) => item.classList.toggle("active", item === page));
     const step = Number(page.dataset.step);
+    document.body.classList.toggle("in-form", Number.isInteger(step));
     if (Number.isInteger(step)) {
-      currentStep = step;
+      currentPage = page;
+      const list = flowPages();
+      const index = Math.max(list.indexOf(page), 0);
       document.querySelector(".progress-section").hidden = false;
-      window.MJUI.setProgress(currentStep, formPages.length);
+      window.MJUI.setProgress(index, list.length);
     } else {
       document.querySelector(".progress-section").hidden = true;
     }
@@ -22,8 +35,33 @@
   }
 
   function showStep(index) {
-    const safeIndex = Math.max(0, Math.min(index, formPages.length - 1));
-    showPage(formPages[safeIndex]);
+    const list = flowPages();
+    const safeIndex = Math.max(0, Math.min(index, list.length - 1));
+    showPage(list[safeIndex]);
+  }
+
+  function show(name) {
+    const page = getPageByName(name);
+    if (page) showPage(page);
+  }
+
+  function currentIndex() {
+    return Math.max(flowPages().indexOf(currentPage), 0);
+  }
+
+  function toggleGuardian() {
+    const block = document.getElementById("guardianBlock");
+    const ageField = document.getElementById("age");
+    if (!block || !ageField) return;
+    const age = Number(ageField.value);
+    const minor = age > 0 && age < 18;
+    block.hidden = !minor;
+    if (!minor) {
+      const nameField = document.getElementById("guardianName");
+      const phoneField = document.getElementById("guardianPhone");
+      if (nameField) nameField.value = "";
+      if (phoneField) phoneField.value = "";
+    }
   }
 
   function toggleSwimming() {
@@ -76,19 +114,19 @@
   }
 
   function next() {
-    const page = formPages[currentStep];
-    if (!window.MJValidation.validateStep(page)) return;
+    if (!window.MJValidation.validateStep(currentPage)) return;
     window.MJState.save();
-    showStep(currentStep + 1);
+    showStep(currentIndex() + 1);
+    if (window.MJTrack) window.MJTrack.step(currentIndex() + 1);
   }
 
   function previous() {
-    showStep(currentStep - 1);
+    showStep(currentIndex() - 1);
   }
 
   async function submit(event) {
     event.preventDefault();
-    const valid = window.MJValidation.validateStep(formPages[currentStep]);
+    const valid = window.MJValidation.validateStep(currentPage);
     if (!valid) return;
 
     showPage(getPageByName("loading"));
@@ -105,9 +143,18 @@
         }
       });
 
+      if (window.MJTrack) window.MJTrack.submit();
       window.MJState.clear();
       const order = result.orderNumber || result.message || `MJ-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
       document.getElementById("orderNumber").textContent = order;
+
+      const codeBox = document.getElementById("codeResult");
+      const codeOut = document.getElementById("clientCodeOut");
+      if (codeBox && codeOut && result.clientCode) {
+        codeOut.textContent = result.clientCode;
+        codeBox.hidden = false;
+      }
+
       showPage(getPageByName("success"));
     } catch (error) {
       document.getElementById("errorText").textContent = error.message || "يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.";
@@ -116,9 +163,9 @@
   }
 
   function bindEvents() {
-    document.getElementById("startBtn").addEventListener("click", () => showStep(1));
-    document.getElementById("startForm").addEventListener("click", () => showStep(1));
-    document.getElementById("retryBtn").addEventListener("click", () => showStep(formPages.length - 1));
+    document.getElementById("startBtn").addEventListener("click", () => showStep(0));
+    document.getElementById("startForm").addEventListener("click", () => showStep(0));
+    document.getElementById("retryBtn").addEventListener("click", () => show(getPageByName("agreement") ? "agreement" : "packages"));
 
     form.addEventListener("click", (event) => {
       if (event.target.closest(".next-btn")) next();
@@ -127,11 +174,17 @@
 
     form.addEventListener("change", (event) => {
       if (event.target.name === "goal") toggleOtherGoal();
+      if (event.target.name === "age") toggleGuardian();
       if (event.target.matches("select, input[type='radio']")) toggleConditionalFields();
+    });
+
+    form.addEventListener("input", (event) => {
+      if (event.target.name === "age") toggleGuardian();
     });
 
     form.addEventListener("submit", submit);
     window.MJState.bindAutoSave((field) => {
+      if (field.name === "age") toggleGuardian();
       if (field.name === "clientType") toggleSwimming();
       if (field.name === "goal") toggleOtherGoal();
       toggleConditionalFields();
@@ -144,9 +197,12 @@
     bindEvents();
     toggleSwimming();
     toggleOtherGoal();
+    toggleGuardian();
     toggleConditionalFields();
-    showStep(0);
+    showPage(getPageByName("welcome"));
   }
+
+  window.MJApp = { showStep: showStep, show: show, refresh: () => showPage(currentPage) };
 
   document.addEventListener("DOMContentLoaded", init);
 })();

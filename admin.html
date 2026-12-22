@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الكوتش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#e8c96a;--line:rgba(212,175,55,.28);--line2:rgba(212,175,55,.14);--muted:#cfcfcf;--muted2:#9c9c9c;--bg:#0a0a0a;--panel:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:radial-gradient(120% 60% at 50% 0%,#141210 0%,#0b0b0b 55%,#070707 100%);color:#fff;font-family:'Cairo',sans-serif;line-height:1.7;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line2);background:rgba(10,10,10,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold)}
+.brand b{font-size:15px;font-weight:900;color:var(--gold2);letter-spacing:.02em}
+.brand span{display:block;font-size:9.5px;letter-spacing:.26em;color:#a89050;font-weight:600}
+.who{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted2)}
+.who b{color:#e8d9a8;font-weight:600}
+.demostrip{background:rgba(212,175,55,.1);border-bottom:1px dashed rgba(212,175,55,.45);color:#e8d9a8;font-size:12px;text-align:center;padding:7px 14px}
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);min-width:0;gap:18px;padding:18px 22px 40px;max-width:1400px;margin:0 auto;align-items:start}
+.list{border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.015);overflow:hidden;position:sticky;top:76px}
+.list header{padding:12px 14px;border-bottom:1px solid var(--line2);display:grid;gap:8px}
+.newbtn{justify-content:center;width:100%}
+.list input{width:100%;background:#0c0c0c;border:1px solid var(--line2);border-radius:10px;color:#fff;padding:9px 12px;font-size:13px}
+.list input:focus{outline:none;border-color:var(--gold)}
+.count{font-size:11px;color:var(--muted2);padding:8px 14px;border-bottom:1px solid var(--line2)}
+.rows{max-height:calc(100vh - 210px);overflow:auto}
+.row{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.04);padding:11px 14px;color:#eee;cursor:pointer}
+.row:hover{background:rgba(212,175,55,.06)}
+.row.on{background:rgba(212,175,55,.12);box-shadow:inset 3px 0 0 var(--gold)}
+.row .n{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.row .m{font-size:11px;color:var(--muted2);margin-top:2px}
+.dot{width:7px;height:7px;border-radius:50%;background:#52d273;flex:none}
+.dot.off{background:#ff6b6b}
+.pill{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:#e8d9a8}
+.detail{border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.012);min-height:320px}
+.empty{padding:60px 20px;text-align:center;color:var(--muted2);font-size:14px}
+.panel{min-width:0;padding:18px 20px}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding-bottom:14px}
+.phead h1{font-size:26px;font-weight:900;color:#efd07a}
+.phead .sub{font-size:11.5px;color:var(--muted2);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:rgba(212,175,55,.07);color:var(--gold2)}
+.btn:hover{background:rgba(212,175,55,.15)}
+.btn.gold{background:linear-gradient(180deg,#f0d78d,#d4af37);color:#241c00;border-color:transparent}
+.btn.danger{border-color:rgba(255,107,107,.45);color:#ff9f9f;background:rgba(255,107,107,.08)}
+.btn[disabled]{opacity:.55;cursor:default}
+h2.s{font-size:15px;font-weight:900;color:var(--gold2);margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+h2.s:before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f label{font-size:11px;color:var(--muted2)}
+.f input,.f select,.f textarea{background:#0c0c0c;border:1px solid var(--line2);border-radius:9px;color:#fff;padding:8px 10px;font-size:13px;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
+.f textarea{min-height:110px;line-height:1.9;resize:vertical}
+.f.wide{grid-column:1 / -1}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.chk input{width:16px;height:16px;flex:0 0 auto;accent-color:#c9a227;margin:0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 9px;text-align:right;border-bottom:1px solid rgba(255,255,255,.05)}
+th{color:#b8a05a;font-size:11px;font-weight:700}
+tr.on td{background:rgba(212,175,55,.07)}
+.codebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed rgba(212,175,55,.4);background:rgba(212,175,55,.06);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#e8d9a8;margin-top:10px}
+.codebox b{font-size:17px;letter-spacing:.12em;color:#f0d78d;direction:ltr}
+.btn.ghost{background:none;border-color:rgba(255,255,255,.18);color:#e6e6e6;font-weight:600}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.gate{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:34px 16px}
+@media(max-width:620px){.gate{min-height:0;align-items:flex-start;padding:18px 14px 40px}}
+.gatecard{width:100%;max-width:420px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(212,175,55,.05),rgba(255,255,255,.012));padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.gatecard .lock{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font-size:22px;background:rgba(212,175,55,.07)}
+.gatecard h1{font-size:22px;font-weight:900;color:#efd07a}
+.gatecard .glead{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}
+.gatecard form{margin-top:18px;display:grid;gap:10px}
+.gatecard input{background:#0c0c0c;border:1px solid var(--line2);border-radius:11px;color:#fff;padding:12px 14px;font-size:15px;text-align:center;letter-spacing:.08em}
+.gatecard input:focus{outline:none;border-color:var(--gold)}
+.gatecard .btn{justify-content:center;padding:11px 16px;font-size:13.5px}
+.gmsg{font-size:12px;color:#ff9f9f;min-height:18px;line-height:1.7}
+.gmsg.ok{color:#8fd8a4}
+.gfoot{font-size:11px;color:#7d7d7d;margin-top:16px;line-height:1.8;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:#171717;border:1px solid var(--line);color:#f0e6c8;padding:10px 18px;border-radius:999px;font-size:12.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:none}
+.note{font-size:11.5px;color:var(--muted2);margin-top:6px}
+.log{display:grid;gap:6px;font-size:11.5px;color:var(--muted2)}
+.log div{display:flex;gap:10px;border-bottom:1px solid rgba(255,255,255,.04);padding-bottom:5px;flex-wrap:wrap}
+.log b{color:#d9c079;font-weight:600}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);padding:12px}.list{position:static}.rows{max-height:280px}.grid,.grid.two{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.tablewrap{max-width:100%}.tablewrap table{min-width:440px}.grid,.grid.two{grid-template-columns:1fr}.topbar{padding:10px 12px}.who span{display:none}}
+.traffic{margin:10px 12px 4px;padding:10px 12px;border:1px solid rgba(212,175,55,.22);border-radius:12px;background:rgba(255,255,255,.02)}
+.traffic .thead{color:#f7d774;font-size:12px;margin-bottom:6px;display:flex;align-items:baseline;justify-content:space-between}
+.traffic .thead span{color:#8d8d8d;font-size:9.5px;letter-spacing:.12em}
+.traffic .tline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;color:#bdbdbd;margin:4px 0}
+.traffic .tline b{color:#e8e8e8;font-size:11px;font-weight:500;white-space:nowrap}
+.traffic .tline em{color:#f7d774;font-style:normal;font-weight:700;font-size:13px}
+.traffic .tsteps{margin-top:10px;padding-top:8px;border-top:1px solid rgba(212,175,55,.14);display:flex;flex-direction:column;gap:3px}
+.traffic .st{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a9a9a9}
+.traffic .st u{text-decoration:none}
+.traffic .st b{color:#e8e8e8;font-size:11px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <img src="data:image/jpeg;base64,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" alt="">
+    <div><b>لوحة الكوتش</b><span>C O A C H &nbsp; P A N E L</span></div>
+  </div>
+  <div class="who"><span id="sessionInfo">جلسة مفتوحة</span><button class="btn ghost" id="logoutBtn" type="button" hidden>خروج</button></div>
+</div>
+
+<div id="demostrip" class="demostrip" hidden>نسخة تجريبية — عملاء وبيانات وهمية للعرض، مفيش أي بيانات حقيقية هنا.</div>
+
+<section id="gate" class="gate">
+  <div class="gatecard">
+    <div class="lock"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></div>
+    <h1>دخول الكوتش</h1>
+    <p class="glead">الكود السري بتاعك، مش كود عميل. الصفحة دي فيها كل ملفات العملاء.</p>
+    <form id="loginForm" novalidate>
+      <input id="secretInput" type="password" dir="ltr" autocomplete="current-password"
+             spellcheck="false" placeholder="الكود السري" aria-label="الكود السري">
+      <button class="btn gold" type="submit" id="loginBtn">دخول</button>
+      <p class="gmsg" id="loginMsg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="gfoot" id="gateFoot">الكود مش بيتحفظ في المتصفح. الجلسة بتقفل لوحدها بعد 8 ساعات أو ساعتين بدون استخدام، أو لما تدوس «خروج».</p>
+  </div>
+</section>
+
+<div class="wrap" id="app" hidden>
+  <aside class="list">
+    <header>
+      <input id="search" type="search" placeholder="دوّر بالاسم أو رقم العميل">
+      <button class="btn gold newbtn" id="newClientBtn" type="button">+ عميل جديد</button>
+    </header>
+    <div class="traffic" id="traffic" hidden>
+      <div class="thead">الزيارات <span>anonymous counts</span></div>
+      <div class="tline"><span>النهاردة</span><b><em id="tViews">—</em> زيارة · <em id="tSubs">—</em> تسجيل</b></div>
+      <div class="tline"><span>آخر 7 أيام</span><b><em id="wViews">—</em> زيارة · <em id="wSubs">—</em> تسجيل</b></div>
+      <div class="tsteps" id="tSteps"></div>
+    </div>
+    <div class="count" id="count">—</div>
+    <div class="rows" id="rows"></div>
+  </aside>
+
+  <section class="detail">
+    <div class="empty" id="empty">اختار عميل من القائمة، أو اعمل عميل جديد.</div>
+    <div class="panel" id="panel" hidden></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEMO = /[?&]demo=1\b/.test(location.search) || !(window.google && window.google.script && window.google.script.run);
+  if (DEMO) {
+    var strip = document.getElementById("demostrip");
+    if (strip) strip.hidden = false;
+  }
+  var state = { clients: [], selected: "", editing: null, client: null, token: "", sessionId: "" };
+  var TOKEN_KEY = "mj_admin_token";
+
+  function readToken() {
+    try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (error) { return ""; }
+  }
+  function writeToken(token) {
+    try {
+      if (token) sessionStorage.setItem(TOKEN_KEY, token);
+      else sessionStorage.removeItem(TOKEN_KEY);
+    } catch (error) { /* private mode: the session still works for this page load */ }
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var rowsBox = $("rows"), countBox = $("count"), emptyBox = $("empty"), panel = $("panel"), toastBox = $("toast");
+
+
+  /* ---------- WhatsApp confirmation to the client ---------- */
+  var COACH_WA = "201069856507";
+
+  function confirmText_(name, pkg, duration, code) {
+    return "أهلاً " + (name || "") + "، تم تسجيلك في باقة " + (pkg || "") +
+      (duration ? " لمدة " + duration : "") + ".\n" +
+      "كود العميل: " + (code || "") + " — احتفظ بيه، بيه تفتح صفحتك الخاصة على الموقع وتشوف بياناتك وخطتك.\n" +
+      "خطتك توصلك في خلال 48 ساعة بحد أقصى.\n" +
+      "أي استفسار أنا موجود على واتساب في مواعيد العمل.\n" +
+      "كوتش محمد جودة";
+  }
+
+  function confirmHref_(phone, name, pkg, duration, code) {
+    var digits = String(phone || "").replace(/[^0-9]/g, "");
+    if (digits.indexOf("0") === 0) digits = "2" + digits;           // 01xxxxxxxxx -> 201xxxxxxxxx
+    if (digits.length === 10) digits = "20" + digits;                // 1xxxxxxxxx
+    var text = encodeURIComponent(confirmText_(name, pkg, duration, code));
+    return "https://wa.me/" + digits + "?text=" + text;
+  }
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function toast(text, bad) {
+    toastBox.textContent = text;
+    toastBox.style.borderColor = bad ? "rgba(255,107,107,.5)" : "rgba(212,175,55,.4)";
+    toastBox.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastBox.classList.remove("on"); }, 2600);
+  }
+
+  /* ---------- api adapter ---------- */
+  // These four never carry the session token: one starts a session, the others
+  // ask about it or end it. Everything else sends the token as its first argument.
+  var PUBLIC = { adminLogin: 1, adminSession: 1, adminLogout: 1, adminConfigured: 1 };
+
+  function call(name) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    if (!PUBLIC[name]) args = [state.token].concat(args);
+    if (DEMO) return Promise.resolve(demoApi(name, args));
+    return new Promise(function (resolve, reject) {
+      window.google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(function (error) { reject(error); })[name].apply(null, args);
+    });
+  }
+
+  function sessionDead(error) {
+    var text = String((error && error.message) || error || "");
+    return text.indexOf("NOT_AUTHORIZED") >= 0 || text.indexOf("not authorized") >= 0;
+  }
+
+  function showGate(message) {
+    state.token = "";
+    writeToken("");
+    $("app").hidden = true;
+    $("gate").hidden = false;
+    $("logoutBtn").hidden = true;
+    $("sessionInfo").textContent = "";
+    if (message) { $("loginMsg").textContent = message; $("loginMsg").classList.remove("ok"); }
+    var field = $("secretInput");
+    if (field) { field.value = ""; field.focus(); }
+  }
+
+  function showApp(info) {
+    $("gate").hidden = true;
+    $("app").hidden = false;
+    $("logoutBtn").hidden = false;
+    var left = info && info.minutesLeft ? info.minutesLeft : 0;
+    $("sessionInfo").textContent = left ? "جلسة مفتوحة · " + (left >= 60 ? Math.floor(left / 60) + " س " + (left % 60) + " د" : left + " د") : "جلسة مفتوحة";
+  }
+
+  /* ---------- demo store ---------- */
+  var demo = null;
+  function demoStore() {
+    if (demo) return demo;
+    function period(label, date, w, bf, m, v, wa) {
+      return { periodLabel: label, date: date, weight: w, height: 152, bodyFat: bf, muscle: m,
+        visceral: v, water: wa, chest: 78, waist: 68, hips: 76, abdomen: 72, arm: 24.5, thigh: 43,
+        advice: "نصيحة " + label + " — ده نص تجريبي للعرض بس.", visible: "true" };
+    }
+    demo = {
+      clients: [
+        { clientId: "C-0001", name: "يازن", package: "توازن", duration: "شهر", status: "active", isMinor: "true", guardianName: "ولي أمر يازن", startDate: "2026-12-01", endDate: "2026-12-31", coachNote: "شهر كويس، هنثبّت النتيجة.", createdAt: "2026-11-01", lastAccessAt: "2026-12-21T18:20:00Z" },
+        { clientId: "C-0002", name: "ساجد", package: "انطلاقة", duration: "شهر", status: "active", isMinor: "true", guardianName: "ولي أمر ساجد", startDate: "2026-12-01", endDate: "2026-12-31", coachNote: "", createdAt: "2026-11-01", lastAccessAt: "" },
+        { clientId: "C-0003", name: "زينب", package: "تحوّل", duration: "3 شهور", status: "active", isMinor: "true", guardianName: "ولي أمر زينب", startDate: "2026-10-01", endDate: "2026-12-31", coachNote: "آخر شهر، شغل تثبيت.", createdAt: "2026-09-25", lastAccessAt: "2026-12-20T09:00:00Z" },
+        { clientId: "C-0004", name: "عميل تجريبي أ", package: "توازن", duration: "6 شهور", status: "revoked", isMinor: "false", guardianName: "", startDate: "2026-09-01", endDate: "2027-02-28", coachNote: "", createdAt: "2026-08-20", lastAccessAt: "" },
+        { clientId: "C-0005", name: "عميل تجريبي ب", package: "انطلاقة", duration: "شهر", status: "active", isMinor: "false", guardianName: "", startDate: "2026-12-10", endDate: "2027-01-09", coachNote: "", createdAt: "2026-12-09", lastAccessAt: "2026-12-22T01:10:00Z" }
+      ],
+      records: [
+        Object.assign(period("ديسمبر 2026", "2026-12-01", 52.4, 19.5, 21.3, 4, 56.2), { clientId: "C-0001" }),
+        Object.assign(period("نوفمبر 2026", "2026-11-01", 54.1, 21.4, 20.8, 5, 55.1), { clientId: "C-0001" }),
+        Object.assign(period("ديسمبر 2026", "2026-12-01", 22.8, 17.2, 15.1, 2, 58.4), { clientId: "C-0002" }),
+        Object.assign(period("ديسمبر 2026", "2026-12-01", 61.2, 27.4, 24.6, 6, 52.8), { clientId: "C-0003" }),
+        Object.assign(period("نوفمبر 2026", "2026-11-01", 63.8, 29.1, 24.1, 7, 51.9), { clientId: "C-0003" }),
+        Object.assign(period("ديسمبر 2026", "2026-12-01", 80.5, 24.0, 33.2, 8, 55.0), { clientId: "C-0005" })
+      ],
+      files: [
+        { clientId: "C-0001", id: "demo-1", label: "خطة ديسمبر", kind: "plan", date: "2026-12-01", size: "1200000", visible: "true" },
+        { clientId: "C-0003", id: "demo-2", label: "تقرير التقدّم", kind: "report", date: "2026-12-15", size: "800000", visible: "true" }
+      ],
+      log: [
+        { at: "2026-12-21T18:22:00Z", email: "mohamedelmore74@gmail.com", action: "new-code", clientId: "C-0001", detail: "كود جديد" },
+        { at: "2026-12-20T09:05:00Z", email: "mohamedelmore74@gmail.com", action: "save-period", clientId: "C-0003", detail: "إضافة ديسمبر 2026" }
+      ]
+    };
+    return demo;
+  }
+
+  function demoApi(name, args) {
+    if (name === "adminConfigured") return { ok: true, configured: true };
+    if (name === "adminLogin") {
+      var typed = String(args[0] == null ? "" : args[0]).replace(/^\s+|\s+$/g, "");
+      if (typed.length < 16) {
+        return { ok: false, code: "BAD", message: "الكود السري لازم 16 حرف على الأقل، انت كتبت " + typed.length + ". (في النسخة التجريبية أي كود 16 حرف بيدخل.)" };
+      }
+      return { ok: true, token: "demo-" + "0".repeat(59), expiresAt: Math.floor(Date.now() / 1000) + 28800, sessionId: "demo0000" };
+    }
+    if (name === "adminSession") {
+      return String(args[0] || "").indexOf("demo-") === 0
+        ? { ok: true, sessionId: "demo0000", minutesLeft: 480, configured: true }
+        : { ok: false, configured: true };
+    }
+    if (name === "adminLogout") return { ok: true, loggedOut: true };
+    if (name === "adminTraffic") return { ok: true, traffic: {
+      today: { views: 24, submits: 3 }, week: { views: 168, submits: 19 },
+      steps: { "1": 31, "2": 24, "3": 21, "4": 17, "5": 14, "6": 11, "7": 9 }, lastDay: "2026-12-22" } };
+    if (args.length && String(args[0] || "").indexOf("demo-") === 0) args = args.slice(1);
+    var store = demoStore();
+    if (name === "adminList") {
+      return { ok: true, clients: store.clients.map(function (c) {
+        var mine = store.records.filter(function (r) { return r.clientId === c.clientId; });
+        var latest = mine[0] || {};
+        return Object.assign({}, c, {
+          isMinor: c.isMinor === "true",
+          periods: mine.length,
+          files: store.files.filter(function (f) { return f.clientId === c.clientId; }).length,
+          lastPeriod: latest.periodLabel || "",
+          lastWeight: latest.weight || ""
+        });
+      }) };
+    }
+    if (name === "adminClient") {
+      var id = args[0];
+      var client = store.clients.filter(function (c) { return c.clientId === id; })[0];
+      return { ok: true, client: client,
+        periods: store.records.filter(function (r) { return r.clientId === id; }),
+        files: store.files.filter(function (f) { return f.clientId === id; }),
+        intake: [{ orderNumber: "MJ-1001", submittedAt: "2026-11-01", phone: "01000000000", email: "", package: client.package }] };
+    }
+    if (name === "adminAudit") {
+      return { ok: true, rows: store.log.filter(function (r) { return !args[0] || r.clientId === args[0]; }) };
+    }
+    if (name === "adminSaveClient") {
+      var target = store.clients.filter(function (c) { return c.clientId === args[0]; })[0];
+      Object.assign(target, args[1]);
+      if (args[1].isMinor !== undefined) target.isMinor = args[1].isMinor ? "true" : "false";
+      store.log.push({ at: new Date().toISOString(), email: "demo", action: "save-client", clientId: args[0], detail: "تعديل بيانات" });
+      return { ok: true, changes: 1 };
+    }
+    if (name === "adminSavePeriod") {
+      var p = args[1];
+      var existing = store.records.filter(function (r) { return r.clientId === args[0] && r.periodLabel === p.periodLabel; })[0];
+      if (existing) Object.assign(existing, p);
+      else store.records.unshift(Object.assign({ clientId: args[0], visible: "true" }, p));
+      store.log.push({ at: new Date().toISOString(), email: "demo", action: "save-period", clientId: args[0], detail: p.periodLabel });
+      return { ok: true, updated: Boolean(existing) };
+    }
+    if (name === "adminDeletePeriod") {
+      var rec = store.records.filter(function (r) { return r.clientId === args[0] && r.periodLabel === args[1]; })[0];
+      if (rec) rec.visible = "false";
+      return { ok: true, hidden: 1 };
+    }
+    if (name === "adminNewCode") {
+      store.log.push({ at: new Date().toISOString(), email: "demo", action: "new-code", clientId: args[0], detail: "كود جديد" });
+      return { ok: true, code: "MJ4K-7Q2X" };
+    }
+    if (name === "adminSetStatus") {
+      var c2 = store.clients.filter(function (c) { return c.clientId === args[0]; })[0];
+      c2.status = args[1];
+      store.log.push({ at: new Date().toISOString(), email: "demo", action: "status", clientId: args[0], detail: args[1] });
+      return { ok: true, status: args[1] };
+    }
+    if (name === "adminCreateClient") {
+      var f = args[0];
+      var newId = "C-000" + (store.clients.length + 1);
+      store.clients.push({ clientId: newId, name: f.name, package: f.package, duration: f.duration,
+        status: "active", isMinor: f.isMinor ? "true" : "false", guardianName: f.guardianName || "",
+        startDate: f.startDate || "", endDate: f.endDate || "", coachNote: "", createdAt: new Date().toISOString(), lastAccessAt: "" });
+      store.log.push({ at: new Date().toISOString(), email: "demo", action: "create-client", clientId: newId, detail: f.name });
+      return { ok: true, clientId: newId, code: "PN8H-3VY6" };
+    }
+    if (name === "adminAttachFile") {
+      store.files.push({ clientId: args[0], id: "demo-" + Math.random().toString(36).slice(2, 7), label: args[2], kind: args[3], date: new Date().toISOString().slice(0, 10), size: "900000", visible: "true" });
+      return { ok: true };
+    }
+    if (name === "adminRemoveFile") {
+      var file = store.files.filter(function (x) { return x.clientId === args[0] && x.id === args[1]; })[0];
+      if (file) file.visible = "false";
+      return { ok: true };
+    }
+    return { ok: false, message: "أكشن مش معروف" };
+  }
+
+  /* ---------- render ---------- */
+  function loadClients() {
+    return call("adminList").then(function (result) {
+      state.clients = (result && result.clients) || [];
+      renderRows();
+    }).catch(function (error) {
+      toast("مش قادر أحمّل العملاء: " + (error && error.message || error), true);
+    });
+  }
+
+  function renderTraffic(t) {
+    var box = document.getElementById("traffic");
+    if (!box || !t) return;
+    box.hidden = false;
+    document.getElementById("tViews").textContent = t.today.views;
+    document.getElementById("tSubs").textContent = t.today.submits;
+    document.getElementById("wViews").textContent = t.week.views;
+    document.getElementById("wSubs").textContent = t.week.submits;
+    var steps = t.steps || {};
+    var max = 1;
+    Object.keys(steps).forEach(function (k) { if (steps[k] > max) max = steps[k]; });
+    var names = { "1": "الكود", "2": "الباقة", "3": "بياناتك", "4": "الرياضة", "5": "الصحة", "6": "الصور والدفع", "7": "الإقرار" };
+    document.getElementById("tSteps").innerHTML = Object.keys(steps).sort().map(function (k) {
+      return '<div class="st"><u>' + (names[k] || ("خطوة " + k)) + '</u><b>' + steps[k] + '</b></div>';
+    }).join("");
+  }
+
+  function renderRows() {
+    var term = ($("search").value || "").trim().toLowerCase();
+    var list = state.clients.filter(function (client) {
+      if (!term) return true;
+      return (client.name || "").toLowerCase().indexOf(term) >= 0 ||
+        (client.clientId || "").toLowerCase().indexOf(term) >= 0;
+    });
+    countBox.textContent = list.length + " عميل" + (term ? " من " + state.clients.length : "");
+    rowsBox.innerHTML = list.map(function (client) {
+      var active = client.clientId === state.selected;
+      return '<button class="row' + (active ? " on" : "") + '" data-id="' + esc(client.clientId) + '">' +
+        '<div class="n"><span class="dot' + (client.status === "active" ? "" : " off") + '"></span>' + esc(client.name || client.clientId) +
+        '<span class="pill">' + esc(client.package || "—") + '</span></div>' +
+        '<div class="m">' + esc(client.clientId) + (client.lastPeriod ? " · " + esc(client.lastPeriod) : " · مفيش قياسات") +
+        (client.files ? " · " + client.files + " ملف" : "") + '</div></button>';
+    }).join("") || '<div class="empty" style="padding:26px 14px">مفيش نتايج.</div>';
+
+    Array.prototype.forEach.call(rowsBox.querySelectorAll(".row"), function (button) {
+      button.addEventListener("click", function () { openClient(button.getAttribute("data-id")); });
+    });
+  }
+
+  function openClient(clientId) {
+    state.selected = clientId;
+    state.editing = null;
+    renderRows();
+    call("adminClient", clientId).then(function (result) {
+      state.client = result;
+      renderPanel();
+    }).catch(function (error) {
+      toast("مش قادر أفتح العميل: " + (error && error.message || error), true);
+    });
+  }
+
+  function renderCreate() {
+    state.selected = "";
+    renderRows();
+    emptyBox.hidden = true;
+    panel.hidden = false;
+    panel.innerHTML =
+      '<div class="phead"><div><h1>عميل جديد</h1><div class="sub"><span>الكود بيتولد لوحده وبيظهر مرة واحدة</span></div></div></div>' +
+      '<div class="grid" id="newform" style="margin-top:16px">' +
+      newField("الاسم", "name", "") +
+      newField("رقم الموبايل", "phone", "", "tel") +
+      '<div class="f"><label>الباقة</label><select data-new="package"><option>انطلاقة</option><option>توازن</option><option>تحوّل</option></select></div>' +
+      newField("المدة", "duration", "شهر") +
+      newField("ولي الأمر", "guardianName", "") +
+      newField("بداية", "startDate", new Date().toISOString().slice(0, 10), "date") +
+      newField("نهاية", "endDate", "", "date") +
+      '<div class="f"><label>&nbsp;</label><label class="chk"><input type="checkbox" data-new="isMinor"> عميل تحت 18</label></div>' +
+      '</div>' +
+      '<div class="actions" style="margin-top:14px"><button class="btn gold" id="createBtn">اعمل العميل</button></div>' +
+      '<div id="newcode"></div>';
+
+    document.getElementById("createBtn").addEventListener("click", function () {
+      var fields = { isMinor: panel.querySelector('[data-new="isMinor"]').checked };
+      panel.querySelectorAll("[data-new]").forEach(function (input) {
+        if (input.type === "checkbox") return;
+        fields[input.getAttribute("data-new")] = input.value;
+      });
+      if (!fields.name) { toast("الاسم مطلوب", true); return; }
+      var button = this;
+      button.disabled = true;
+      call("adminCreateClient", fields).then(function (result) {
+        document.getElementById("newcode").innerHTML =
+          '<div class="codebox"><span>الكود بتاع ' + esc(fields.name) + ' (بيظهر مرة واحدة):</span><b>' + esc(result.code) +
+          '</b><button class="btn" id="copyNew">انسخ</button></div>' +
+          '<div class="note">الكود بيظهر مرة واحدة بس. ابعتهوله من زرار الواتساب ده، والرسالة جاهزة.</div>' +
+          '<div class="actions"><a class="btn gold" target="_blank" rel="noopener" href="' +
+            esc(confirmHref_(fields.phone, fields.name, fields.package, fields.duration, result.code)) +
+            '">ابعت التأكيد على واتساب</a></div>';
+        document.getElementById("copyNew").addEventListener("click", function () {
+          navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
+        });
+        toast("العميل اتعمل");
+        loadClients();
+        button.disabled = false;
+      }).catch(function (error) {
+        toast("فشل: " + (error && error.message || error), true);
+        button.disabled = false;
+      });
+    });
+  }
+
+  function field(label, name, value, type) {
+    return '<div class="f"><label>' + label + '</label><input data-field="' + name + '" type="' + (type || "text") +
+      '" value="' + esc(value == null ? "" : value) + '"></div>';
+  }
+
+  function newField(label, name, value, type) {
+    return '<div class="f"><label>' + label + '</label><input data-new="' + name + '" type="' + (type || "text") +
+      '" value="' + esc(value == null ? "" : value) + '"></div>';
+  }
+
+  function renderPanel() {
+    var data = state.client;
+    if (!data) return;
+    var client = data.client || {};
+    emptyBox.hidden = true;
+    panel.hidden = false;
+
+    var html = '';
+    html += '<div class="phead"><div><h1>' + esc(client.name || "بدون اسم") + '</h1>' +
+      '<div class="sub"><span>' + esc(client.clientId) + '</span>' +
+      '<span>' + (client.status === "active" ? "الكود شغال" : "الكود متوقف") + '</span>' +
+      (client.isMinor ? '<span>قاصر · ' + esc(client.guardianName || "ولي الأمر مش مكتوب") + '</span>' : '') +
+      (client.lastAccessAt ? '<span>آخر دخول: ' + esc(String(client.lastAccessAt).slice(0, 16).replace("T", " ")) + '</span>' : '') +
+      '</div></div><div class="actions">' +
+      '<button class="btn gold" data-act="new-code">كود جديد</button>' +
+      '<button class="btn ' + (client.status === "active" ? "danger" : "") + '" data-act="toggle-status">' +
+      (client.status === "active" ? "أوقف الكود" : "رجّع الكود") + '</button>' +
+      '</div></div>';
+
+    html += '<div id="codepanel"></div>';
+
+    html += '<h2 class="s">بيانات العميل</h2><div class="grid" id="clientform">' +
+      field("الاسم", "name", client.name) +
+      field("رقم الموبايل", "phone", client.phone || "", "tel") +
+      '<div class="f"><label>الباقة</label><select data-field="package">' +
+      ["انطلاقة", "توازن", "تحوّل"].map(function (p) {
+        return '<option' + (client.package === p ? " selected" : "") + '>' + p + '</option>';
+      }).join("") + '</select></div>' +
+      field("المدة", "duration", client.duration) +
+      field("بداية", "startDate", client.startDate, "date") +
+      field("نهاية", "endDate", client.endDate, "date") +
+      field("ولي الأمر", "guardianName", client.guardianName) +
+      '<div class="f wide"><label>ملاحظة الكوتش (بتظهر للعميل)</label><textarea data-field="coachNote">' + esc(client.coachNote) + '</textarea></div>' +
+      '<div class="f"><label>&nbsp;</label><label class="chk"><input type="checkbox" data-field="isMinor"' + (client.isMinor ? " checked" : "") + '> عميل تحت 18</label></div>' +
+      '</div><div class="actions" style="margin-top:12px"><button class="btn gold" data-act="save-client">حفظ البيانات</button></div>';
+
+    html += '<h2 class="s">الفترات والقياسات</h2>';
+    var periods = data.periods || [];
+    html += '<div class="tablewrap"><table><thead><tr><th>الفترة</th><th>التاريخ</th><th>الوزن</th><th>الدهون</th><th>العضلات</th><th></th></tr></thead><tbody>';
+    html += periods.map(function (p, index) {
+      return '<tr><td>' + esc(p.periodLabel) + (p.visible === "false" ? " (مخفية)" : "") + '</td><td>' + esc(p.date) + '</td><td>' + esc(p.weight) + '</td><td>' + esc(p.bodyFat) + '</td><td>' + esc(p.muscle) + '</td>' +
+        '<td><button class="btn" data-act="edit-period" data-index="' + index + '">تعديل</button></td></tr>';
+    }).join("") || '<tr><td colspan="6" style="color:#9c9c9c">مفيش فترات لسه.</td></tr>';
+    html += '</tbody></table></div>';
+    html += '<div class="actions" style="margin-top:10px"><button class="btn" data-act="new-period">+ فترة جديدة</button></div>';
+    html += '<div id="periodform"></div>';
+
+    html += '<h2 class="s">الملفات</h2>';
+    var files = (data.files || []).filter(function (f) { return f.visible !== "false"; });
+    html += '<div class="tablewrap"><table><thead><tr><th>الملف</th><th>النوع</th><th>التاريخ</th><th></th></tr></thead><tbody>' +
+      (files.map(function (f) {
+        return '<tr><td>' + esc(f.label) + '</td><td>' + esc(f.kind) + '</td><td>' + esc(f.date) + '</td>' +
+          '<td><button class="btn danger" data-act="remove-file" data-id="' + esc(f.id) + '">شيل</button></td></tr>';
+      }).join("") || '<tr><td colspan="4" style="color:#9c9c9c">مفيش ملفات.</td></tr>') + '</tbody></table></div>';
+    html += '<div class="grid" id="fileform" style="margin-top:12px">' +
+      '<div class="f wide"><label>لينك ملف الدرايف</label><input data-file="link" type="text" placeholder="https://drive.google.com/file/d/..."></div>' +
+      '<div class="f"><label>اسم الملف</label><input data-file="label" type="text" placeholder="خطة ديسمبر"></div>' +
+      '<div class="f"><label>النوع</label><select data-file="kind"><option value="plan">خطة</option><option value="training">تدريب</option><option value="report">تقرير</option><option value="next">خطة الشهر القادم</option></select></div>' +
+      '</div><div class="actions" style="margin-top:10px"><button class="btn" data-act="attach-file">اربط الملف</button></div>';
+
+    html += '<h2 class="s">آخر التعديلات</h2><div class="log" id="log">—</div>';
+
+    panel.innerHTML = html;
+    wirePanel();
+
+    call("adminAudit", client.clientId).then(function (result) {
+      var rows = (result && result.rows) || [];
+      $("log").innerHTML = rows.length ? rows.map(function (row) {
+        return '<div><b>' + esc(String(row.at || "").slice(0, 16).replace("T", " ")) + '</b><span>' + esc(row.action) +
+          '</span><span>' + esc(row.detail) + '</span></div>';
+      }).join("") : '<div>مفيش تعديلات مسجلة.</div>';
+    }).catch(function () { $("log").textContent = "مش قادر أقرا السجل."; });
+  }
+
+  function periodForm(period) {
+    var p = period || { periodLabel: "", date: new Date().toISOString().slice(0, 10), visible: "true" };
+    var numbers = [["weight", "الوزن"], ["height", "الطول"], ["bodyFat", "دهون %"], ["muscle", "عضلات"],
+      ["visceral", "دهون داخلية"], ["water", "ماء %"], ["chest", "الصدر"], ["waist", "الوسط"],
+      ["hips", "الأرداف"], ["abdomen", "البطن"], ["arm", "الذراع"], ["thigh", "الفخذ"]];
+    return '<div style="margin-top:14px;border:1px solid var(--line2);border-radius:12px;padding:14px">' +
+      '<div class="grid">' + field("الفترة", "periodLabel", p.periodLabel) + field("التاريخ", "date", p.date, "date") + '</div>' +
+      '<div class="grid" style="margin-top:10px">' + numbers.map(function (n) {
+        return '<div class="f"><label>' + n[1] + '</label><input data-period="' + n[0] + '" type="number" step="0.1" value="' + esc(p[n[0]] == null ? "" : p[n[0]]) + '"></div>';
+      }).join("") + '</div>' +
+      '<div class="f wide" style="margin-top:10px"><label>النصيحة اللي العميل بيقراها</label><textarea data-period="advice">' + esc(p.advice || "") + '</textarea></div>' +
+      '<div class="actions" style="margin-top:10px"><button class="btn gold" data-act="save-period">حفظ الفترة</button>' +
+      '<button class="btn" data-act="cancel-period">إلغاء</button></div></div>';
+  }
+
+  function wirePanel() {
+    var client = state.client.client;
+
+    panel.querySelectorAll("[data-act]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var act = button.getAttribute("data-act");
+
+        if (act === "new-code") {
+          if (!confirm("الكود القديم هيقف على طول. تعمل كود جديد لـ " + (client.name || "") + "؟")) return;
+          call("adminNewCode", client.clientId).then(function (result) {
+            document.getElementById("codepanel").innerHTML =
+              '<div class="codebox"><span>الكود الجديد (بيظهر مرة واحدة):</span><b>' + esc(result.code) +
+              '</b><button class="btn" data-act="copy-code">انسخ</button></div>' +
+              '<div class="note">القديم بطل شغال. ابعتهوله من هنا والرسالة جاهزة.</div>' +
+              '<div class="actions"><a class="btn gold" target="_blank" rel="noopener" href="' +
+                esc(confirmHref_(client.phone, client.name, client.package, client.duration, result.code)) +
+                '">ابعت التأكيد على واتساب</a></div>';
+            document.querySelector('[data-act="copy-code"]').addEventListener("click", function () {
+              navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
+            });
+          }).catch(function (e) { toast("فشل: " + (e.message || e), true); });
+        }
+
+        if (act === "toggle-status") {
+          var next = client.status === "active" ? "revoked" : "active";
+          if (!confirm(next === "revoked" ? "الكود هيتوقف والعميل مش هيقدر يدخل. أكيد؟" : "ترجّع الكود شغال؟")) return;
+          call("adminSetStatus", client.clientId, next).then(function () {
+            toast(next === "revoked" ? "الكود اتوقف" : "الكود رجع شغال");
+            openClient(client.clientId); loadClients();
+          }).catch(function (e) { toast("فشل: " + (e.message || e), true); });
+        }
+
+        if (act === "save-client") {
+          var fields = { isMinor: panel.querySelector('[data-field="isMinor"]').checked };
+          panel.querySelectorAll("[data-field]").forEach(function (input) {
+            if (input.type === "checkbox") return;
+            fields[input.getAttribute("data-field")] = input.value;
+          });
+          button.disabled = true;
+          call("adminSaveClient", client.clientId, fields).then(function (result) {
+            toast(result.changes ? "اتحفظ" : "مفيش تغيير");
+            openClient(client.clientId); loadClients();
+          }).catch(function (e) { toast("فشل: " + (e.message || e), true); })
+            .then(function () { button.disabled = false; });
+        }
+
+        if (act === "new-period") {
+          document.getElementById("periodform").innerHTML = periodForm(null);
+          wirePeriodForm();
+        }
+
+        if (act === "edit-period") {
+          var index = Number(button.getAttribute("data-index"));
+          document.getElementById("periodform").innerHTML = periodForm(state.client.periods[index]);
+          wirePeriodForm();
+        }
+
+        if (act === "cancel-period") document.getElementById("periodform").innerHTML = "";
+
+        if (act === "remove-file") {
+          if (!confirm("الملف هيتشال من صفحة العميل. أكيد؟")) return;
+          call("adminRemoveFile", client.clientId, button.getAttribute("data-id"))
+            .then(function () { toast("الملف اتشال"); openClient(client.clientId); })
+            .catch(function (e) { toast("فشل: " + (e.message || e), true); });
+        }
+
+        if (act === "attach-file") {
+          var link = panel.querySelector('[data-file="link"]').value.trim();
+          var label = panel.querySelector('[data-file="label"]').value.trim();
+          var kind = panel.querySelector('[data-file="kind"]').value;
+          if (!link) { toast("حط لينك الملف الأول", true); return; }
+          call("adminAttachFile", client.clientId, link, label, kind)
+            .then(function () { toast("الملف اتربط"); openClient(client.clientId); })
+            .catch(function (e) { toast("فشل: " + (e.message || e), true); });
+        }
+      });
+    });
+  }
+
+  function wirePeriodForm() {
+    var box = document.getElementById("periodform");
+    var save = box.querySelector('[data-act="save-period"]');
+    if (!save) return;
+    save.addEventListener("click", function () {
+      var period = {};
+      box.querySelectorAll("[data-period]").forEach(function (input) {
+        period[input.getAttribute("data-period")] = input.value;
+      });
+      if (!period.periodLabel) { toast("اسم الفترة مطلوب", true); return; }
+      save.disabled = true;
+      call("adminSavePeriod", state.client.client.clientId, period).then(function () {
+        toast("الفترة اتحفظت");
+        openClient(state.client.client.clientId); loadClients();
+      }).catch(function (e) { toast("فشل: " + (e.message || e), true); save.disabled = false; });
+    });
+  }
+
+  /* ---------- start ---------- */
+  $("search").addEventListener("input", renderRows);
+  $("newClientBtn").addEventListener("click", renderCreate);
+
+  function enterPanel(info) {
+    showApp(info);
+    call("adminTraffic", state.token).then(function (result) {
+      if (result && result.traffic) renderTraffic(result.traffic);
+    }).catch(function () {});
+
+    return loadClients().then(function () {
+      // preview convenience: ?demo=1&client=C-0001 opens that record
+      var wanted = "";
+      try { wanted = new URLSearchParams(location.search).get("client") || ""; } catch (error) { wanted = ""; }
+      if (wanted) openClient(wanted);
+    });
+  }
+
+  $("loginForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var typed = $("secretInput").value;
+    if (!typed) return;
+    var button = $("loginBtn");
+    button.disabled = true;
+    $("loginMsg").textContent = "";
+    $("loginMsg").classList.remove("ok");
+    call("adminLogin", typed).then(function (result) {
+      button.disabled = false;
+      if (!result || !result.ok) {
+        $("loginMsg").textContent = (result && result.message) || "مش قادر أدخل.";
+        $("secretInput").value = "";
+        $("secretInput").focus();
+        if (result && result.code === "NOT_SET") {
+          $("gateFoot").textContent = "افتح الشيت ← القائمة ← «كود الأدمن» واعمل الكود مرة واحدة، وبعدها ادخل بيه من هنا.";
+        }
+        return;
+      }
+      state.token = result.token;
+      state.sessionId = result.sessionId || "";
+      writeToken(result.token);
+      $("secretInput").value = "";
+      enterPanel({ minutesLeft: Math.round(((result.expiresAt || 0) - Date.now() / 1000) / 60) });
+    }).catch(function (error) {
+      button.disabled = false;
+      $("loginMsg").textContent = "مش قادر أدخل: " + ((error && error.message) || error);
+    });
+  });
+
+  $("logoutBtn").addEventListener("click", function () {
+    var token = state.token;
+    $("logoutBtn").disabled = true;
+    call("adminLogout", token).catch(function () { /* the session dies anyway */ }).then(function () {
+      $("logoutBtn").disabled = false;
+      state.clients = []; state.client = null; state.selected = "";
+      $("rows").innerHTML = ""; $("count").textContent = "—";
+      $("panel").hidden = true; $("empty").hidden = false;
+      showGate("خرجت. الجلسة اتقفلت على السيرفر.");
+      $("loginMsg").classList.add("ok");
+    });
+  });
+
+  // a session that dies mid-use sends the page back to the gate
+  var rawCall = call;
+  call = function () {
+    return rawCall.apply(null, arguments).catch(function (error) {
+      if (sessionDead(error)) { showGate("الجلسة قفلت. ادخل بالكود تاني."); }
+      throw error;
+    });
+  };
+
+  var saved = readToken();
+  if (!saved) {
+    call("adminConfigured").then(function (info) {
+      if (info && info.configured === false) {
+        $("gateFoot").textContent = "لسه مفيش كود سري متسجل. افتح الشيت ← القائمة ← «كود الأدمن» واعمله مرة واحدة.";
+      }
+    }).catch(function () {});
+    showGate("");
+  } else {
+    state.token = saved;
+    call("adminSession", saved).then(function (info) {
+      if (info && info.ok) {
+        state.sessionId = info.sessionId || "";
+        enterPanel(info);
+      } else {
+        showGate("الجلسة خلصت. ادخل بالكود تاني.");
+      }
+    }).catch(function () { showGate(""); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* FAQ page: the same dark ground and gold rules as the rest of the site. */
+
+.faq-lead {
+  max-width: 640px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 2;
+  color: #d8d2c4;
+}
+
+.faq-wrap {
+  max-width: 780px;
+  margin: 34px auto 0;
+  padding: 0 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.faq {
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0.008));
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.faq[open] {
+  border-color: rgba(212, 175, 55, 0.38);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.055), rgba(255, 255, 255, 0.01));
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #f0e3bc;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 9px;
+  height: 9px;
+  border-right: 1.6px solid #d4af37;
+  border-bottom: 1.6px solid #d4af37;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+  flex: none;
+}
+
+.faq[open] summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.faq .a {
+  padding: 0 18px 16px;
+  color: #cfc9bb;
+  font-size: 14.5px;
+  line-height: 2.05;
+}
+
+.faq .a p + p { margin-top: 10px; }
+
+.faq .a b {
+  color: #e8d9a8;
+  font-weight: 700;
+}
+
+.faq-link {
+  color: #d4af37;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(212, 175, 55, 0.45);
+}
+
+.faq-link:hover { border-bottom-style: solid; }
+
+.faq-cta {
+  max-width: 780px;
+  margin: 30px auto 0;
+  padding: 26px 20px 8px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.faq-cta h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #efd07a;
+}
+
+.faq-cta .en { margin-top: 2px; }
+
+.faq-cta p {
+  margin: 10px 0 16px;
+  color: #cfc9bb;
+  font-size: 14.5px;
+}
+
+@media (max-width: 620px) {
+  .faq-lead { font-size: 14px; line-height: 1.95; padding: 0 4px; }
+  .faq-wrap { margin-top: 24px; padding: 0 12px; }
+  .faq summary { padding: 14px; font-size: 15px; }
+  .faq .a { padding: 0 14px 14px; font-size: 13.8px; line-height: 1.95; }
+  .faq-cta h2 { font-size: 22px; }
+}
