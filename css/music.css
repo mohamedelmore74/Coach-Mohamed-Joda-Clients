@@ -117,5 +117,6 @@
 .home-fab:active { transform: scale(.94); }
 .home-fab svg { display: block; }
 @media (max-width: 520px) {
-  .home-fab { right: 64px; bottom: 12px; width: 42px; height: 42px; }
+  /* the music control is lifted to 96px on phones, so this one sits level with it */
+  .home-fab { right: 60px; bottom: 96px; width: 40px; height: 40px; }
 }
