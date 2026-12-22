@@ -57,7 +57,10 @@
     { key: "hips", label: "الأرداف" },
     { key: "abdomen", label: "البطن" },
     { key: "arm", label: "الذراع" },
-    { key: "thigh", label: "الفخذ" }
+    { key: "thigh", label: "الفخذ" },
+    { key: "calf", label: "السمانة" },
+    { key: "neck", label: "الرقبة" },
+    { key: "shoulder", label: "الكتف" }
   ];
 
   var currentCode = "";
