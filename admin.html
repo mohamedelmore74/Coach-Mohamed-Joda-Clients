@@ -562,7 +562,7 @@ tr.on td{background:rgba(212,175,55,.07)}
       field("بداية", "startDate", client.startDate, "date") +
       field("نهاية", "endDate", client.endDate, "date") +
       field("ولي الأمر", "guardianName", client.guardianName) +
-      '<div class="f wide"><label>ملاحظة الكوتش (بتظهر للعميل)</label><textarea data-field="coachNote">' + esc(client.coachNote) + '</textarea></div>' +
+
       '<div class="f"><label>&nbsp;</label><label class="chk"><input type="checkbox" data-field="isMinor"' + (client.isMinor ? " checked" : "") + '> عميل تحت 18</label></div>' +
       '</div><div class="actions" style="margin-top:12px"><button class="btn gold" data-act="save-client">حفظ البيانات</button></div>';
 
