@@ -480,8 +480,42 @@ function adminCreateClient(token, fields) {
     endDate: adminText_(fields.endDate, 10),
     phone: adminText_(fields.phone, 20)
   });
-  adminLog_(who, "create-client", created.clientId, name);
-  return { ok: true, clientId: created.clientId, code: created.code };
+  /* a client who registered on the website before this panel existed already has
+     rows in the intake sheet: attach them instead of starting him blank. */
+  const linked = adminLinkIntakeByPhone_(created.clientId, adminText_(fields.phone, 20));
+  adminLog_(who, "create-client", created.clientId, name + (linked ? " · ربط " + linked + " استمارة" : ""));
+  return { ok: true, clientId: created.clientId, code: created.code, linked: linked };
+}
+
+/**
+ * Attach every intake row with this phone number to the client, so a manual
+ * client keeps his history. Rows already linked are left alone, so running it
+ * twice changes nothing.
+ */
+function adminLinkIntakeByPhone_(clientId, phone) {
+  const digits = String(phone || "").replace(/[^0-9]/g, "");
+  if (digits.length < 8) return 0;
+  const sheet = getSheet_();
+  ensureHeaders_(sheet);
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  const phoneCol = headers.indexOf("phone");
+  const idCol = headers.indexOf("clientId");
+  if (phoneCol < 0 || idCol < 0) return 0;
+  const last = sheet.getLastRow();
+  if (last < 2) return 0;
+  const range = sheet.getRange(2, 1, last - 1, headers.length);
+  const values = range.getValues();
+  let linked = 0;
+  values.forEach(function (row) {
+    const rowDigits = String(row[phoneCol] || "").replace(/[^0-9]/g, "");
+    if (!rowDigits) return;
+    if (rowDigits.slice(-9) !== digits.slice(-9)) return;
+    if (String(row[idCol] || "").trim()) return;
+    row[idCol] = clientId;
+    linked += 1;
+  });
+  if (linked) range.setValues(values);
+  return linked;
 }
 
 function adminSaveClient(token, clientId, fields) {

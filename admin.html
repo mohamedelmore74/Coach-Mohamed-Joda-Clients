@@ -497,14 +497,15 @@ tr.on td{background:rgba(212,175,55,.07)}
         document.getElementById("newcode").innerHTML =
           '<div class="codebox"><span>الكود بتاع ' + esc(fields.name) + ' (بيظهر مرة واحدة):</span><b>' + esc(result.code) +
           '</b><button class="btn" id="copyNew">انسخ</button></div>' +
-          '<div class="note">الكود بيظهر مرة واحدة بس. ابعتهوله من زرار الواتساب ده، والرسالة جاهزة.</div>' +
+          '<div class="note">الكود بيظهر مرة واحدة بس. ابعتهوله من زرار الواتساب ده، والرسالة جاهزة.' +
+            (result.linked ? ' اتربطت ' + result.linked + ' استمارة قديمة بنفس الرقم، فتاريخه محفوظ.' : '') + '</div>' +
           '<div class="actions"><a class="btn gold" target="_blank" rel="noopener" href="' +
             esc(confirmHref_(fields.phone, fields.name, fields.package, fields.duration, result.code)) +
             '">ابعت التأكيد على واتساب</a></div>';
         document.getElementById("copyNew").addEventListener("click", function () {
           navigator.clipboard.writeText(result.code).then(function () { toast("اتنسخ"); });
         });
-        toast("العميل اتعمل");
+        toast(result.linked ? "العميل اتعمل · اتربطت " + result.linked + " استمارة قديمة" : "العميل اتعمل");
         loadClients();
         button.disabled = false;
       }).catch(function (error) {
