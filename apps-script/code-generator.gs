@@ -54,14 +54,19 @@ function mjWordLetter_(word) {
   return mjSafeLetter_(MJ_ARABIC_TO_LATIN[first] || "");
 }
 
-/** Two letters from the client's name: first word and last word. */
+/** The first two letters of the first name, transliterated: يزن gives YZ, محمد gives MH.
+    The family name is never used, so two clients from the same family still differ. */
 function mjInitials_(fullName) {
   var words = String(fullName || "").trim().split(/\s+/).filter(Boolean);
-  var first = mjWordLetter_(words[0]);
-  var last = words.length > 1 ? mjWordLetter_(words[words.length - 1]) : "";
-  if (!first) first = "X";
-  if (!last) last = first;
-  return first + last;
+  var first = String(words[0] || "");
+  var letters = "";
+  for (var i = 0; i < first.length && letters.length < 2; i++) {
+    var letter = mjWordLetter_(first.charAt(i));
+    if (letter) letters += letter;
+  }
+  if (!letters) letters = "X";
+  while (letters.length < 2) letters += letters.charAt(0);
+  return letters;
 }
 
 /** Last three digits of the phone, ignoring the country code and any punctuation. */
