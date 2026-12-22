@@ -172,6 +172,29 @@
     return raw;
   }
 
+  /* The code stays on the client's own device: typed once, and the box is
+     already filled next time. The device only remembers which code to send —
+     everything the page shows still comes back from the server for that code. */
+  function readSavedCode() {
+    var value = "";
+    try { value = window.localStorage.getItem(STORE_KEY) || ""; } catch (error) { value = ""; }
+    if (!value) {
+      try { value = window.sessionStorage.getItem(STORE_KEY) || ""; } catch (error) { value = ""; }
+    }
+    return normalize(value).length === 6 ? formatCode(value) : "";
+  }
+
+  function saveCode(code) {
+    var value = formatCode(code);
+    try { window.localStorage.setItem(STORE_KEY, value); } catch (error) {}
+    try { window.sessionStorage.setItem(STORE_KEY, value); } catch (error) {}
+  }
+
+  function forgetCode() {
+    try { window.localStorage.removeItem(STORE_KEY); } catch (error) {}
+    try { window.sessionStorage.removeItem(STORE_KEY); } catch (error) {}
+  }
+
   function say(text, kind) {
     if (!gateMsg) return;
     gateMsg.textContent = text || "";
@@ -869,7 +892,7 @@
         return;
       }
       currentCode = formatCode(clean);
-      try { window.sessionStorage.setItem(STORE_KEY, currentCode); } catch (error) {}
+      saveCode(currentCode);
       say("");
       showPortal(result.portal || {});
     }).catch(function () {
@@ -880,7 +903,7 @@
 
   function exit() {
     currentCode = "";
-    try { window.sessionStorage.removeItem(STORE_KEY); } catch (error) {}
+    forgetCode();
     input.value = "";
     say("");
     statsBox.innerHTML = "";
@@ -940,18 +963,19 @@
     // preview convenience: ?demo=1&code=... opens one sample record
     var wanted = "";
     try { wanted = new URLSearchParams(window.location.search).get("code") || ""; } catch (error) { wanted = ""; }
-    if (wanted && normalize(wanted).length === 8) {
+    if (wanted && normalize(wanted).length === 6) {
       input.value = formatCode(wanted);
       open(wanted);
     }
     return;
   }
 
-  var saved = "";
-  try { saved = window.sessionStorage.getItem(STORE_KEY) || ""; } catch (error) { saved = ""; }
-  if (saved && normalize(saved).length === 8) {
-    open(saved);
-  } else {
-    showGate();
+  /* A returning client finds his code already written in the box: one tap on
+     ادخل and he is in. خروج forgets it, so a shared phone keeps nothing. */
+  var saved = readSavedCode();
+  if (saved) {
+    input.value = saved;
+    say("كودك محفوظ على الجهاز ده. دوس ادخل.", "ok");
   }
+  showGate();
 })();
