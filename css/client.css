@@ -369,25 +369,3 @@ table.cmp td.r { color: #bdbdbd; }
 .hist { margin-top: 14px; border-inline-start: 2px solid rgba(212, 175, 55, .28); padding-inline-start: 14px; }
 .hist-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; color: #d8d0bd; }
 .hist-row span { color: #a99f88; }
-
-/* On a phone the floating controls get their own lane at the bottom of the
-   screen: a quiet solid strip they sit in, so the page scrolls behind a surface
-   and no line of text is ever wedged between two buttons. client.js adds the
-   .dock-lane element; it is a real element, not a body pseudo-element, because
-   a fixed pseudo-element of body lands at the bottom of the document instead
-   of the bottom of the screen. */
-@media (max-width:520px){
-  .dock-lane{
-    position:fixed;
-    left:0;right:0;bottom:0;
-    height:62px;
-    background:#080808;
-    border-top:1px solid rgba(212,175,55,.16);
-    box-shadow:0 -12px 26px rgba(0,0,0,.55);
-    pointer-events:none;
-    z-index:58;
-  }
-  .wa-fab{bottom:11px}
-  .music-btn{bottom:11px}
-  .home-fab{bottom:11px}
-}

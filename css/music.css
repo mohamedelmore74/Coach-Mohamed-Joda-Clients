@@ -128,3 +128,19 @@
   body[data-page="details"] main#app { padding-right: 86px; }
   body[data-page="details"] .progress-section { padding-right: 2px; }
 }
+
+/* the lane the floating controls sit in on a phone: the page scrolls behind a
+   surface instead of showing a line of text wedged between two buttons */
+@media (max-width: 520px) {
+  .dock-lane {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 62px;
+    background: #080808;
+    border-top: 1px solid rgba(212, 175, 55, .16);
+    box-shadow: 0 -12px 26px rgba(0, 0, 0, .55);
+    pointer-events: none;
+    z-index: 58;
+  }
+  .wa-fab, .music-btn, .home-fab { bottom: 11px; }
+}

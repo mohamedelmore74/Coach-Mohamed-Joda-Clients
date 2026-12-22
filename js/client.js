@@ -835,14 +835,3 @@
     showGate();
   }
 })();
-
-/* The lane the floating controls sit in on a phone (see css/client.css).
-   A real element, not a body pseudo-element: a fixed ::after of body is laid
-   out against the document, not the screen, so it never covered the controls. */
-(function () {
-  if (!document.body || document.querySelector(".dock-lane")) return;
-  var lane = document.createElement("div");
-  lane.className = "dock-lane";
-  lane.setAttribute("aria-hidden", "true");
-  document.body.appendChild(lane);
-})();
