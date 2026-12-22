@@ -51,11 +51,12 @@
     showPage(byName("loading"));
     // the open path posts the same payload the signup form sends
     var payload = { client: window.MJState.collect(), photos: null };
-    window.MJApi.submit(payload).then(function () {
-      showPage(byName("loading"));
+    window.MJApi.submit(payload).then(function (result) {
       window.MJState.clear();
-      var done = byName("closed");
-      if (done) showPage(done);
+      var code = (result && (result.clientCode || result.code)) || "";
+      var out = document.getElementById("readyCode");
+      if (out) out.textContent = code || "—";
+      showPage(byName("ready"));
     }).catch(function (error) {
       var box = document.getElementById("errorText");
       if (box) box.textContent = error.message || "يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.";
