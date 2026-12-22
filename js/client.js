@@ -209,23 +209,9 @@
     var bits = [];
     if (now.periodLabel) bits.push("آخر قياس: " + now.periodLabel);
     if (before && before.periodLabel) bits.push("المقارنة مع " + before.periodLabel);
-    deltaNote.hidden = bits.length === 0 && compareOpen;
-    if (!compareOpen) {
-      deltaNote.hidden = false;
-      deltaNote.innerHTML = "";
-      deltaNote.appendChild(document.createTextNode(
-        (window.MJPackages ? window.MJPackages.note("portal.compare") : "") + ". "));
-      var ask = document.createElement("a");
-      ask.href = "https://wa.me/201069856507?text=" + encodeURIComponent(
-        "أهلاً كوتش محمد، أنا على باقة " + (packageName || "") + " وعايز أعرف تفاصيل الترقية لباقة توازن.");
-      ask.target = "_blank";
-      ask.rel = "noopener";
-      ask.textContent = "اسأل عن الترقية";
-      ask.className = "delta-ask";
-      deltaNote.appendChild(ask);
-    } else {
-      deltaNote.textContent = bits.join("  ·  ");
-    }
+    deltaNote.innerHTML = "";
+    deltaNote.hidden = !compareOpen || bits.length === 0;
+    if (compareOpen && bits.length) deltaNote.textContent = bits.join("  ·  ");
   }
 
   function renderAdvice(periods) {
@@ -589,6 +575,26 @@
       cell.appendChild(big);
       latestBox.appendChild(cell);
     });
+
+    var measLine = document.getElementById("inbodyMeas");
+    if (measLine) {
+      var parts = [];
+      MEAS.forEach(function (meta) {
+        var v = numInbody(now[meta.key]);
+        if (v === null) return;
+        parts.push(meta.label + " " + v + " سم");
+      });
+      measLine.hidden = parts.length === 0;
+      measLine.textContent = parts.length ? "القياسات اللي عليها التحليل: " + parts.join(" · ") : "";
+    }
+
+    var moreNote = document.getElementById("inbodyMore");
+    if (moreNote) {
+      var complete = INBODY.every(function (m) { return numInbody(now[m.key]) !== null; });
+      moreNote.hidden = complete;
+      moreNote.textContent = complete ? ""
+        : "التحليل الكامل بيتفتح لما قراءة الجهاز تتسجل كاملة — العضل والمية والدهون الحشوية.";
+    }
 
     deltaBox.innerHTML = "";
     var guarded = false;
