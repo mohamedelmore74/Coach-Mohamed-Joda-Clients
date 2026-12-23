@@ -58,7 +58,10 @@ var PC = {
 };
 
 function pcNormalize(value) {
-  var raw = String(value == null ? "" : value).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, PC.LEN + 1);
+  var typed = String(value == null ? "" : value)
+    .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  var raw = typed.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, PC.LEN + 1);
   var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
   var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
   return letters + digits;
