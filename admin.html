@@ -569,6 +569,32 @@ tr.on td{background:rgba(212,175,55,.07)}
 
     html += '<div id="codepanel"></div>';
 
+    /* الدفع والصور: what the intake form actually recorded for this client. */
+    var intake0 = (data.intake && data.intake[0]) || {};
+    html += '<h2 class="s">الدفع</h2><div class="sub">' +
+      '<span>الحالة: ' + esc(intake0.paymentState || "—") + '</span>' +
+      '<span>المستحق: ' + esc(intake0.amountDue || "—") + '</span>' +
+      '<span>سعر الباقة: ' + esc(intake0.packagePrice || "—") + '</span>' +
+      (intake0.submittedAt ? '<span>آخر استمارة: ' + esc(String(intake0.submittedAt).slice(0, 10)) + '</span>' : '') +
+      '</div>';
+
+    var phMap = intake0.photos || {};
+    var phRows = [["front", "أمامية"], ["back", "خلفية"], ["right", "يمين"], ["left", "يسار"], ["inbody", "InBody"], ["transfer", "تحويل"]];
+    html += '<h2 class="s">الصور</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">';
+    phRows.forEach(function (pair) {
+      var link = phMap[pair[0]] || "";
+      var fid = (String(link).match(/[-\w]{25,}/) || [""])[0];
+      html += '<figure style="margin:0;text-align:center;font-size:12px">' +
+        (fid
+          ? '<a href="' + esc(link) + '" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=' + fid + '&sz=w400" alt="' + pair[1] + '" loading="lazy" style="width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.08)"></a>'
+          : '<div style="width:100%;height:110px;border-radius:10px;border:1px dashed rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#999">—</div>') +
+        '<figcaption style="margin-top:4px">' + pair[1] + '</figcaption></figure>';
+    });
+    html += '</div>';
+    if (intake0.photoFolderUrl) {
+      html += '<div class="sub" style="margin-top:8px"><a href="' + esc(intake0.photoFolderUrl) + '" target="_blank" rel="noopener">مجلد صور العميل على Drive</a></div>';
+    }
+
     /* الحالة: the coach's own note about the client. It never leaves this page. */
     html += '<h2 class="s">الحالة <span class="e">status — coach only</span></h2>' +
       '<div class="f" style="margin-bottom:16px"><textarea data-field="statusLine" rows="3" placeholder="السن، بيعمل إيه، حالته في الوزن، والمشكلة اللي بتشتغلوا عليها.">' +
