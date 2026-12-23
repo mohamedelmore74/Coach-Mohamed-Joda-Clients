@@ -165,7 +165,11 @@
   /* The code reads YZ-A-274. Typed flat or lowercase it is the same code, and
      A letter typed where a digit belongs becomes that digit (O -> 0, I -> 1), and a digit typed where a letter belongs becomes that letter (0 -> O, 1 -> I), so a code that carries a 0 or a 1 still opens its page. */
   function normalize(value) {
-    var raw = String(value || "")
+    /* Arabic-Indic digits first: a code typed on an Arabic keyboard is the same code. */
+    var typed = String(value || "")
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    var raw = typed
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
       .slice(0, 7);
