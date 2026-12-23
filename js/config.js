@@ -1,9 +1,9 @@
-﻿window.MJ_CONFIG = Object.freeze({
+window.MJ_CONFIG = Object.freeze({
   APP_NAME: "MJ Smart Client System",
   COACH_NAME: "Coach Mohamed Joda",
   VERSION: "2.0.0",
-  // registration is closed until the Apps Script behind it is deployed
-  SUBMISSIONS_OPEN: false,
+  // registration is open: the Apps Script behind it is deployed and tested
+  SUBMISSIONS_OPEN: true,
   GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwrpShMOAfybCBbvfcrZXcquLs0BjZRYUNlLgF8oQ9osk3AyrA34t_do2YnXoEdayHpbA/exec",
   WHATSAPP: "201069856507",
   FACEBOOK: "https://www.facebook.com/profile.php?id=61589409436523",
