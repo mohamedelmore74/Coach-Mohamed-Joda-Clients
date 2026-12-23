@@ -1,7 +1,3 @@
-// NOT THE DEPLOYED VERSION. This copy is behind the live line (no codeSuffix / derived-code
-// path) and must never be deployed as-is: doing that on 22 Dec took every client code down.
-// The intake-profile change is in docs-intake-profile-patch.md, to be applied to the live
-// version 5 copies, not to this file.
 /**
  * Portal core - the private-client-page rules, as pure functions.
  *
@@ -16,7 +12,7 @@
 
 var PC = {
   ALPHABET: "ABCDEFGHJKMNPQRSTUVWXYZ23456789", // no I, L, O, 0, 1
-  LEN: 8,           // 8 chars from 31 symbols = ~39.6 bits (852,891,037,441 codes)
+  LEN: 6,           // 6 chars from 31 symbols = ~29.7 bits
   GROUP: 4,
 
   // what one code prefix may fail before it is frozen for a while
@@ -62,7 +58,10 @@ var PC = {
 };
 
 function pcNormalize(value) {
-  return String(value == null ? "" : value).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var raw = String(value == null ? "" : value).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, PC.LEN + 1);
+  var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
+  var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
+  return letters + digits;
 }
 
 function pcFormat(value) {
@@ -74,9 +73,10 @@ function pcFormat(value) {
 
 function pcIsValid(value) {
   var raw = pcNormalize(value);
-  if (raw.length !== PC.LEN) return false;
+  if (raw.length !== PC.LEN && raw.length !== PC.LEN + 1) return false;
   for (var i = 0; i < raw.length; i++) {
-    if (PC.ALPHABET.indexOf(raw.charAt(i)) < 0) return false;
+    var ch = raw.charAt(i);
+    if (PC.ALPHABET.indexOf(ch) < 0 && "01".indexOf(ch) < 0) return false;
   }
   return true;
 }

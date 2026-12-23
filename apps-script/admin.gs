@@ -266,6 +266,22 @@ function adminPurgeSessions_(nowSec, all) {
 /* ---------- page ---------- */
 
 
+/* ---------- the two public names the page calls before it has a session ---------- */
+
+/**
+ * The page asks this before showing the gate: has the coach set his code yet?
+ * The answer is a plain object, never a bare boolean, because the page reads
+ * .configured and tells the coach what to do when it is false.
+ */
+function adminConfigured() {
+  return { ok: true, configured: adminConfigured_() };
+}
+
+/** The one call that trades the secret for a session token. The secret itself never comes back. */
+function adminLogin(secret) {
+  return adminLogin_(secret);
+}
+
 /**
  * The coach page now reaches these over the same web endpoint the client page uses.
  * Only the names below can be called, and every one of them that touches a client
@@ -311,11 +327,34 @@ function adminPage_() {
 
 /* ---------- read ---------- */
 
+function adminIntakeIndex_() {
+  try {
+    const sheet = getSheet_();
+    ensureHeaders_(sheet);
+    const last = sheet.getLastRow();
+    if (last < 2) return {};
+    const index = fieldIndex_("clientId");
+    const values = sheet.getRange(2, 1, last - 1, sheet.getLastColumn()).getValues();
+    const out = {};
+    values.forEach(function (row) {
+      const id = String(row[index] || "").trim();
+      if (!id) return;
+      const obj = rowToObject_(row);
+      const prev = out[id];
+      if (!prev || String(obj.submittedAt || "") >= String(prev.submittedAt || "")) out[id] = obj;
+    });
+    return out;
+  } catch (error) {
+    return {};
+  }
+}
+
 function adminList(token) {
   adminAuth_(token);
   const store = portalStore_();
   const records = store.records || [];
   const files = store.files || [];
+  const intake = adminIntakeIndex_();
 
   const clients = store.clients.map(function (client) {
     const mine = records.filter(function (row) { return row.clientId === client.clientId; });
@@ -339,7 +378,9 @@ function adminList(token) {
       incomplete: mine.length === 0 || !latest.weight || !latest.height,
       lastPeriod: latest.periodLabel || "",
       lastWeight: latest.weight || "",
-      lastAccessAt: client.lastAccessAt || ""
+      lastAccessAt: client.lastAccessAt || "",
+      paymentState: (intake[client.clientId] || {}).paymentState || "",
+      amountDue: (intake[client.clientId] || {}).amountDue || ""
     };
   }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "ar"); });
 
@@ -374,7 +415,19 @@ function adminClient(token, clientId) {
         submittedAt: row.submittedAt || "",
         phone: row.phone || "",
         email: row.email || "",
-        package: row.package || ""
+        package: row.package || "",
+        paymentState: row.paymentState || "",
+        amountDue: row.amountDue || "",
+        packagePrice: row.packagePrice || "",
+        photos: {
+          front: row.frontPhoto || "",
+          back: row.backPhoto || "",
+          right: row.rightPhoto || "",
+          left: row.leftPhoto || "",
+          inbody: row.inbodyPhoto || "",
+          transfer: row.transferPhoto || ""
+        },
+        photoFolderUrl: row.photoFolderUrl || ""
       };
     });
   } catch (error) {
@@ -658,7 +711,7 @@ function adminNewCode(token, clientId) {
   const index = rows.findIndex(function (row) { return row.clientId === found.client.clientId; });
   const code = portalNewCode_();
   const salt = portalNewSalt_();
-  sheet.getRange(index + 2, PORTAL.CLIENT_HEADERS.indexOf("codeHash") + 1).setValue(portalHash_(salt, code));
+  sheet.getRange(index + 2, PORTAL.CLIENT_HEADERS.indexOf("codeHash") + 1).setValue(portalCodeHash_(salt, code));
   sheet.getRange(index + 2, PORTAL.CLIENT_HEADERS.indexOf("salt") + 1).setValue(salt);
   sheet.getRange(index + 2, PORTAL.CLIENT_HEADERS.indexOf("status") + 1).setValue("active");
   sheet.getRange(index + 2, PORTAL.CLIENT_HEADERS.indexOf("revokedAt") + 1).setValue("");

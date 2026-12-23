@@ -1,7 +1,3 @@
-// NOT THE DEPLOYED VERSION. This copy is behind the live line (no codeSuffix / derived-code
-// path) and must never be deployed as-is: doing that on 22 Dec took every client code down.
-// The intake-profile change is in docs-intake-profile-patch.md, to be applied to the live
-// version 5 copies, not to this file.
 /**
  * Client portal backend: one long code per client, private page, private files.
  *
@@ -222,7 +218,7 @@ function portalAddClientFromPrompt() {
   const salt = portalNewSalt_();
   const now = new Date().toISOString();
 
-  sheet.appendRow([clientId, portalHash_(salt, code), salt, "active", name, packageName,
+  sheet.appendRow([clientId, pcHash(portalHash_, salt, code), salt, "active", name, packageName,
     packageName, "", "", "", guardian ? "true" : "false", guardian, "",
     now, "", ""]);
 
@@ -245,7 +241,7 @@ function portalRegenerateFromPrompt() {
   const code = portalNewCode_();
   const salt = portalNewSalt_();
   const rowNumber = index + 2;
-  sheet.getRange(rowNumber, PORTAL.CLIENT_HEADERS.indexOf("codeHash") + 1).setValue(portalHash_(salt, code));
+  sheet.getRange(rowNumber, PORTAL.CLIENT_HEADERS.indexOf("codeHash") + 1).setValue(pcHash(portalHash_, salt, code));
   sheet.getRange(rowNumber, PORTAL.CLIENT_HEADERS.indexOf("salt") + 1).setValue(salt);
   sheet.getRange(rowNumber, PORTAL.CLIENT_HEADERS.indexOf("status") + 1).setValue("active");
   sheet.getRange(rowNumber, PORTAL.CLIENT_HEADERS.indexOf("revokedAt") + 1).setValue("");
@@ -450,17 +446,41 @@ function portalCreateClient_(info) {
   const sheet = portalSheet_(PORTAL.CLIENTS, PORTAL.CLIENT_HEADERS);
   const rows = portalRows_(sheet, PORTAL.CLIENT_HEADERS);
   const clientId = portalNextClientId_(rows);
-  const code = portalNewCode_();
+  // the coach's rule: two initials, the package letter, the last three digits of
+  // the phone. mjAssignCode_ appends 1, 2, 3 ... only when two clients collide.
+  let code = portalNewCode_();
+  let codeSuffix = "";
+  try {
+    if (typeof mjAssignCode_ === "function") {
+      const assigned = mjAssignCode_(
+        { fullName: info.name, package: info.package, phone: info.phone },
+        function (candidate) {
+          return rows.some(function (row) {
+            return row.codeHash && row.salt && pcHash(portalHash_, row.salt, candidate) === String(row.codeHash);
+          });
+        }
+      );
+      code = assigned.code;
+      codeSuffix = assigned.suffix || "";
+    }
+  } catch (error) {
+    code = portalNewCode_();
+    codeSuffix = "";
+  }
   const salt = portalNewSalt_();
   const now = new Date().toISOString();
   sheet.appendRow([
-    clientId, portalHash_(salt, code), salt, "active",
+    clientId, pcHash(portalHash_, salt, code), salt, "active",
     info.name || "", info.package || "", info.package || "", info.duration || "",
     info.startDate || "", info.endDate || "",
     info.isMinor ? "true" : "false", info.guardianName || "", info.coachNote || "",
     now, "", "", String(info.phone || "")
   ]);
-  return { clientId: clientId, code: code };
+  if (codeSuffix) {
+    const suffixCol = PORTAL.CLIENT_HEADERS.indexOf("codeSuffix");
+    if (suffixCol >= 0) sheet.getRange(sheet.getLastRow(), suffixCol + 1).setValue(codeSuffix);
+  }
+  return { clientId: clientId, code: code, suffix: codeSuffix };
 }
 
 /** Keep the client's package in step with the last thing they registered for. */
@@ -501,7 +521,7 @@ function portalIntakeRows_(clientId) {
 function portalLookupForForm_(payload) {
   const code = pcNormalize(payload.code);
   const cache = portalCache_();
-  const found = pcResolve(portalStore_(), code, portalHash_());
+  const found = pcResolve(portalStore_(), code, portalHash_);
   const prefix = code.slice(0, 4);
 
   if (found.status !== "ok") {
@@ -627,3 +647,4 @@ function portalMigrateLegacyCodes_() {
 function portalMigrateFromMenu() {
   portalMigrateLegacyCodes_();
 }
+
