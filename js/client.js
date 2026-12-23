@@ -163,13 +163,15 @@
   /* ---------- small helpers ---------- */
 
   /* The code reads YZ-A-274. Typed flat or lowercase it is the same code, and
-     O, 0, I and 1 never appear in one, so they are dropped rather than guessed at. */
+     A letter typed where a digit belongs becomes that digit (O -> 0, I -> 1), and a digit typed where a letter belongs becomes that letter (0 -> O, 1 -> I), so a code that carries a 0 or a 1 still opens its page. */
   function normalize(value) {
-    return String(value || "")
+    var raw = String(value || "")
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .replace(/[O0I1]/g, "")
       .slice(0, 6);
+    var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
+    var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
+    return letters + digits;
   }
 
   function formatCode(value) {
