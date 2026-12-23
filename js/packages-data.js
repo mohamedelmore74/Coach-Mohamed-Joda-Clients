@@ -7,6 +7,7 @@
 window.MJ_PACKAGES = {
   "start": {
     "name": "انطلاقة",
+    "nameEn": "Launch",
     "order": 1,
 
     "line": "للي عايز يبدأ صح، بمتابعة مرة في الشهر.",
@@ -24,6 +25,7 @@ window.MJ_PACKAGES = {
   },
   "balance": {
     "name": "توازن",
+    "nameEn": "Balance",
     "order": 2,
 
     "line": "متابعة أقرب، وتغيير أسرع.",
@@ -45,6 +47,7 @@ window.MJ_PACKAGES = {
   },
   "transform": {
     "name": "تحوّل",
+    "nameEn": "Transform",
     "order": 3,
 
     "line": "الكوتش معاك كل أسبوع، لحد المنافسة.",
@@ -71,7 +74,7 @@ window.MJPackages = (function () {
   function list() {
     return KEYS.map(function (key) {
       var item = window.MJ_PACKAGES[key];
-      return { key: key, name: item.name, order: item.order, features: item.features, unlocks: item.unlocks };
+      return { key: key, name: item.name, nameEn: item.nameEn, order: item.order, features: item.features, unlocks: item.unlocks };
     });
   }
 

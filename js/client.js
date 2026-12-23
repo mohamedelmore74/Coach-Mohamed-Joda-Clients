@@ -331,11 +331,21 @@
     img.src = src;
   }
 
+  /* A package is named in both languages wherever the page names it, the same
+     way the packages page does: the Arabic word first, its English name beside it. */
+  function packageName(value) {
+    var name = String(value || "").trim();
+    if (!name) return "";
+    var item = null;
+    if (window.MJPackages) item = window.MJPackages.byKey(window.MJPackages.normalize(name));
+    return item && item.nameEn ? name + " " + item.nameEn : name;
+  }
+
   function renderMeta(data) {
     pName.textContent = data.name || "أهلاً بيك";
     pMeta.innerHTML = "";
     [
-      { text: arNum(data.package || ""), plain: false },
+      { text: arNum(packageName(data.package || "")), plain: false },
       { text: data.duration ? "مدة: " + arNum(data.duration) : "", plain: true },
       { text: data.startDate ? "بدأنا " + fmtDate(data.startDate) : "", plain: true }
     ].forEach(function (item) {
@@ -634,7 +644,7 @@
       var pkg = data.packageLabel || data.package || "";
       if (!pkg) { pay.hidden = true; pay.textContent = ""; return; }
       var state = String(data.paymentStatus || "").trim() || "لم يتم الدفع بعد";
-      pay.textContent = "الباقة " + arNum(pkg) + "، والدفع «" + arNum(state) + "».";
+      pay.textContent = "الباقة " + arNum(packageName(pkg)) + "، والدفع «" + arNum(state) + "».";
       pay.hidden = false;
     }
   }

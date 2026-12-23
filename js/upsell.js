@@ -24,7 +24,8 @@
 
     var title = document.createElement("div");
     title.className = "unm";
-    title.textContent = item.name;
+    /* the package is named in both languages: Arabic first, English beside it */
+    title.textContent = item.name + (item.nameEn ? " " + item.nameEn : "");
     head.appendChild(title);
 
     var badge = document.createElement("span");
