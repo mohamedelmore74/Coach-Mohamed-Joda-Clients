@@ -10,6 +10,7 @@
    No entry and no file means no photo, and the page shows no frame.
    ============================================================ */
 window.MJClientPhotos = {
-  /* The client photos are no longer served from this site. Add an entry here
-     only when a photo may be public; the page shows no frame without one. */
+  /* One display picture per client, published under a random file name when the
+     coach asks for it. Nothing here is a measurement photo. */
+  "C-0001": "photos/mj-2f1f541d63ddfb2d.png"
 };
