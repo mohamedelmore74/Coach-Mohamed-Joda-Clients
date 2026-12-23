@@ -168,7 +168,7 @@
     var raw = String(value || "")
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .slice(0, 6);
+      .slice(0, 7);
     var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
     var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
     return letters + digits;
@@ -189,7 +189,8 @@
     if (!value) {
       try { value = window.sessionStorage.getItem(STORE_KEY) || ""; } catch (error) { value = ""; }
     }
-    return normalize(value).length === 6 ? formatCode(value) : "";
+    var kept = normalize(value).length;
+    return kept === 6 || kept === 7 ? formatCode(value) : "";
   }
 
   function saveCode(code) {
@@ -905,7 +906,7 @@
   function open(code) {
     if (busy) return;
     var clean = normalize(code);
-    if (clean.length !== 6) {
+    if (clean.length !== 6 && clean.length !== 7) {
       say("الكود ٦ حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
       return;
     }
@@ -993,7 +994,8 @@
     // preview convenience: ?demo=1&code=... opens one sample record
     var wanted = "";
     try { wanted = new URLSearchParams(window.location.search).get("code") || ""; } catch (error) { wanted = ""; }
-    if (wanted && normalize(wanted).length === 6) {
+    var wantedLen = wanted ? normalize(wanted).length : 0;
+    if (wanted && (wantedLen === 6 || wantedLen === 7)) {
       input.value = formatCode(wanted);
       open(wanted);
     }
