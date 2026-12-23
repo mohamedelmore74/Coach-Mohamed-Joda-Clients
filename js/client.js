@@ -68,7 +68,7 @@
   var PROFILE_ROWS = [
     { key: "goal", label: "الهدف الأساسي" },
     { key: "targetWeight", label: "الوزن المستهدف", unit: "كجم" },
-    { key: "mealsPerDay", label: "عدد الوجبات يوميًا" },
+    { key: "mealsPerDay", label: "عدد الوجبات يوميًا", unit: "وجبات" },
     { key: "breakfast", label: "هل يتناول الإفطار" },
     { key: "foodAllergy", label: "حساسية من أطعمة" },
     { key: "dislikedFoods", label: "أطعمة لا يفضلها" },
@@ -96,7 +96,7 @@
     var arabic = PROFILE_AR[text.toLowerCase()];
     if (arabic) text = arabic;
     text = text.replace(/\s+-\s+/g, "–");
-    if (row.unit && /^[0-9]+([.][0-9]+)?$/.test(text)) text += " " + row.unit;
+    if (row.unit && /^[0-9\u0660-\u0669]+([.,][0-9]+)?$/.test(text)) text += " " + row.unit;
     return arNum(text);
   }
 
