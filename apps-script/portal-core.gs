@@ -66,9 +66,10 @@ function pcNormalize(value) {
 
 function pcFormat(value) {
   var raw = pcNormalize(value);
-  var out = [];
-  for (var i = 0; i < raw.length; i += PC.GROUP) out.push(raw.slice(i, i + PC.GROUP));
-  return out.join("-");
+  if (raw.length < 4) return raw;
+  /* 2-1-3, and 2-1-4 when a collision added the extra character: the same shape
+     the generator writes and the coach reads in the sheet. */
+  return raw.slice(0, 2) + "-" + raw.slice(2, 3) + "-" + raw.slice(3);
 }
 
 function pcIsValid(value) {
