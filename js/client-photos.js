@@ -10,6 +10,6 @@
    No entry and no file means no photo, and the page shows no frame.
    ============================================================ */
 window.MJClientPhotos = {
-  "C-0003": "photos/c-0003.png",
-  "C-0001": "photos/c-0001.png"
+  /* The client photos are no longer served from this site. Add an entry here
+     only when a photo may be public; the page shows no frame without one. */
 };
