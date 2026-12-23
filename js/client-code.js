@@ -108,20 +108,23 @@
     if (window.MJState) window.MJState.save();
   }
 
-  /* The code reads YZ-A-482: two initials, the package letter, three digits.
-     Typed without dashes or in lower case it is the same code, and O, 0, I and 1
-     never appear in one, so they are dropped rather than guessed at. */
+  /* The code reads YZ-A-274: two initials, the package letter, three digits,
+     and 7 characters when two clients collide. Typed without dashes or in lower
+     case it is the same code. 0 and 1 in the letters are read as O and I, and O
+     and I in the digits are read as 0 and 1 - the same rule the server applies. */
   function normalizeCode(value) {
-    return String(value || "")
+    var raw = String(value == null ? "" : value)
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "")
-      .replace(/[O0I1]/g, "")
-      .slice(0, 6);
+      .slice(0, 7);
+    var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
+    var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
+    return letters + digits;
   }
 
   function formatCode(value) {
     var raw = normalizeCode(value);
-    if (raw.length === 6) return raw.slice(0, 2) + "-" + raw.slice(2, 3) + "-" + raw.slice(3);
+    if (raw.length >= 6) return raw.slice(0, 2) + "-" + raw.slice(2, 3) + "-" + raw.slice(3);
     return raw;
   }
 
@@ -298,7 +301,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var stored = normalizeCode(input && input.value);
-    if (stored.length === 8) {
+    if (stored.length >= 6) {
       setEntry("returning");
       showCodeBlock(true);
       verify();
