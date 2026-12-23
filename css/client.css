@@ -430,6 +430,13 @@ table.cmp td.r { color: #bdbdbd; }
 
 /* the one plain line about the money: no box, no sell */
 .payline{margin:34px 0 0;padding:12px 14px;border:1px solid rgba(212,175,55,.18);border-radius:12px;background:rgba(255,255,255,.02);font-size:13.5px;line-height:1.9;color:#cfc6b2}
+/* the package and whether the money is in: two cells, same language as the stat cards */
+.paycard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0 0;padding:0;border:0;background:none}
+.paycell{padding:14px 12px;border:1px solid rgba(212,175,55,.24);border-radius:16px;background:rgba(255,255,255,.025);text-align:center}
+.plab{display:block;font-size:10px;letter-spacing:.22em;color:#b8a05a;font-weight:600;text-transform:uppercase;margin-bottom:7px}
+.pval{display:block;font-size:15.5px;font-weight:800;color:#f7d774;line-height:1.4}
+.pval.is-paid{color:#8fe0a8}
+.pval.is-unpaid{color:#e6b7b7}
 
 /* the rest of the record: a quiet list of what the client wrote, nothing invented */
 .profile{margin-top:14px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
