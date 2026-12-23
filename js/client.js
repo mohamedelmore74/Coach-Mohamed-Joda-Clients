@@ -85,10 +85,16 @@
     { key: "waist", label: "الخصر" }
   ];
 
+  /* A yes/no answer that came out of the sheet in English reads in Arabic here.
+     A technical term — a swim stroke, InBody, PDF — stays Latin, as the page does. */
+  var PROFILE_AR = { "no": "لا", "yes": "نعم", "none": "لا يوجد", "n/a": "—" };
+
   /* a bare number in the record gets its unit; anything else is shown as written */
   function profileValue(row, value) {
     var text = String(value == null ? "" : value).trim();
     if (!text) return "";
+    var arabic = PROFILE_AR[text.toLowerCase()];
+    if (arabic) text = arabic;
     text = text.replace(/\s+-\s+/g, "–");
     if (row.unit && /^[0-9]+([.][0-9]+)?$/.test(text)) text += " " + row.unit;
     return arNum(text);
@@ -640,13 +646,25 @@
        The state comes from the sheet's payment column; a blank column means it
        has not been paid yet. No selling on a client page. */
     var pay = document.getElementById("payLine");
-    if (pay) {
-      var pkg = data.packageLabel || data.package || "";
-      if (!pkg) { pay.hidden = true; pay.textContent = ""; return; }
-      var state = String(data.paymentStatus || "").trim() || "لم يتم الدفع بعد";
-      pay.textContent = "الباقة " + arNum(packageName(pkg)) + "، والدفع «" + arNum(state) + "».";
-      pay.hidden = false;
-    }
+    if (!pay) return;
+    /* Two clear cells, not a grey sentence: which package he is on, and whether
+       the money is in. Both come from the sheet; a blank payment column means it
+       has not been paid yet. Nothing here is estimated, and nothing is sold. */
+    var pkg = data.packageLabel || data.package || "";
+    if (!pkg) { pay.hidden = true; pay.innerHTML = ""; return; }
+    var state = String(data.paymentStatus || "").trim() || "لم يتم الدفع";
+    var paid = /^مدفوع/.test(state);
+    pay.innerHTML = "";
+    pay.className = "paycard";
+    var left = el("div", "paycell");
+    left.appendChild(el("span", "plab", "الباقة"));
+    left.appendChild(el("b", "pval", arNum(packageName(pkg))));
+    var right = el("div", "paycell");
+    right.appendChild(el("span", "plab", "الدفع"));
+    right.appendChild(el("b", "pval " + (paid ? "is-paid" : "is-unpaid"), arNum(state)));
+    pay.appendChild(left);
+    pay.appendChild(right);
+    pay.hidden = false;
   }
 
   function renderAgreed(data) {
