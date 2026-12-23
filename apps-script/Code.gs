@@ -1225,3 +1225,4 @@ function writePhotoCells_(sheet, rowNumber, photoUrls) {
   if (wrote) sheet.setRowHeight(rowNumber, 110);
   return wrote;
 }
+

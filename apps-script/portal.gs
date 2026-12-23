@@ -505,13 +505,14 @@ function portalTouchClient_(clientId, info) {
 function portalIntakeRows_(clientId) {
   const sheet = getSheet_();
   ensureHeaders_(sheet);
+  const columns = sheetColumns_(sheet);
   const index = fieldIndex_("clientId");
   const last = sheet.getLastRow();
   if (index < 0 || last < 2) return [];
   const values = sheet.getRange(2, 1, last - 1, sheet.getLastColumn()).getValues();
   return values
     .filter(function (row) { return String(row[index] || "").trim() === String(clientId); })
-    .map(rowToObject_);
+    .map(function (row) { return rowToObject_(row, columns); });
 }
 
 /**

@@ -333,13 +333,14 @@ function adminIntakeIndex_() {
     ensureHeaders_(sheet);
     const last = sheet.getLastRow();
     if (last < 2) return {};
+    const columns = sheetColumns_(sheet);
     const index = fieldIndex_("clientId");
     const values = sheet.getRange(2, 1, last - 1, sheet.getLastColumn()).getValues();
     const out = {};
     values.forEach(function (row) {
       const id = String(row[index] || "").trim();
       if (!id) return;
-      const obj = rowToObject_(row);
+      const obj = rowToObject_(row, columns);
       const prev = out[id];
       if (!prev || String(obj.submittedAt || "") >= String(prev.submittedAt || "")) out[id] = obj;
     });
@@ -779,3 +780,4 @@ function adminRemoveFile(token, clientId, fileId) {
   adminLog_(who, "remove-file", found.client.clientId, fileId);
   return { ok: true, removed: touched };
 }
+
