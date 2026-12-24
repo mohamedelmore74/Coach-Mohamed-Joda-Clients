@@ -103,31 +103,69 @@ function doGet(e) {
   return json_({ ok: true, message: "واجهة استقبال بيانات Coach Mohamed Joda تعمل بنجاح." });
 }
 
+const TRACK_HEADERS = ["day", "page", "event", "step", "count", "internal"];
+
 /**
- * Anonymous counting. One integer per day, page, event and step.
+ * Anonymous counting. One integer per day, page, event, step and audience.
  * No IP, no cookie, no id, nothing that can be tied to a person.
+ *
+ * `internal` only notes that a visit came from our own testing. It is kept on
+ * its own row so the sheet can tell them apart, but every row counts the same:
+ * the coach asked for one number that counts all visits as they are.
  */
 function trackRequest_(payload) {
   const event = String(payload.event || "").slice(0, 12);
   if (["view", "step", "submit"].indexOf(event) === -1) return { ok: false };
   const page = String(payload.page || "").slice(0, 20) || "index";
   const step = event === "step" ? String(payload.step || "").slice(0, 2) : "";
+  const internal = payload.internal === true || String(payload.internal || "") === "1" ? 1 : 0;
 
-  const sheet = portalSheet_("الزيارات", ["day", "page", "event", "step", "count"]);
-  const tz = Session.getScriptTimeZone() || "Africa/Cairo";
-  const day = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
-  const last = sheet.getLastRow();
-  const rows = last > 1 ? sheet.getRange(2, 1, last - 1, 5).getValues() : [];
+  /* one counter at a time: two visits landing together must not each add a row */
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(5000);
+  } catch (error) {
+    return { ok: false };   // a beacon that cannot get the lock is simply not counted
+  }
 
-  for (let i = 0; i < rows.length; i++) {
-    if (String(rows[i][0]) === day && String(rows[i][1]) === page &&
-        String(rows[i][2]) === event && String(rows[i][3]) === step) {
-      sheet.getRange(i + 2, 5).setValue(Number(rows[i][4] || 0) + 1);
+  try {
+    const sheet = portalSheet_("الزيارات", TRACK_HEADERS);
+    const tz = Session.getScriptTimeZone() || "Africa/Cairo";
+    const day = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
+    const last = sheet.getLastRow();
+    const rows = last > 1 ? sheet.getRange(2, 1, last - 1, TRACK_HEADERS.length).getValues() : [];
+
+    let keep = -1;
+    let total = 0;
+    const duplicates = [];
+    for (let i = 0; i < rows.length; i++) {
+      if (String(rows[i][0]) !== day || String(rows[i][1]) !== page ||
+          String(rows[i][2]) !== event || String(rows[i][3]) !== step ||
+          Number(rows[i][5] || 0) !== internal) continue;
+      if (keep < 0) {
+        keep = i;
+        total = Number(rows[i][4] || 0);
+      } else {
+        total += Number(rows[i][4] || 0);
+        duplicates.push(i);
+      }
+    }
+
+    if (keep >= 0) {
+      /* one row per day, page, event, step and audience: older sheets that wrote
+         a row per visit are folded into that one row and the extra rows go */
+      sheet.getRange(keep + 2, 5).setValue(total + 1);
+      for (let k = duplicates.length - 1; k >= 0; k--) sheet.deleteRow(duplicates[k] + 2);
       return { ok: true };
     }
+
+    sheet.appendRow([day, page, event, step, 1, internal]);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false };
+  } finally {
+    try { lock.releaseLock(); } catch (error) { /* released with the execution */ }
   }
-  sheet.appendRow([day, page, event, step, 1]);
-  return { ok: true };
 }
 
 function doPost(e) {
@@ -154,12 +192,24 @@ function doPost(e) {
       return json_(portalFileRequest_(payload));
     }
 
+    if (payload.action === "portalPicture") {
+      return json_(portalPictureRequest_(payload));
+    }
+
     const client = payload.client || {};
     const photos = payload.photos || {};
+    const detailsOnly = payload.mode === "details";
     const props = getProperties_();
 
     validateProperties_(props);
-    validateClient_(client, photos);
+    if (detailsOnly) {
+      /* «كمّل بياناتك»: the client registered and paid already; this half adds
+         the sport, health, measurements and photos to that same record, so it
+         never asks again for the payment the first form already took. */
+      validateDetailsClient_(client);
+    } else {
+      validateClient_(client, photos);
+    }
 
     const sheet = getSheet_();
     const columns = ensureHeaders_(sheet);
@@ -193,23 +243,26 @@ function doPost(e) {
     const activeCode = issuedCode || pcFormat(requested);
     client.clientId = clientId;
     client.clientCode = activeCode;
+    if (detailsOnly) client.entryType = "details";
 
     const orderNumber = buildOrderNumber_();
     const photoUrls = savePhotos_(props, client, photos, orderNumber, activeCode);
 
     sheet.appendRow(buildRow_(client, photoUrls, orderNumber, columns));
     writePhotoCells_(sheet, sheet.getLastRow(), photoUrls);
-    sendTelegram_(props, client, photoUrls, orderNumber, activeCode);
+    sendTelegram_(props, client, photoUrls, orderNumber, activeCode, detailsOnly);
 
     return json_({
       ok: true,
       orderNumber: orderNumber,
-      clientCode: issuedCode,
+      clientCode: issuedCode || activeCode,
       clientId: clientId,
       returning: returning,
-      message: returning
-        ? "تم استلام بياناتك الجديدة على نفس ملفك."
-        : "تم استلام بيانات العميل بنجاح. كودك الجديد ظاهر على الشاشة — احتفظ بيه.",
+      message: detailsOnly
+        ? "تم استلام البيانات وكتبناها على ملفك. شكراً يا " + (client.fullName || "") + "."
+        : (returning
+          ? "تم استلام بياناتك الجديدة على نفس ملفك."
+          : "تم استلام بيانات العميل بنجاح. كودك الجديد ظاهر على الشاشة — احتفظ بيه."),
     });
   } catch (error) {
     return json_({ ok: false, message: error.message });
@@ -736,6 +789,19 @@ function validateProperties_(props) {
   });
 }
 
+/**
+ * A «كمّل بياناتك» submission: the code is the credential and the identity
+ * behind it comes from the client's own file, so only the code and the two
+ * fields the sheet cannot be without are required here.
+ */
+function validateDetailsClient_(client) {
+  if (!pcNormalize(client.clientCode)) {
+    throw new Error("افتح الصفحة من اللينك اللي بعتهولك الكوتش، أو اكتب كودك الأول.");
+  }
+  if (!client.fullName) throw new Error("مش عارفين نكتب البيانات على مين. اكتب كودك الأول وجرب تاني.");
+  if (!client.phone) throw new Error("رقم الهاتف مش موجود على ملفك. كلم الكوتش يظبطه.");
+}
+
 function validateClient_(client, photos) {
   photos = photos || {};
   if (!client.fullName) throw new Error("الاسم مطلوب.");
@@ -971,12 +1037,12 @@ function confirmLink_(client, code) {
   return "https://wa.me/" + digits + "?text=" + encodeURIComponent(confirmMessage_(client, code));
 }
 
-function sendTelegram_(props, client, photoUrls, orderNumber, clientCode) {
+function sendTelegram_(props, client, photoUrls, orderNumber, clientCode, detailsOnly) {
   if (!props.TELEGRAM_BOT_TOKEN || !props.TELEGRAM_CHAT_ID) return;
 
   const data = buildData_(client, photoUrls, orderNumber);
   const text = [
-    "📩 طلب متابعة جديد",
+    detailsOnly ? "📝 عميل كمّل بياناته" : "📩 طلب متابعة جديد",
     "رقم الطلب: " + value_(data.orderNumber),
     "تاريخ الإرسال: " + value_(formatDateTime_(client.submittedAt)),
     "",
@@ -1134,7 +1200,7 @@ function labelGoal_(value) {
 }
 
 function labelEntry_(value) {
-  return { new: "عميل أول مرة", returning: "متابع معايا" }[value] || value || "";
+  return { new: "عميل أول مرة", returning: "متابع معايا", details: "كمّل بياناته" }[value] || value || "";
 }
 
 function labelYesNo_(value) {

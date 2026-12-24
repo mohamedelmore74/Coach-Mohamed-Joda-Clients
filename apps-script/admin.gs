@@ -305,6 +305,7 @@ function adminRoute_(name, args) {
     adminDeletePeriod: function () { return adminDeletePeriod(args[0], args[1], args[2]); },
     adminNewCode: function () { return adminNewCode(args[0], args[1]); },
     adminShowCode: function () { return adminShowCode(args[0], args[1]); },
+    adminMadePhoto: function () { return adminMadePhoto(args[0], args[1]); },
     adminSetStatus: function () { return adminSetStatus(args[0], args[1], args[2]); },
     adminAttachFile: function () { return adminAttachFile(args[0], args[1], args[2], args[3], args[4]); },
     adminRemoveFile: function () { return adminRemoveFile(args[0], args[1], args[2]); }
@@ -327,6 +328,115 @@ function adminPage_() {
 
 /* ---------- read ---------- */
 
+/**
+ * The picture we made for this client, in his private Drive.
+ *   kind "portrait": C-0003.png (the plain name; never his inbody scan)
+ *   kind "inbody":   C-0003-inbody.jpg
+ * "" when there is none. Used by the coach panel and by the client page, so the
+ * two can never disagree about which picture is his.
+ */
+function mjClientPicture_(clientId, kind) {
+  const id = String(clientId || "").trim();
+  if (!id) return "";
+  const lower = id.toLowerCase();
+  const stem = kind === "inbody" ? lower + "-inbody" : lower;
+  const exact = [".png", ".jpg", ".jpeg", ".webp"].map(function (ext) { return stem + ext; });
+  let near = "";
+  try {
+    [id, lower].forEach(function (term) {
+      if (near) return;
+      const files = DriveApp.searchFiles('title contains "' + term + '" and mimeType contains "image/" and trashed = false');
+      let guard = 0;
+      while (files.hasNext() && guard < 25) {
+        guard++;
+        const file = files.next();
+        const name = String(file.getName() || "").toLowerCase();
+        if (exact.indexOf(name) >= 0) { near = file.getId(); return; }
+        /* only the portrait falls back to a loose name, and never to a scan */
+        if (kind !== "inbody" && !near && name.indexOf(lower) === 0 && name.indexOf("-") < 0) near = file.getId();
+      }
+    });
+    return near;
+  } catch (error) {
+    return "";
+  }
+}
+
+/**
+ * The picture we made for a client, as bytes.
+ *
+ * It is read from his private Drive original and handed back through this
+ * authenticated call, so the panel never points a browser at a public URL for a
+ * child's portrait. A client with no original gets found:false, and the panel
+ * says so quietly.
+ */
+function adminMadePhoto(token, clientId) {
+  adminAuth_(token);
+  const fileId = mjClientPicture_(clientId, "portrait");
+  if (!fileId) return { ok: true, found: false };
+  try {
+    const file = DriveApp.getFileById(fileId);
+    if (file.getSize() > 6 * 1024 * 1024) return { ok: true, found: false, tooBig: true };
+    const blob = file.getBlob();
+    return {
+      ok: true,
+      found: true,
+      name: file.getName(),
+      mimeType: file.getMimeType(),
+      data: Utilities.base64Encode(blob.getBytes())
+    };
+  } catch (error) {
+    return { ok: true, found: false };
+  }
+}
+
+/**
+ * The client's own code, for the link the coach sends him.
+ * "" when the row cannot produce one — a client added without a phone number
+ * yet — so a half-filled row never breaks the whole list.
+ */
+function adminClientCode_(client) {
+  try {
+    return mjCodeForClient_({
+      fullName: client.name || "",
+      package: client.packageLabel || client.package || "",
+      phone: client.phone || "",
+      codeSuffix: client.codeSuffix || ""
+    });
+  } catch (error) {
+    return "";
+  }
+}
+
+/* How the whole record is laid out in the panel: every field the sheet holds,
+   in the order the coach reads it. Photos have their own block above. */
+const ADMIN_INTAKE_GROUPS = [
+  { title: "التسجيل والهوية", keys: ["fullName", "phone", "email", "gender", "age", "birthDate",
+    "guardianName", "guardianPhone", "clientCode", "entryType", "submittedAt"] },
+  { title: "الباقة والدفع", keys: ["package", "duration", "packagePrice", "amountDue", "paymentState",
+    "paymentWhen", "billingNote", "planColour", "transferOnWhatsApp"] },
+  { title: "الهدف والرياضة", keys: ["clientType", "goal", "otherGoal", "goalWeight", "sportName", "level",
+    "sessions", "trainingTime", "nextCompDate", "swimStyle", "distance", "bestTime"] },
+  { title: "التغذية والنوم واليوم", keys: ["dailyMeals", "breakfast", "allergy", "dislikedFoods", "foodBudget",
+    "foodBudgetOther", "supplements", "supplementNames", "sleepHours", "sleepTime", "wakeTime", "caffeine",
+    "caffeineCups", "caffeineType", "jobType", "smoking", "stress"] },
+  { title: "الصحة", keys: ["disease", "diseaseName", "injury", "injuryDetails", "surgery", "surgeryDetails",
+    "medicine", "medicineName"] },
+  { title: "القياسات", keys: ["weight", "height", "neck", "shoulder", "chest", "arm", "waist", "abdomen",
+    "hips", "thigh", "calf", "bodyFat"] },
+  { title: "ملاحظات", keys: ["notes"] }
+];
+
+/** Field labels and the group layout, so the panel never repeats the field list. */
+function adminIntakeFields_() {
+  const labels = {};
+  FIELD_DEFINITIONS.forEach(function (field) { labels[field[1]] = field[0]; });
+  return { labels: labels, groups: ADMIN_INTAKE_GROUPS };
+}
+
+/* payment and package columns that a details-only row leaves empty */
+const INTAKE_CARRY = ["paymentState", "amountDue", "packagePrice", "paymentWhen", "billingNote", "package", "duration"];
+
 function adminIntakeIndex_() {
   try {
     const sheet = getSheet_();
@@ -342,7 +452,16 @@ function adminIntakeIndex_() {
       if (!id) return;
       const obj = rowToObject_(row, columns);
       const prev = out[id];
-      if (!prev || String(obj.submittedAt || "") >= String(prev.submittedAt || "")) out[id] = obj;
+      if (!prev) { out[id] = obj; return; }
+      const newer = String(obj.submittedAt || "") >= String(prev.submittedAt || "");
+      const latest = newer ? obj : prev;
+      const older = newer ? prev : obj;
+      /* a «كمّل بياناتك» row carries no payment: keep what the last row that
+         had one recorded, instead of showing the client as unpaid */
+      INTAKE_CARRY.forEach(function (key) {
+        if (!latest[key] && older[key]) latest[key] = older[key];
+      });
+      out[id] = latest;
     });
     return out;
   } catch (error) {
@@ -363,6 +482,8 @@ function adminList(token) {
       return String(b.date || "").localeCompare(String(a.date || ""));
     });
     const latest = sorted[0] || {};
+    /* the coach cannot build a plan without the measurements, so the list says so */
+    const incomplete = mine.length === 0 || !latest.weight || !latest.height;
     return {
       clientId: client.clientId,
       name: client.name || "",
@@ -375,8 +496,11 @@ function adminList(token) {
       endDate: client.endDate || "",
       periods: mine.length,
       files: files.filter(function (row) { return row.clientId === client.clientId; }).length,
-      /* the coach cannot build a plan without the measurements, so the list says so */
-      incomplete: mine.length === 0 || !latest.weight || !latest.height,
+      incomplete: incomplete,
+      /* what the «ابعتله اللينك» button beside the flag needs: his phone and his
+         own code, so the link opens his file instead of starting a new one */
+      phone: incomplete ? (client.phone || "") : "",
+      code: incomplete ? adminClientCode_(client) : "",
       lastPeriod: latest.periodLabel || "",
       lastWeight: latest.weight || "",
       lastAccessAt: client.lastAccessAt || "",
@@ -412,6 +536,8 @@ function adminClient(token, clientId) {
   try {
     intake = portalIntakeRows_(client.clientId).map(function (row) {
       return {
+        /* every column the sheet holds for this submission */
+        all: row,
         orderNumber: row.orderNumber || "",
         submittedAt: row.submittedAt || "",
         phone: row.phone || "",
@@ -431,6 +557,18 @@ function adminClient(token, clientId) {
         photoFolderUrl: row.photoFolderUrl || ""
       };
     });
+    /* newest first: the panel shows the freshest submission — a client who
+       completed his details has new measurements and new photos there */
+    intake.sort(function (a, b) { return String(b.submittedAt || "").localeCompare(String(a.submittedAt || "")); });
+    /* and the payment a details-only row did not carry comes from the row that did */
+    if (intake.length > 1) {
+      const newest = intake[0];
+      intake.slice(1).forEach(function (older) {
+        INTAKE_CARRY.forEach(function (key) {
+          if (!newest[key] && older[key]) newest[key] = older[key];
+        });
+      });
+    }
   } catch (error) {
     intake = [];
   }
@@ -453,7 +591,8 @@ function adminClient(token, clientId) {
     },
     periods: periods,
     files: files,
-    intake: intake
+    intake: intake,
+    fields: adminIntakeFields_()
   };
 }
 
@@ -483,39 +622,19 @@ function adminNumber_(value) {
   return isNaN(number) ? "" : number;
 }
 
-/** Aggregate counts for the coach page: no per-person data exists to return. */
+/**
+ * Aggregate counts for the coach page: no per-person data exists to return.
+ * Every row counts, including the visits we made ourselves while testing.
+ */
 function adminTraffic(token) {
   adminActor_(token);
-  const sheet = portalSheet_("الزيارات", ["day", "page", "event", "step", "count"]);
+  const sheet = portalSheet_("الزيارات", TRACK_HEADERS);
   const last = sheet.getLastRow();
-  const rows = last > 1 ? sheet.getRange(2, 1, last - 1, 5).getValues() : [];
+  const rows = last > 1 ? sheet.getRange(2, 1, last - 1, TRACK_HEADERS.length).getValues() : [];
   const tz = Session.getScriptTimeZone() || "Africa/Cairo";
   const today = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
   const week = Utilities.formatDate(new Date(Date.now() - 6 * 86400000), tz, "yyyy-MM-dd");
-
-  const out = { today: { views: 0, submits: 0 }, week: { views: 0, submits: 0 }, steps: {}, lastDay: "" };
-  rows.forEach(function (row) {
-    const day = String(row[0] || "").slice(0, 10);
-    const page = String(row[1] || "");
-    const event = String(row[2] || "");
-    const step = String(row[3] || "");
-    const count = Number(row[4] || 0);
-    if (!day) return;
-    if (day > out.lastDay) out.lastDay = day;
-    const inWeek = day >= week;
-    if (event === "view") {
-      if (day === today) out.today.views += count;
-      if (inWeek) out.week.views += count;
-    }
-    if (event === "submit") {
-      if (day === today) out.today.submits += count;
-      if (inWeek) out.week.submits += count;
-    }
-    if (event === "step" && page === "index" && step && inWeek) {
-      out.steps[step] = (out.steps[step] || 0) + count;
-    }
-  });
-  return { ok: true, traffic: out };
+  return { ok: true, traffic: acTraffic(rows, today, week) };
 }
 
 function adminCreateClient(token, fields) {

@@ -126,11 +126,52 @@ function acFail(state, nowSec) {
   return { state: current, locked: false, left: AC.MAX_ATTEMPTS - current.n };
 }
 
+/**
+ * Totals for the coach page from the «الزيارات» rows.
+ * A row is [day, page, event, step, count, internal].
+ *
+ * Every row counts. `internal` only notes that a visit came from our own
+ * testing; it is never subtracted, because the coach asked for one number that
+ * counts all visits as they are. The column stays so the sheet can still tell
+ * them apart if he ever asks.
+ */
+function acTraffic(rows, today, week) {
+  var out = {
+    today: { views: 0, submits: 0 },
+    week: { views: 0, submits: 0 },
+    steps: {},
+    lastDay: ""
+  };
+  (rows || []).forEach(function (row) {
+    var day = String(row[0] == null ? "" : row[0]).slice(0, 10);
+    if (!day) return;
+    var page = String(row[1] == null ? "" : row[1]);
+    var event = String(row[2] == null ? "" : row[2]);
+    var step = String(row[3] == null ? "" : row[3]);
+    var count = Number(row[4] || 0);
+    if (day > out.lastDay) out.lastDay = day;
+    var inWeek = day >= week;
+
+    if (event === "view") {
+      if (day === today) out.today.views += count;
+      if (inWeek) out.week.views += count;
+    }
+    if (event === "submit") {
+      if (day === today) out.today.submits += count;
+      if (inWeek) out.week.submits += count;
+    }
+    if (event === "step" && page === "index" && step && inWeek) {
+      out.steps[step] = (out.steps[step] || 0) + count;
+    }
+  });
+  return out;
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     AC: AC, acSecret: acSecret, acSecretProblem: acSecretProblem, acHashSecret: acHashSecret,
     acSame: acSame, acVerifySecret: acVerifySecret, acTokenHash: acTokenHash,
     acTokenLooksReal: acTokenLooksReal, acSessionProblem: acSessionProblem, acSessionNew: acSessionNew,
-    acLockSeconds: acLockSeconds, acFail: acFail
+    acLockSeconds: acLockSeconds, acFail: acFail, acTraffic: acTraffic
   };
 }

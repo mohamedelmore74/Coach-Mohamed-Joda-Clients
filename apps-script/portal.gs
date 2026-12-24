@@ -380,12 +380,63 @@ function portalResolveRequest_(payload) {
   const intake = portalIntakeRow_(code);
   const payloadOut = pcPayload(portalStore_(), client, intake ? pcIntakeProfile(intake.row, intake.header) : null);
   payloadOut.cover = PORTAL.COVER[client.package] || [];
+  /* he already sent the second half: his page stops asking him to */
+  payloadOut.detailsDone = portalDetailsSubmitted_(client.clientId);
   payloadOut.minorNote = client.isMinor === "true" && client.guardianName
     ? "الصفحة دي بتاعة " + client.guardianName + " المسؤول عن " + client.name + "، والكود بيفتح الملف لصاحبه."
     : "";
 
   portalLog_("ok", prefix, client.clientId);
   return { ok: true, portal: payloadOut };
+}
+
+/** Has this client ever submitted the «كمّل بياناتك» form? */
+function portalDetailsSubmitted_(clientId) {
+  try {
+    return portalIntakeRows_(clientId).some(function (row) {
+      return String(row.entryType || "") === "details";
+    });
+  } catch (error) {
+    return false;
+  }
+}
+
+/**
+ * The picture we made for this client — his portrait or his InBody scan — as
+ * bytes, for the page his own code opens. The image never sits on a public URL:
+ * the code owns it, the same way it owns his plan files.
+ */
+function portalPictureRequest_(payload) {
+  const code = pcNormalize(payload.code);
+  const cache = portalCache_();
+  const perCode = pcRateLimit(cache, "rl:p:" + code.slice(0, 4), 40, 900);
+  if (!perCode.allowed) return { ok: false, code: "RATE", message: "تحميلات كتير. استنى شوية." };
+
+  const found = pcResolve(portalStore_(), code, portalHash_);
+  if (found.status !== "ok") {
+    portalLog_("picture-refused", code.slice(0, 4), found.status);
+    return { ok: false, code: "AUTH", message: "مش قادر أفتح الصورة." };
+  }
+
+  const kind = String(payload.kind || "portrait") === "inbody" ? "inbody" : "portrait";
+  const fileId = mjClientPicture_(found.client.clientId, kind);
+  if (!fileId) return { ok: true, found: false };
+
+  try {
+    const file = DriveApp.getFileById(fileId);
+    if (file.getSize() > PORTAL.MAX_FILE_BYTES) return { ok: true, found: false };
+    const blob = file.getBlob();
+    portalLog_("picture", code.slice(0, 4), found.client.clientId + " " + kind);
+    return {
+      ok: true,
+      found: true,
+      name: file.getName(),
+      mimeType: file.getMimeType(),
+      data: Utilities.base64Encode(blob.getBytes())
+    };
+  } catch (error) {
+    return { ok: true, found: false };
+  }
 }
 
 function portalFileRequest_(payload) {
