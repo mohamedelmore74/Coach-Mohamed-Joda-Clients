@@ -113,6 +113,42 @@ Recommended checks before sharing with clients:
 - Failed Apps Script response shows the error page.
 - Layout works on mobile, tablet, and desktop.
 
+## The two halves of the intake
+
+- `index.html` is the signup: code, package, identity, sport, health, measurements, photos, payment. A successful submission issues the client code.
+- `details.html` («كمّل بياناتك») is the second half on its own, for a client who registered but never finished. It opens with the client's code — `details?code=XX-X-XXX` — checks it with the same `lookup` call the signup form uses, carries the identity it returns in hidden fields, and posts with `mode: "details"` so the server files the answers on that client's own record instead of asking again for payment.
+
+The link carries the client's code. The page checks it with the same `lookup` call the signup form uses, keeps it in that tab's session only, and takes it out of the address bar with `history.replaceState` the moment it checks out, so it does not sit in browser history or in a copied link. The page declares `referrer: no-referrer`, so nothing it loads can carry the code on as a referrer, and the counter sends no URL at all.
+
+Both ways in are on the coach's side and the client's side:
+
+- The coach panel marks a client «ناقص» when his file has no measurements. Beside that flag sits «ابعتله اللينك», which opens WhatsApp with his own `/details?code=` link and a ready message.
+- The client page shows the same «فاضل بيانات ناقصة» card, and every portal carries the quiet «كمّل بياناتك أو حدّث قياساتك» line at the bottom.
+
+## The coach panel
+
+One client at a time, top to bottom:
+
+- **ملخص الملف** — package, dates, phone, payment state, amount due, last submission. One cell per fact.
+- **صورة العميل** — the picture we made for him, not a photo he sent. One source only: the private Drive original named after his client id (`C-0003.png`, never `c-0003-inbody.jpg`). Its bytes come back through `adminMadePhoto`, the panel's own authenticated call, and are drawn from a data URL, so the panel never points a browser at a public copy of a child's portrait and does not depend on third-party cookies. A client with no Drive original gets a quiet line, never an empty frame, and `js/client-photos.js` (the public asset the client page uses) is not loaded by the panel at all.
+- **الصور اللي رفعها العميل** — the six uploads, from the newest submission.
+- **ملف العميل كامل** — every field the sheet holds, for every submission: one collapsible block per submission, grouped (identity, package and payment, goal and sport, nutrition and day, health, measurements, notes), empty fields hidden, and a last group for any column the groups do not name. The groups and labels come from the server (`adminIntakeFields_`), so the panel never carries its own copy of the field list.
+- **الفترات والقياسات**, **الملفات**, **الحالة**, **بيانات العميل**, and the edit log.
+
+## Counting visits
+
+`js/track.js` posts one anonymous event per page view, form step and submit. The server keeps one integer per day, page, event, step and audience in the «الزيارات» sheet — no cookie, no id, no IP.
+
+Our own test visits are marked in the sheet, and the mark changes no number:
+
+1. Open any page once with `?mj_internal=1`; that browser is marked and every page it opens afterwards carries the mark in the sheet.
+2. `?mj_internal=0` takes the mark off again.
+3. The mark changes no number: the panel counts every visit, ours included.
+
+The coach panel counts every visit, our own testing included, in one number. The step rows under the totals are a funnel (one visit walks several steps), not a breakdown of the visits above them, and the card says so.
+
+The counter writes one row per day, page, event, step and audience, under a script lock. The «الزيارات» tab held one row per visit until Dec 24 2026 (354 rows, every count 1); the next write for a key folds those rows into one row with the summed count and deletes the extras, so the tab shrinks as visits come in. Rows from days that no longer get visits stay as they are, and their totals are unaffected because the panel sums them.
+
 ## Notes
 
 - Browser security prevents file inputs from being restored after refresh. The system auto-saves normal form answers, but users may need to choose photos again after reloading.

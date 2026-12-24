@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="نموذج استقبال عملاء Coach Mohamed Joda للتغذية واللياقة والأداء الرياضي.">
   <meta name="theme-color" content="#0f0f0f">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <!-- the client's code arrives in this page's address; it must never travel on
+       as a referrer to any link, font or script this page loads -->
+  <meta name="referrer" content="no-referrer">
   <title>كمّل بياناتك | Coach Mohamed Joda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +27,7 @@
   <link rel="stylesheet" href="css/style.css?v=2.3.7">
   <link rel="stylesheet" href="css/package-step.css?v=2.3.0">
   <link rel="stylesheet" href="css/atmosphere.css?v=1.0.3">
-  <link rel="stylesheet" href="css/steps.css?v=1.0.0">
+  <link rel="stylesheet" href="css/steps.css?v=1.1.0">
     <link rel="stylesheet" href="css/whatsapp.css?v=1.0.4">
   <link rel="stylesheet" href="css/music.css?v=1.0.9">
 </head>
@@ -39,6 +43,18 @@
       </header>
 
       <main id="app">
+        <section class="codebar" id="codeBar" aria-label="كود العميل">
+          <label for="detailsCode">كود العميل</label>
+          <div class="coderow">
+            <input id="detailsCode" type="text" dir="ltr" inputmode="text" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" maxlength="10"
+                   placeholder="XX-X-XXX" aria-label="كود العميل">
+            <button type="button" class="code-go" id="detailsCodeBtn">تحقق</button>
+          </div>
+          <p class="codemsg" id="detailsCodeMsg" role="status" aria-live="polite"></p>
+        </section>
+        <p class="wholine" id="whoLine" hidden></p>
+
         <section class="progress-section" aria-label="تقدم النموذج">
           <div class="progress-top">
             <span id="stepText">القسم 1 من 3</span>
@@ -50,6 +66,18 @@
         </section>
 
         <form id="clientForm" novalidate>
+          <input type="hidden" name="clientCode" id="hClientCode">
+          <input type="hidden" name="fullName" id="hFullName">
+          <input type="hidden" name="phone" id="hPhone">
+          <input type="hidden" name="gender" id="hGender">
+          <input type="hidden" name="age" id="hAge">
+          <input type="hidden" name="height" id="hHeight">
+          <input type="hidden" name="email" id="hEmail">
+          <input type="hidden" name="clientType" id="hClientType">
+          <input type="hidden" name="goal" id="hGoal">
+          <input type="hidden" name="package" id="hPackage">
+          <input type="hidden" name="duration" id="hDuration">
+          <input type="hidden" name="planColour" id="hPlanColour">
           <div id="pages">
 <section class="page" data-step="1" data-page="nutrition" id="nutritionPage">
               
@@ -334,11 +362,12 @@
   </div>
 
   <script src="js/config.js?v=2.5.0" defer></script>
+  <script src="js/api.js?v=1.0.1" defer></script>
   <script src="js/navigation.js?v=2.3.0" defer></script>
   <script src="js/validation.js?v=2.3.1" defer></script>
-  <script src="js/upload.js?v=2.3.1" defer></script>
+  <script src="js/upload.js?v=2.3.2" defer></script>
   <script src="js/ui.js?v=2.3.0" defer></script>
-  <script src="js/details.js?v=1.0.1" defer></script>
+  <script src="js/details.js?v=1.1.0" defer></script>
   <script src="js/icons.js?v=1.0.2"></script>
   <script src="js/whatsapp.js?v=1.0.3" defer></script>
   <script src="js/music.js?v=1.0.3" defer></script>

@@ -1,0 +1,5 @@
+# Not part of the site: backend source and internal notes.
+# Keeping it in the repo, out of the deployment, so the site never serves it.
+apps-script/
+# Internal preview page: kept in the repo history, never served.
+preview-missing.html

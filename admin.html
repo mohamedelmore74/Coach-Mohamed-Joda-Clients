@@ -14,11 +14,11 @@
 [hidden]{display:none!important}
 body{background:radial-gradient(120% 60% at 50% 0%,#141210 0%,#0b0b0b 55%,#070707 100%);color:#fff;font-family:'Cairo',sans-serif;line-height:1.7;min-height:100vh}
 button,input,select,textarea{font-family:inherit;font-size:inherit}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line2);background:rgba(10,10,10,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line2);background:#0a0a0a;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold)}
-.brand b{font-size:15px;font-weight:900;color:var(--gold2);letter-spacing:.02em}
-.brand span{display:block;font-size:9.5px;letter-spacing:.26em;color:#a89050;font-weight:600}
+.brand b{display:block;font-size:15px;font-weight:900;color:var(--gold2);letter-spacing:.02em;line-height:1.5}
+.brand span{display:block;font-size:9.5px;letter-spacing:.26em;color:#a89050;font-weight:600;line-height:1.4;margin-top:1px}
 .who{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted2)}
 .who b{color:#e8d9a8;font-weight:600}
 .demostrip{background:rgba(212,175,55,.1);border-bottom:1px dashed rgba(212,175,55,.45);color:#e8d9a8;font-size:12px;text-align:center;padding:7px 14px}
@@ -33,7 +33,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 .row{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.04);padding:11px 14px;color:#eee;cursor:pointer}
 .row:hover{background:rgba(212,175,55,.06)}
 .row.on{background:rgba(212,175,55,.12);box-shadow:inset 3px 0 0 var(--gold)}
-.row .n{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.row .n{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;flex-wrap:wrap;row-gap:5px}
 .row .m{font-size:11px;color:var(--muted2);margin-top:2px}
 .dot{width:7px;height:7px;border-radius:50%;background:#52d273;flex:none}
 .dot.off{background:#ff6b6b}
@@ -91,6 +91,11 @@ tr.on td{background:rgba(212,175,55,.07)}
 .log div{display:flex;gap:10px;border-bottom:1px solid rgba(255,255,255,.04);padding-bottom:5px;flex-wrap:wrap}
 .log b{color:#d9c079;font-weight:600}
 @media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);padding:12px}.list{position:static}.rows{max-height:280px}.grid,.grid.two{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+  /* the Latin line has no room beside the Arabic one at this width */
+  .brand span{display:none}
+  .brand b{line-height:1.3}
+}
 @media(max-width:620px){.tablewrap{max-width:100%}.tablewrap table{min-width:440px}.grid,.grid.two{grid-template-columns:1fr}.topbar{padding:10px 12px}.who span{display:none}}
 .traffic{margin:10px 12px 4px;padding:10px 12px;border:1px solid rgba(212,175,55,.22);border-radius:12px;background:rgba(255,255,255,.02)}
 .traffic .thead{color:#f7d774;font-size:12px;margin-bottom:6px;display:flex;align-items:baseline;justify-content:space-between}
@@ -102,6 +107,57 @@ tr.on td{background:rgba(212,175,55,.07)}
 .traffic .st{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a9a9a9}
 .traffic .st u{text-decoration:none}
 .traffic .st b{color:#e8e8e8;font-size:11px}
+.sub{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted2);line-height:1.9}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.facts div{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02);min-width:0}
+.facts span{display:block;font-size:10px;color:var(--muted2);line-height:1.5}
+.facts b{display:block;font-size:12.5px;color:#e8d9a8;font-weight:700;margin-top:2px;word-break:break-word;line-height:1.6}
+.madeportrait{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:16px 14px;background:rgba(212,175,55,.05);text-align:center}
+.madeportrait img{width:100%;max-width:230px;height:auto;border-radius:12px;display:block;background:#0c0c0c}
+.madeportrait figcaption{font-size:11.5px;color:var(--muted2);line-height:1.9;max-width:520px}
+.madeportrait figcaption a{color:var(--gold2);text-decoration:none}
+.photogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.photogrid figure{margin:0;text-align:center;font-size:11.5px;color:var(--muted2)}
+.photogrid img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);display:block}
+.photogrid .nolink{display:block;padding:10px;border:1px solid var(--line2);border-radius:10px;color:var(--gold2);text-decoration:none;font-size:11.5px}
+.photogrid figcaption{margin-top:4px}
+.quiet{font-size:11.5px;color:var(--muted2);line-height:1.8;margin:2px 0 0}
+.quiet a{color:var(--gold2);text-decoration:none}
+.record{display:grid;gap:10px}
+.subrec{border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.015);padding:0 14px;max-width:100%;overflow-wrap:anywhere}
+.subrec>summary{cursor:pointer;padding:10px 0;font-size:12.5px;color:#e8d9a8;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.subrec>summary::-webkit-details-marker{display:none}
+.subrec>summary:before{content:"▸";color:var(--gold);font-size:10px}
+.subrec[open]>summary:before{content:"▾"}
+.subrec>summary b{font-weight:800}
+.subrec>summary span{font-size:10.5px;color:var(--muted2)}
+.subrec>summary .cnt{margin-inline-start:auto;color:#b8a05a}
+.pgroup{margin:4px 0 14px}
+.pgroup h3{font-size:11.5px;color:var(--gold2);font-weight:800;margin-bottom:4px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 12px}
+.pitem{display:flex;flex-direction:column;gap:1px;border-bottom:1px dotted rgba(255,255,255,.07);padding-bottom:5px;min-width:0}
+.pitem span{font-size:10.5px;color:var(--muted2);line-height:1.5}
+.pitem b{font-size:12px;color:#e9e9e9;font-weight:600;word-break:break-word;overflow-wrap:anywhere;line-height:1.7;max-width:100%}
+@media(max-width:620px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .madeportrait{flex-direction:column}
+  .madeportrait img{width:100%;max-width:190px}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+  .subrec{padding:0 12px}
+  .pitem{padding-inline-end:2px}
+}
+.traffic .tsteps-head{margin-top:10px;padding-top:8px;border-top:1px solid rgba(212,175,55,.14);font-size:10.5px;color:#b8a05a;font-weight:700;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.traffic .tsteps-head span{color:#8d8d8d;font-size:9px;font-weight:600}
+.traffic .tsteps{margin-top:6px;padding-top:0;border-top:0}
+.traffic .tnote{margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);font-size:10px;color:#8d8d8d;line-height:1.7}
+.traffic .tnote b{color:#b8a05a;font-weight:700}
+.row .sendlink{
+  margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:700;color:#e8d9a8;text-decoration:none;
+  border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:2px 9px;background:rgba(212,175,55,.09)
+}
+.row .sendlink:hover{background:rgba(212,175,55,.2);color:#f7d774}
+.row:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -138,9 +194,10 @@ tr.on td{background:rgba(212,175,55,.07)}
       <button class="btn gold newbtn" id="newClientBtn" type="button">+ عميل جديد</button>
     </header>
     <div class="traffic" id="traffic" hidden>
-      <div class="thead">الزيارات <span>عدد مجهول</span></div>
+      <div class="thead">الزيارات <span>كل الزيارات</span></div>
       <div class="tline"><span>النهاردة</span><b><em id="tViews">—</em> زيارة · <em id="tSubs">—</em> تسجيل</b></div>
       <div class="tline"><span>آخر 7 أيام</span><b><em id="wViews">—</em> زيارة · <em id="wSubs">—</em> تسجيل</b></div>
+      <div class="tsteps-head" id="tStepsHead" hidden>خطوات فورم التسجيل <span>مش مجموع الزيارات</span></div>
       <div class="tsteps" id="tSteps"></div>
     </div>
     <div class="count" id="count">—</div>
@@ -274,7 +331,8 @@ tr.on td{background:rgba(212,175,55,.07)}
     }
     demo = {
       clients: [
-        { clientId: "C-0001", name: "عميل تجريبي", phone: "01000000482", package: "انطلاقة", duration: "شهر — ديسمبر ٢٠٢٦", status: "active", isMinor: "false", guardianName: "", startDate: "2026-12-01", endDate: "2026-12-31", statusLine: "بيانات تجريبية للعرض — مش عميل حقيقي.", createdAt: "2026-11-01", lastAccessAt: "2026-12-21T18:20:00Z" }
+        { clientId: "C-0001", name: "عميل تجريبي", phone: "01000000482", code: "TJ-A-482", package: "انطلاقة", duration: "شهر — ديسمبر ٢٠٢٦", status: "active", isMinor: "false", guardianName: "", startDate: "2026-12-01", endDate: "2026-12-31", statusLine: "بيانات تجريبية للعرض — مش عميل حقيقي.", createdAt: "2026-11-01", lastAccessAt: "2026-12-21T18:20:00Z" },
+        { clientId: "C-0002", name: "عميل ناقص", phone: "01000000483", code: "TJ-A-999", package: "انطلاقة", duration: "شهر — ديسمبر ٢٠٢٦", status: "active", isMinor: "false", guardianName: "", startDate: "2026-12-01", endDate: "2026-12-31", statusLine: "مسجل ودفع، وناقصه النص التاني من البيانات.", createdAt: "2026-12-02", lastAccessAt: "2026-12-23T20:10:00Z" }
       ],
       records: [
         Object.assign(period("ديسمبر ٢٠٢٦", "2026-12-01", 62.4, 21.5, 34.8, 5, 56.2), { clientId: "C-0001",
@@ -287,6 +345,62 @@ tr.on td{background:rgba(212,175,55,.07)}
       ]
     };
     return demo;
+  }
+
+  /* one fake client's file, in the same shape the server hands over */
+  function demoFields() {
+    var labels = {
+      fullName: "الاسم الثلاثي", phone: "رقم الهاتف", email: "البريد الإلكتروني", gender: "الجنس",
+      age: "العمر", birthDate: "تاريخ الميلاد", guardianName: "اسم ولي الأمر", clientCode: "كود العميل",
+      entryType: "نوع التسجيل", submittedAt: "تاريخ الإرسال",
+      package: "الباقة", duration: "مدة الاشتراك", packagePrice: "سعر الباقة للمدة (جنيه)",
+      amountDue: "المستحق (جنيه)", paymentState: "حالة الدفع", paymentWhen: "موعد الدفع",
+      billingNote: "ترتيب الحساب", planColour: "لون الملف", transferOnWhatsApp: "إثبات التحويل على واتساب",
+      clientType: "نوع العميل", goal: "الهدف الأساسي", otherGoal: "هدف آخر", goalWeight: "الوزن المستهدف",
+      sportName: "نوع الرياضة", level: "المستوى", sessions: "عدد الحصص أسبوعياً", trainingTime: "موعد التمرين المعتاد",
+      nextCompDate: "تاريخ البطولة القادمة", swimStyle: "نوع السباحة", distance: "مسافة السباحة", bestTime: "أفضل زمن",
+      dailyMeals: "عدد الوجبات يومياً", breakfast: "هل يتناول الإفطار؟", allergy: "حساسية من أطعمة",
+      dislikedFoods: "أطعمة لا يفضلها", foodBudget: "ميزانية الأكل الأسبوعية", supplements: "هل يتناول مكملات؟",
+      supplementNames: "أسماء المكملات", sleepHours: "عدد ساعات النوم", sleepTime: "وقت النوم",
+      wakeTime: "وقت الاستيقاظ", caffeine: "هل يشرب كافيين؟", caffeineCups: "عدد أكواب الكافيين",
+      jobType: "طبيعة العمل", smoking: "هل يدخن؟", stress: "مستوى التوتر",
+      disease: "هل يوجد مرض مزمن؟", diseaseName: "تفاصيل الحالة الصحية", injury: "هل توجد إصابات سابقة؟",
+      injuryDetails: "تفاصيل الإصابة", surgery: "هل أجرى عمليات جراحية؟", medicine: "هل يتناول أدوية باستمرار؟",
+      weight: "الوزن (كجم)", height: "الطول (سم)", neck: "محيط الرقبة (سم)", shoulder: "محيط الكتف (سم)",
+      chest: "محيط الصدر (سم)", arm: "محيط الذراع (سم)", waist: "محيط الخصر (سم)", abdomen: "محيط البطن (سم)",
+      hips: "محيط الأرداف (سم)", thigh: "محيط الفخذ (سم)", calf: "محيط السمانة (سم)", bodyFat: "نسبة الدهون %",
+      notes: "ملاحظات إضافية"
+    };
+    var groups = [
+      { title: "التسجيل والهوية", keys: ["fullName", "phone", "email", "gender", "age", "birthDate", "guardianName", "clientCode", "entryType", "submittedAt"] },
+      { title: "الباقة والدفع", keys: ["package", "duration", "packagePrice", "amountDue", "paymentState", "paymentWhen", "billingNote", "planColour", "transferOnWhatsApp"] },
+      { title: "الهدف والرياضة", keys: ["clientType", "goal", "otherGoal", "goalWeight", "sportName", "level", "sessions", "trainingTime", "nextCompDate", "swimStyle", "distance", "bestTime"] },
+      { title: "التغذية والنوم واليوم", keys: ["dailyMeals", "breakfast", "allergy", "dislikedFoods", "foodBudget", "supplements", "supplementNames", "sleepHours", "sleepTime", "wakeTime", "caffeine", "caffeineCups", "jobType", "smoking", "stress"] },
+      { title: "الصحة", keys: ["disease", "diseaseName", "injury", "injuryDetails", "surgery", "medicine"] },
+      { title: "القياسات", keys: ["weight", "height", "neck", "shoulder", "chest", "arm", "waist", "abdomen", "hips", "thigh", "calf", "bodyFat"] },
+      { title: "ملاحظات", keys: ["notes"] }
+    ];
+    return { labels: labels, groups: groups };
+  }
+
+  function demoIntake_(clientId, client) {
+    var signup = {
+      fullName: client.name, phone: client.phone, email: "client@example.com", gender: "ذكر", age: "28",
+      height: "176", weight: "62.4", clientType: "تغذية", goal: "خسارة دهون", package: client.package,
+      duration: client.duration, packagePrice: "١٥٠٠", amountDue: "٠", paymentState: "مدفوع لشهر ديسمبر",
+      paymentWhen: "١ ديسمبر", planColour: "ذهبي", sportName: "Gym", level: "متوسط", sessions: "٤",
+      trainingTime: "٧ مساءً", dailyMeals: "٣", breakfast: "نعم", allergy: "لا", supplements: "نعم",
+      supplementNames: "فيتامين د", sleepHours: "٧", jobType: "مكتبي", smoking: "لا", stress: "متوسط",
+      disease: "لا", injury: "لا", surgery: "لا", medicine: "لا", notes: "بيانات تجريبية للعرض — مش عميل حقيقي.",
+      clientCode: client.code || "", entryType: "عميل أول مرة", submittedAt: "2026-12-01 10:20"
+    };
+    if (clientId === "C-0001") {
+      return [Object.assign({}, signup, {
+        waist: "٧٤", chest: "٨٨", neck: "٣٨", bodyFat: "٢١٫٥", abdomen: "٨٠", hips: "٩٢",
+        entryType: "كمّل بياناته", submittedAt: "2026-12-22 19:05"
+      }), signup];
+    }
+    return [signup];
   }
 
   function demoApi(name, args) {
@@ -305,8 +419,9 @@ tr.on td{background:rgba(212,175,55,.07)}
     }
     if (name === "adminLogout") return { ok: true, loggedOut: true };
     if (name === "adminTraffic") return { ok: true, traffic: {
-      today: { views: 24, submits: 3 }, week: { views: 168, submits: 19 },
-      steps: { "1": 31, "2": 24, "3": 21, "4": 17, "5": 14, "6": 11, "7": 9 }, lastDay: "2026-12-22" } };
+      today: { views: 6, submits: 1 }, week: { views: 41, submits: 4 },
+      steps: { "1": 22, "2": 15, "3": 12, "4": 9, "5": 7, "6": 5, "7": 4 },
+      lastDay: "2026-12-23" } };
     if (args.length && String(args[0] || "").indexOf("demo-") === 0) args = args.slice(1);
     var store = demoStore();
     if (name === "adminList") {
@@ -326,10 +441,19 @@ tr.on td{background:rgba(212,175,55,.07)}
     if (name === "adminClient") {
       var id = args[0];
       var client = store.clients.filter(function (c) { return c.clientId === id; })[0];
-      return { ok: true, client: client,
-        periods: store.records.filter(function (r) { return r.clientId === id; }),
+      var periods = store.records.filter(function (r) { return r.clientId === id; });
+      var subs = demoIntake_(id, client);
+      return { ok: true,
+        client: Object.assign({}, client, { isMinor: client.isMinor === "true" }),
+        periods: periods,
         files: store.files.filter(function (f) { return f.clientId === id; }),
-        intake: [{ orderNumber: "MJ-1001", submittedAt: "2026-11-01", phone: "01000000000", email: "", package: client.package }] };
+        intake: subs.map(function (all) {
+          return { all: all, orderNumber: "MJ-1001", submittedAt: all.submittedAt,
+            phone: all.phone, email: all.email, package: all.package,
+            paymentState: all.paymentState, amountDue: all.amountDue, packagePrice: all.packagePrice,
+            photos: { front: "", back: "", right: "", left: "", inbody: "", transfer: "" }, photoFolderUrl: "" };
+        }),
+        fields: demoFields() };
     }
     if (name === "adminAudit") {
       return { ok: true, rows: store.log.filter(function (r) { return !args[0] || r.clientId === args[0]; }) };
@@ -416,6 +540,134 @@ tr.on td{background:rgba(212,175,55,.07)}
     document.getElementById("tSteps").innerHTML = Object.keys(steps).sort().map(function (k) {
       return '<div class="st"><u>' + (names[k] || ("خطوة " + k)) + '</u><b>' + steps[k] + '</b></div>';
     }).join("");
+    /* the step rows are a funnel, not a breakdown of the visits above: one visit
+       walks several steps, so they are not meant to add up to the total */
+    var head = document.getElementById("tStepsHead");
+    if (head) head.hidden = !Object.keys(steps).length;
+  }
+
+  /* ---------- sending a client his own «كمّل بياناتك» link ---------- */
+  // The link carries the client's code, so the page opens on his own file and
+  // what he writes lands on his record instead of starting a new one.
+  function detailsLink_(client) {
+    var code = String(client.code || "").trim();
+    if (!code) return "";
+    return location.origin + "/details?code=" + encodeURIComponent(code);
+  }
+
+  function detailsText_(name, link) {
+    return "أهلاً " + (name || "") + "، فاضل بيانات ناقصة عندي عشان أقدر أعملك خطتك: " +
+      "الرياضة ونمط يومك، وحالتك الصحية، والقياسات، والصور.\n" +
+      "افتح اللينك ده وكمّلها، ومش محتاج تعيد أي حاجة كتبتها قبل كده:\n" +
+      link + "\n" +
+      "بتتحفظ لوحدها وأنت بتكتب، وتقدر ترجع تكملها في أي وقت.\n" +
+      "كوتش محمد جودة";
+  }
+
+  function detailsHref_(client) {
+    var link = detailsLink_(client);
+    if (!link) return "";
+    var digits = String(client.phone || "").replace(/[^0-9]/g, "");
+    if (!digits) return "";
+    if (digits.indexOf("0") === 0) digits = "2" + digits;
+    if (digits.length === 10) digits = "20" + digits;
+    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(detailsText_(client.name, link));
+  }
+
+  /* ---------- the client's own made image ---------- */
+  // One source only: the original in his Drive, named after his client id, which
+  // the coach's signed-in browser can open. A portrait of a child never comes
+  // from a public site asset, so a client with no Drive original gets the quiet
+  // line instead of a picture.
+
+
+  function whenText_(value) {
+    var raw = String(value || "").trim();
+    if (!raw) return "";
+    var day = raw.slice(0, 10);
+    var pretty = arDate(day);
+    return pretty || raw;
+  }
+
+  function filledCount_(all, fields) {
+    var n = 0;
+    (fields.groups || []).forEach(function (group) {
+      group.keys.forEach(function (key) {
+        if (String((all || {})[key] || "").trim()) n++;
+      });
+    });
+    return n;
+  }
+
+  /* labels the record's groups do not name: shown too, so nothing in the sheet
+     is left out (photos and the client id have their own blocks) */
+  var NOT_IN_GROUPS = ["clientId", "frontPhoto", "backPhoto", "rightPhoto", "leftPhoto",
+    "inbodyPhoto", "transferPhoto", "photoFolderUrl"];
+
+  function extraPairs_(all, fields) {
+    var covered = {};
+    (fields.groups || []).forEach(function (group) {
+      group.keys.forEach(function (key) { covered[key] = true; });
+    });
+    return Object.keys(fields.labels || {}).filter(function (key) {
+      return !covered[key] && NOT_IN_GROUPS.indexOf(key) < 0;
+    }).map(function (key) {
+      return [fields.labels[key], String(all[key] == null ? "" : all[key]).trim()];
+    }).filter(function (pair) { return pair[1] !== ""; });
+  }
+
+  /* the made picture: bytes from his Drive original, through the admin session */
+  function loadMadePhoto_(clientId, name) {
+    var box = document.getElementById("madePhotoBox");
+    if (!box) return;
+    var none = function () {
+      box.innerHTML = '<p class="quiet">مفيش صورة معمولة للعميل ده لسه.</p>';
+    };
+    if (DEMO) { none(); return; }
+    call("adminMadePhoto", clientId).then(function (result) {
+      if (!result || result.ok === false || !result.found || !result.data) { none(); return; }
+      var figure = document.createElement("figure");
+      figure.className = "madeportrait";
+      var img = document.createElement("img");
+      img.alt = name ? "صورة " + name : "";
+      img.src = "data:" + (result.mimeType || "image/png") + ";base64," + result.data;
+      var cap = document.createElement("figcaption");
+      cap.textContent = "الصورة اللي عملناها للعميل، من ملفه في Drive.";
+      figure.appendChild(img);
+      figure.appendChild(cap);
+      box.innerHTML = "";
+      box.appendChild(figure);
+    }).catch(none);
+  }
+
+  /* the whole record, one collapsible block per submission */
+  function recordHtml_(subs, fields) {
+    if (!subs.length) return '<p class="quiet">مفيش استمارات مسجلة للعميل ده.</p>';
+    return '<div class="record">' + subs.map(function (row, index) {
+      var all = row.all || {};
+      var when = whenText_(row.submittedAt) || ("استمارة " + (index + 1));
+      var kind = String(all.entryType || "").trim();
+      var shown = (fields.groups || []).slice();
+      var extra = extraPairs_(all, fields);
+      if (extra.length) shown = shown.concat([{ title: "خانات تانية", keys: [] }]);
+      var groups = shown.map(function (group) {
+        var pairs = group.keys.length ? group.keys.map(function (key) {
+          return [fields.labels[key] || key, String(all[key] == null ? "" : all[key]).trim()];
+        }).filter(function (pair) { return pair[1] !== ""; }) : extra;
+        if (!pairs.length) return "";
+        return '<div class="pgroup"><h3>' + esc(group.title) + '</h3><div class="pgrid">' +
+          pairs.map(function (pair) {
+            return '<div class="pitem"><span>' + esc(pair[0]) + '</span><b>' + esc(pair[1]) + '</b></div>';
+          }).join("") + '</div></div>';
+      }).join("");
+      return '<details class="subrec"' + (index === 0 ? " open" : "") + '>' +
+        '<summary><b>' + esc(when) + '</b>' +
+        (kind ? '<span>' + esc(kind) + '</span>' : '') +
+        '<span class="cnt">' + arDigits(String(filledCount_(all, fields))) + ' خانة</span></summary>' +
+        (groups || '<p class="quiet">الاستمارة دي فاضية.</p>') +
+        '</details>';
+    }).join("") + '</div>' +
+      '<p class="quiet">الخانات الفاضية مش معروضة. كل اللي في الشيت موجود هنا.</p>';
   }
 
   function renderRows() {
@@ -428,16 +680,28 @@ tr.on td{background:rgba(212,175,55,.07)}
     countBox.textContent = list.length + " عميل" + (term ? " من " + state.clients.length : "");
     rowsBox.innerHTML = list.map(function (client) {
       var active = client.clientId === state.selected;
-      return '<button class="row' + (active ? " on" : "") + '" data-id="' + esc(client.clientId) + '">' +
+      var sendHref = client.incomplete ? detailsHref_(client) : "";
+      return '<div class="row' + (active ? " on" : "") + '" role="button" tabindex="0" data-id="' + esc(client.clientId) + '">' +
         '<div class="n"><span class="dot' + (client.status === "active" ? "" : " off") + '"></span>' + esc(client.name || client.clientId) +
         '<span class="pill">' + esc(client.package || "—") + '</span>' +
-        (client.incomplete ? '<span class="pill miss">ناقص</span>' : '') + '</div>' +
+        (client.incomplete ? '<span class="pill miss">ناقص</span>' : '') +
+        (sendHref ? '<a class="sendlink" href="' + esc(sendHref) + '" target="_blank" rel="noopener" title="يبعتله اللينك على واتساب">' +
+          '<span aria-hidden="true">↗</span> ابعتله اللينك</a>' : '') + '</div>' +
         '<div class="m">' + esc(client.clientId) + (client.lastPeriod ? " · " + esc(client.lastPeriod) : " · مفيش قياسات") +
-        (client.files ? " · " + client.files + " ملف" : "") + '</div></button>';
+        (client.files ? " · " + client.files + " ملف" : "") + '</div></div>';
     }).join("") || '<div class="empty" style="padding:26px 14px">مفيش نتايج.</div>';
 
-    Array.prototype.forEach.call(rowsBox.querySelectorAll(".row"), function (button) {
-      button.addEventListener("click", function () { openClient(button.getAttribute("data-id")); });
+    Array.prototype.forEach.call(rowsBox.querySelectorAll(".row"), function (row) {
+      row.addEventListener("click", function (event) {
+        if (event.target.closest(".sendlink")) return;   // the WhatsApp link is its own action
+        openClient(row.getAttribute("data-id"));
+      });
+      row.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        if (event.target.closest(".sendlink")) return;
+        event.preventDefault();
+        openClient(row.getAttribute("data-id"));
+      });
     });
   }
 
@@ -569,30 +833,60 @@ tr.on td{background:rgba(212,175,55,.07)}
 
     html += '<div id="codepanel"></div>';
 
-    /* الدفع والصور: what the intake form actually recorded for this client. */
+    /* الدفع: what the intake form actually recorded for this client. One cell
+       per fact, so the values cannot run into each other. */
     var intake0 = (data.intake && data.intake[0]) || {};
-    html += '<h2 class="s">الدفع</h2><div class="sub">' +
-      '<span>الحالة: ' + esc(intake0.paymentState || "—") + '</span>' +
-      '<span>المستحق: ' + esc(intake0.amountDue || "—") + '</span>' +
-      '<span>سعر الباقة: ' + esc(intake0.packagePrice || "—") + '</span>' +
-      (intake0.submittedAt ? '<span>آخر استمارة: ' + esc(String(intake0.submittedAt).slice(0, 10)) + '</span>' : '') +
-      '</div>';
+    var facts = [
+      ["الباقة", client.package || intake0.package || "—"],
+      ["المدة", client.duration || intake0.duration || "—"],
+      ["من", whenText_(client.startDate) || "—"],
+      ["لـ", whenText_(client.endDate) || "—"],
+      ["الموبايل", client.phone || intake0.phone || "—"],
+      ["حالة الدفع", intake0.paymentState || "—"],
+      ["المستحق", intake0.amountDue || "—"],
+      ["سعر الباقة", intake0.packagePrice || "—"],
+      ["آخر استمارة", whenText_(intake0.submittedAt) || "—"]
+    ];
+    html += '<h2 class="s">ملخص الملف</h2><div class="facts">' + facts.map(function (pair) {
+      return '<div><span>' + esc(pair[0]) + '</span><b>' + esc(pair[1]) + '</b></div>';
+    }).join("") + '</div>';
+
+    /* الصورة اللي عملناها: the picture we produced, not a photo he sent. Its
+       bytes come from his private Drive original through the panel's own
+       authenticated call, never from a public URL. */
+    html += '<h2 class="s">صورة العميل</h2><div id="madePhotoBox"><p class="quiet">بنجيب الصورة…</p></div>';
 
     var phMap = intake0.photos || {};
     var phRows = [["front", "أمامية"], ["back", "خلفية"], ["right", "يمين"], ["left", "يسار"], ["inbody", "InBody"], ["transfer", "تحويل"]];
-    html += '<h2 class="s">الصور</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">';
-    phRows.forEach(function (pair) {
-      var link = phMap[pair[0]] || "";
-      var fid = (String(link).match(/[-\w]{25,}/) || [""])[0];
-      html += '<figure style="margin:0;text-align:center;font-size:12px">' +
-        (fid
-          ? '<a href="' + esc(link) + '" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=' + fid + '&sz=w400" alt="' + pair[1] + '" loading="lazy" style="width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.08)"></a>'
-          : '<div style="width:100%;height:110px;border-radius:10px;border:1px dashed rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#999">—</div>') +
-        '<figcaption style="margin-top:4px">' + pair[1] + '</figcaption></figure>';
-    });
-    html += '</div>';
+    html += '<h2 class="s">الصور اللي رفعها العميل</h2>';
+    var sent = phRows.filter(function (pair) { return String(phMap[pair[0]] || "").trim(); });
+    if (!sent.length) {
+      html += '<p class="quiet">مفيش صور مرفوعة من العميل.</p>';
+    } else {
+      html += '<div class="photogrid">';
+      sent.forEach(function (pair) {
+        var link = phMap[pair[0]] || "";
+        var fid = (String(link).match(/[-\w]{25,}/) || [""])[0];
+        html += '<figure>' +
+          (fid
+            ? '<a href="' + esc(link) + '" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=' + fid + '&sz=w400" alt="' + pair[1] + '" loading="lazy"></a>'
+            : '<a href="' + esc(link) + '" target="_blank" rel="noopener" class="nolink">' + esc(pair[1]) + '</a>') +
+          '<figcaption>' + pair[1] + '</figcaption></figure>';
+      });
+      html += '</div>';
+    }
     if (intake0.photoFolderUrl) {
-      html += '<div class="sub" style="margin-top:8px"><a href="' + esc(intake0.photoFolderUrl) + '" target="_blank" rel="noopener">مجلد صور العميل على Drive</a></div>';
+      html += '<p class="quiet" style="margin-top:8px"><a href="' + esc(intake0.photoFolderUrl) + '" target="_blank" rel="noopener">مجلد صور العميل على Drive</a></p>';
+    }
+
+    /* ملف العميل كامل: every field of every submission, grouped and collapsible */
+    var subs = data.intake || [];
+    var fields = data.fields || { labels: {}, groups: [] };
+    /* the group layout comes from the server: without it there is nothing to
+       lay out, so the block stays out rather than printing empty submissions */
+    if ((fields.groups || []).length) {
+      html += '<h2 class="s">ملف العميل كامل <span class="e">' + subs.length + ' استمارة</span></h2>';
+      html += recordHtml_(subs, fields);
     }
 
     /* الحالة: the coach's own note about the client. It never leaves this page. */
@@ -643,6 +937,8 @@ tr.on td{background:rgba(212,175,55,.07)}
 
     panel.innerHTML = html;
     wirePanel();
+
+    loadMadePhoto_(client.clientId, client.name);
 
     call("adminAudit", client.clientId).then(function (result) {
       var rows = (result && result.rows) || [];
