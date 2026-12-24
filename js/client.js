@@ -266,10 +266,6 @@
   /* ---------- render ---------- */
 
   /* ---------- the client's photo ---------- */
-
-  /* One photo per client, and no photo means no frame at all. The file is
-     photos/<clientId>.jpg, or any name set in js/client-photos.js. Adding a
-     photo is dropping the file in; nothing here changes again. */
   /* ---------- a number inside a sentence ----------
      The page speaks Arabic, so a number reads in Arabic-Indic digits with the
      Arabic decimal separator wherever it sits — in a sentence, a card, or a
@@ -281,53 +277,6 @@
   /* ---------- the coach's note on one client's InBody reading ----------
      Words and the sheet come from js/client-notes.js, keyed by client id, so a
      second client gets one without the page layout moving. */
-  /* ---------- private images from the coach's Drive ----------
-     A file row with kind "photo" is the client's own picture, and one with
-     kind "inbody" is the scan of their reading. Both come through the portal,
-     which checks that the code owns them, so neither is ever a public file on
-     the site. No such row means the page behaves exactly as it did before. */
-  function fileOfKind(data, kind) {
-    var files = (data && data.files) || [];
-    for (var i = 0; i < files.length; i++) {
-      if (String((files[i] && files[i].kind) || "").toLowerCase() === kind) return files[i];
-    }
-    return null;
-  }
-
-  function privateImage(data, kind, onUrl) {
-    var item = fileOfKind(data, kind);
-    if (!item || !item.id || !currentCode || DEMO) return false;
-    Promise.resolve(window.MJApi.portalFile(currentCode, item.id)).then(function (result) {
-      if (!result || result.ok === false) return;
-      var file = result.file || {};
-      if (!file.data) return;
-      onUrl(URL.createObjectURL(toBlob(file.data, file.mimeType)));
-    }).catch(function () {});
-    return true;
-  }
-
-  function appendPrivateScan(data, host) {
-    if (!host || !fileOfKind(data, "inbody")) return false;
-    privateImage(data, "inbody", function (url) {
-      var link = document.createElement("a");
-      link.className = "inbody-scan";
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener";
-      var pic = document.createElement("img");
-      pic.src = url;
-      pic.alt = "ورقة تحليل InBody";
-      var zoom = document.createElement("span");
-      zoom.className = "zoom";
-      zoom.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
-      link.appendChild(pic);
-      link.appendChild(zoom);
-      host.appendChild(link);
-      host.hidden = false;
-    });
-    return true;
-  }
-
   function renderInbodyNote(data) {
     var host = document.getElementById("inbodyNoteBlock");
     if (!host) return;
@@ -335,10 +284,7 @@
     host.hidden = true;
     var id = String((data && data.clientId) || "").trim();
     var note = ((window.MJClientNotes || {})[id] || {}).inbody;
-    if (!note || !note.blocks || !note.blocks.length) {
-      if (appendPrivateScan(data, host)) host.hidden = false;
-      return;
-    }
+    if (!note || !note.blocks || !note.blocks.length) return;
 
     note.blocks.forEach(function (block) {
       if (block.h) {
@@ -354,11 +300,9 @@
       if (block.scan && note.scan) {
         var link = document.createElement("a");
         link.className = "inbody-scan";
-        link.href = note.scan;
         link.target = "_blank";
         link.rel = "noopener";
         var pic = document.createElement("img");
-        pic.src = note.scan;
         pic.alt = "ورقة تحليل InBody";
         pic.loading = "lazy";
         pic.decoding = "async";
@@ -368,38 +312,56 @@
         link.appendChild(pic);
         link.appendChild(zoom);
         host.appendChild(link);
+        /* the scan is his own file in Drive: it arrives through his code */
+        picture("inbody").then(function (result) {
+          if (!result || !result.found || !result.data) {
+            link.remove();
+            return;
+          }
+          var src = "data:" + (result.mimeType || "image/jpeg") + ";base64," + result.data;
+          pic.src = src;
+          link.href = src;
+        });
       }
     });
 
-    appendPrivateScan(data, host);
     host.hidden = false;
     var more = document.getElementById("inbodyMore");
     if (more) { more.hidden = true; more.textContent = ""; }
   }
 
+  /* One picture request per page: the portrait and the InBody scan share it. */
+  var pictureCache = {};
+
+  function picture(kind) {
+    if (!currentCode) return Promise.resolve({ ok: true, found: false });
+    if (pictureCache[kind]) return pictureCache[kind];
+    var request = DEMO
+      ? Promise.resolve({ ok: true, found: false })
+      : Promise.resolve(window.MJApi.portalPicture(currentCode, kind)).catch(function () {
+        return { ok: true, found: false };
+      });
+    pictureCache[kind] = request;
+    return request;
+  }
+
+  /* The picture we made for him, from his private Drive, through his own code:
+     it is never a public file, and a client without one shows no frame. */
   function renderPortrait(data) {
     var box = document.getElementById("portrait");
     var img = document.getElementById("portraitImg");
     if (!box || !img) return;
-    var id = String((data && data.clientId) || "").trim();
 
     box.hidden = true;
     img.removeAttribute("src");
 
-    function show(src) {
-      img.alt = data.name ? "صورة " + data.name : "";
+    picture("portrait").then(function (result) {
+      if (!result || !result.found || !result.data) return;
+      img.alt = data && data.name ? "صورة " + data.name : "";
       img.onload = function () { box.hidden = false; };
       img.onerror = function () { box.hidden = true; img.removeAttribute("src"); };
-      img.src = src;
-    }
-
-    /* the coach's Drive copy first: private, and the only one that is current */
-    if (privateImage(data, "photo", show)) return;
-
-    var named = (window.MJClientPhotos || {})[id];
-    var src = id ? (named || ("photos/" + id.toLowerCase() + ".jpg")) : "";
-    if (!src) return;
-    show(src);
+      img.src = "data:" + (result.mimeType || "image/png") + ";base64," + result.data;
+    });
   }
 
   /* A package is named in both languages wherever the page names it, the same
@@ -517,10 +479,7 @@
   function renderFiles(data) {
     filesBox.innerHTML = "";
     sayFile("");
-    var files = (data.files || []).filter(function (item) {
-      var kind = String((item && item.kind) || "").toLowerCase();
-      return kind !== "photo" && kind !== "inbody";
-    });
+    var files = data.files || [];
     if (!files.length) {
       filesSec.hidden = true;
       return;
@@ -595,6 +554,24 @@
       box.appendChild(body);
       historyBox.appendChild(box);
     });
+  }
+
+  /* The two ways into «كمّل بياناتك»: the card when the file has no
+     measurements yet, and the quiet line at the bottom for a client whose
+     numbers are there but who wants to add or refresh them. */
+  function renderDetailsEntry(data) {
+    var periods = (data && data.periods) || [];
+    var latest = periods[0] || {};
+    /* no measurements yet and he has not sent the second half: ask him once,
+       then stop asking — the numbers reach the coach, not this page */
+    var incomplete = (!periods.length || !latest.weight || !latest.height) && !(data && data.detailsDone);
+    var href = "details.html" + (currentCode ? "?code=" + encodeURIComponent(currentCode) : "");
+    var card = document.getElementById("missingSec");
+    var button = document.getElementById("missingBtn");
+    var link = document.getElementById("detailsLink");
+    if (button) button.href = href;
+    if (link) link.href = href;
+    if (card) card.hidden = !incomplete;
   }
 
   function renderPrivacy(data) {
@@ -908,6 +885,7 @@
     renderFiles(data);
     renderCover(data);
     if (window.MJUpsell) window.MJUpsell.render(data.package || data.packageLabel || "");
+    renderDetailsEntry(data);
     renderPrivacy(data);
   }
 

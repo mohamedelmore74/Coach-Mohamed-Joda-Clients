@@ -91,8 +91,12 @@ window.MJUpload = (() => {
       const spec = extra[id];
       if (!isRequired(id, spec)) return;
       if (files.get(id)) return;
+      /* a page that does not ask for this photo cannot require it: the
+         completion page has no payment-transfer upload, so demanding one
+         there would block a client forever */
       const input = document.getElementById(id);
-      const host = input ? input.closest(".upload-card") : null;
+      if (!input) return;
+      const host = input.closest(".upload-card");
       if (host) {
         host.classList.add("field-error");
         const error = document.createElement("small");

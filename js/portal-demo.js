@@ -61,6 +61,25 @@ window.MJPortalDemo = (function () {
       files: [
         { id: "demo-plan", label: "ملف تجريبي", kind: "plan", date: "2026-12-01", size: "0.2 ميجا" }
       ]
+    },
+    {
+      /* a client who registered and paid but never filled the second half:
+         no measurements yet, so the portal shows the «فاضل بيانات ناقصة» card */
+      code: "TJ-A-999",
+      clientId: "C-0002",
+      name: "عميل ناقص",
+      package: "انطلاقة",
+      packageLabel: "انطلاقة",
+      duration: "شهر — ديسمبر ٢٠٢٦",
+      startDate: "2026-12-01",
+      endDate: "2026-12-31",
+      isMinor: false,
+      guardianName: "",
+      paymentStatus: "مدفوع",
+      paidUntil: "ديسمبر ٢٠٢٦",
+      agreedList: "عميل تجريبي للعرض بس — مش عميل حقيقي.\nالباقة (انطلاقة) — شهر.",
+      periods: [],
+      files: []
     }
   ];
 
@@ -93,6 +112,7 @@ window.MJPortalDemo = (function () {
       cover: COVER[client.package] || [],
       periods: client.periods,
       files: client.files,
+      detailsDone: Boolean(client.detailsDone),
       minorNote: client.isMinor && client.guardianName
         ? "الصفحة دي بتاعة " + client.guardianName + " المسؤول عن " + client.name + "، والكود بيفتح الملف لصاحبه."
         : ""

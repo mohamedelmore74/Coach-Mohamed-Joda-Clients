@@ -92,10 +92,15 @@ window.MJApi = (() => {
     return call({ action: "portal", code: code });
   }
 
+  /** The picture we made for this client (portrait) or his InBody scan, as bytes. */
+  function portalPicture(code, kind) {
+    return call({ action: "portalPicture", code: code, kind: kind || "portrait" });
+  }
+
   /** Fetch one file's bytes. The server checks that the code owns the file. */
   function portalFile(code, fileId) {
     return call({ action: "portalFile", code: code, fileId: fileId });
   }
 
-  return { submit, lookup, call, portal, portalFile };
+  return { submit, lookup, call, portal, portalFile, portalPicture };
 })();

@@ -4,7 +4,7 @@
 window.MJClientNotes = {
   "C-0003": {
     inbody: {
-      scan: "photos/c-0003-inbody.jpg",
+      scan: true,
       blocks: [
         {
           h: "إيه هو InBody؟",
@@ -35,7 +35,7 @@ window.MJClientNotes = {
   },
   "C-0001": {
     inbody: {
-      scan: "photos/c-0001-inbody.jpg",
+      scan: true,
       blocks: [
         {
           h: "إيه هو InBody؟",
