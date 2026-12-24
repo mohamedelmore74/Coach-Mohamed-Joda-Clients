@@ -128,3 +128,89 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- the code that says whose file this is ---------- */
+.codebar {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(212, 175, 55, 0.06);
+  padding: 14px 16px;
+  margin: 0 0 18px;
+}
+
+.codebar label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.codebar .coderow {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.codebar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--white);
+  padding: 12px 14px;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  font-family: inherit;
+}
+
+.codebar input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.codebar .code-go {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #111111;
+  font-weight: 800;
+  font-family: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.codebar .code-go[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.codebar .codemsg {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--muted);
+  min-height: 0;
+}
+
+.codebar .codemsg.warn { color: var(--gold-2); }
+.codebar .codemsg.bad { color: var(--danger); }
+
+/* once the code is checked the box steps out of the way; the name it found
+   stays on the page so the client knows whose file he is filling */
+.codebar.done { display: none; }
+
+.wholine {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.wholine b { color: var(--gold-2); font-weight: 800; }
+.wholine .who-code { direction: ltr; letter-spacing: 0.08em; }
