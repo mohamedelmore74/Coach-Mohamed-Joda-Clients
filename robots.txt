@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /client
-Disallow: /admin
-Disallow: /details
-Disallow: /preview-missing
-
-Sitemap: https://coach-mohamed-joda-clients.vercel.app/sitemap.xml
