@@ -281,6 +281,53 @@
   /* ---------- the coach's note on one client's InBody reading ----------
      Words and the sheet come from js/client-notes.js, keyed by client id, so a
      second client gets one without the page layout moving. */
+  /* ---------- private images from the coach's Drive ----------
+     A file row with kind "photo" is the client's own picture, and one with
+     kind "inbody" is the scan of their reading. Both come through the portal,
+     which checks that the code owns them, so neither is ever a public file on
+     the site. No such row means the page behaves exactly as it did before. */
+  function fileOfKind(data, kind) {
+    var files = (data && data.files) || [];
+    for (var i = 0; i < files.length; i++) {
+      if (String((files[i] && files[i].kind) || "").toLowerCase() === kind) return files[i];
+    }
+    return null;
+  }
+
+  function privateImage(data, kind, onUrl) {
+    var item = fileOfKind(data, kind);
+    if (!item || !item.id || !currentCode || DEMO) return false;
+    Promise.resolve(window.MJApi.portalFile(currentCode, item.id)).then(function (result) {
+      if (!result || result.ok === false) return;
+      var file = result.file || {};
+      if (!file.data) return;
+      onUrl(URL.createObjectURL(toBlob(file.data, file.mimeType)));
+    }).catch(function () {});
+    return true;
+  }
+
+  function appendPrivateScan(data, host) {
+    if (!host || !fileOfKind(data, "inbody")) return false;
+    privateImage(data, "inbody", function (url) {
+      var link = document.createElement("a");
+      link.className = "inbody-scan";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      var pic = document.createElement("img");
+      pic.src = url;
+      pic.alt = "ورقة تحليل InBody";
+      var zoom = document.createElement("span");
+      zoom.className = "zoom";
+      zoom.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
+      link.appendChild(pic);
+      link.appendChild(zoom);
+      host.appendChild(link);
+      host.hidden = false;
+    });
+    return true;
+  }
+
   function renderInbodyNote(data) {
     var host = document.getElementById("inbodyNoteBlock");
     if (!host) return;
@@ -288,7 +335,10 @@
     host.hidden = true;
     var id = String((data && data.clientId) || "").trim();
     var note = ((window.MJClientNotes || {})[id] || {}).inbody;
-    if (!note || !note.blocks || !note.blocks.length) return;
+    if (!note || !note.blocks || !note.blocks.length) {
+      if (appendPrivateScan(data, host)) host.hidden = false;
+      return;
+    }
 
     note.blocks.forEach(function (block) {
       if (block.h) {
@@ -321,6 +371,7 @@
       }
     });
 
+    appendPrivateScan(data, host);
     host.hidden = false;
     var more = document.getElementById("inbodyMore");
     if (more) { more.hidden = true; more.textContent = ""; }
@@ -331,17 +382,24 @@
     var img = document.getElementById("portraitImg");
     if (!box || !img) return;
     var id = String((data && data.clientId) || "").trim();
-    var named = (window.MJClientPhotos || {})[id];
-    var src = id ? (named || ("photos/" + id.toLowerCase() + ".jpg")) : "";
 
     box.hidden = true;
     img.removeAttribute("src");
-    if (!src) return;
 
-    img.alt = data.name ? "صورة " + data.name : "";
-    img.onload = function () { box.hidden = false; };
-    img.onerror = function () { box.hidden = true; img.removeAttribute("src"); };
-    img.src = src;
+    function show(src) {
+      img.alt = data.name ? "صورة " + data.name : "";
+      img.onload = function () { box.hidden = false; };
+      img.onerror = function () { box.hidden = true; img.removeAttribute("src"); };
+      img.src = src;
+    }
+
+    /* the coach's Drive copy first: private, and the only one that is current */
+    if (privateImage(data, "photo", show)) return;
+
+    var named = (window.MJClientPhotos || {})[id];
+    var src = id ? (named || ("photos/" + id.toLowerCase() + ".jpg")) : "";
+    if (!src) return;
+    show(src);
   }
 
   /* A package is named in both languages wherever the page names it, the same
@@ -459,7 +517,10 @@
   function renderFiles(data) {
     filesBox.innerHTML = "";
     sayFile("");
-    var files = data.files || [];
+    var files = (data.files || []).filter(function (item) {
+      var kind = String((item && item.kind) || "").toLowerCase();
+      return kind !== "photo" && kind !== "inbody";
+    });
     if (!files.length) {
       filesSec.hidden = true;
       return;
