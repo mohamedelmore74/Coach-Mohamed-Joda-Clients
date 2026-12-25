@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+ "functions": {
+  "api/gas.js": {
+   "maxDuration": 30
+  }
+ },
   "trailingSlash": false,
   "redirects": [
     {
