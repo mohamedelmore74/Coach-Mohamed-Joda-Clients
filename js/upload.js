@@ -10,6 +10,24 @@ window.MJUpload = (() => {
   Object.keys(extra).forEach((id) => { labels[id] = extra[id].label; });
   const allIds = window.MJ_CONFIG.REQUIRED_PHOTOS.concat(Object.keys(extra));
 
+  /* ---------- shrinking a photo before it leaves the phone ----------
+     A camera picture is 3-8 MB. Six of them in one JSON body is far more than
+     a request may carry: our own bridge (/api/gas) is refused by the host with
+     413 above 4.5 MB, and the direct Google call gets slow and flaky on a
+     phone network. So every picture is redrawn at a sane size and re-encoded
+     as JPEG first. 1600 px on the long side at quality 0.8 keeps a body photo
+     (and an InBody report's numbers) readable while landing around 200-450 KB,
+     which puts a full six-photo registration at roughly 1-2 MB. */
+  const SHRINK = {
+    maxSide: 1600,
+    quality: 0.8,
+    targetBytes: 420 * 1024,
+    minQuality: 0.55,
+    keepUnder: 200 * 1024
+  };
+
+  let lastStats = [];
+
   function readAsDataUrl(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -27,6 +45,105 @@ window.MJUpload = (() => {
       mimeType: mimeMatch ? mimeMatch[1] : "image/jpeg",
       data: parts[1] || ""
     };
+  }
+
+  function decodeWithImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("تعذر قراءة الصورة.")); };
+      img.src = url;
+    });
+  }
+
+  /** Decode with the camera's orientation applied, not sideways. */
+  function decode(file) {
+    if (typeof createImageBitmap === "function") {
+      return createImageBitmap(file, { imageOrientation: "from-image" })
+        .catch(() => createImageBitmap(file))
+        .catch(() => decodeWithImage(file));
+    }
+    return decodeWithImage(file);
+  }
+
+  function encode(canvas, quality) {
+    return new Promise((resolve) => {
+      if (!canvas.toBlob) { resolve(null); return; }
+      canvas.toBlob((blob) => resolve(blob), "image/jpeg", quality);
+    });
+  }
+
+  function paint(source, width, height) {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    /* a PNG with transparency turns white, not black */
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(source, 0, 0, width, height);
+    return canvas;
+  }
+
+  /**
+   * One picture in, a small JPEG out. Quality is given up first, then size,
+   * until the file is under targetBytes. If the browser cannot do it, the
+   * original file is handed back untouched rather than losing the photo.
+   */
+  async function shrink(file) {
+    let source = null;
+    try {
+      source = await decode(file);
+    } catch (error) {
+      return { blob: file, original: file.size, changed: false, width: 0, height: 0 };
+    }
+    const width = source.width || source.naturalWidth || 0;
+    const height = source.height || source.naturalHeight || 0;
+    if (!width || !height) return { blob: file, original: file.size, changed: false, width: 0, height: 0 };
+
+    const longest = Math.max(width, height);
+    const alreadyFine = longest <= SHRINK.maxSide && file.size <= SHRINK.keepUnder &&
+      /^image\/(jpeg|webp)$/.test(file.type);
+    if (alreadyFine) {
+      if (source.close) { try { source.close(); } catch (error) {} }
+      return { blob: file, original: file.size, changed: false, width, height };
+    }
+
+    let scale = Math.min(1, SHRINK.maxSide / longest);
+    let quality = SHRINK.quality;
+    let blob = null;
+    let outWidth = width;
+    let outHeight = height;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      outWidth = Math.max(1, Math.round(width * scale));
+      outHeight = Math.max(1, Math.round(height * scale));
+      const canvas = paint(source, outWidth, outHeight);
+      if (!canvas) break;
+      blob = await encode(canvas, quality);
+      if (!blob) break;
+      if (blob.size <= SHRINK.targetBytes) break;
+      if (quality > SHRINK.minQuality + 0.001) {
+        quality = Math.max(SHRINK.minQuality, quality - 0.1);
+      } else {
+        scale = scale * 0.8;
+      }
+    }
+    if (source.close) { try { source.close(); } catch (error) {} }
+    if (!blob) return { blob: file, original: file.size, changed: false, width, height };
+    /* never make a file bigger than it already was */
+    if (blob.size >= file.size && file.size <= SHRINK.targetBytes) {
+      return { blob: file, original: file.size, changed: false, width, height };
+    }
+    return { blob: blob, original: file.size, changed: true, width: outWidth, height: outHeight };
+  }
+
+  function jpegName(name) {
+    const base = String(name || "photo").replace(/\.[^.]+$/, "");
+    return (base || "photo") + ".jpg";
   }
 
   function validateFile(file) {
@@ -59,11 +176,23 @@ window.MJUpload = (() => {
       return;
     }
 
-    files.set(input.id, file);
+    const entry = { file: file, shrunk: null };
+    /* start shrinking at once, so the wait is over by the time the form is
+       submitted; a failure falls back to the untouched file */
+    entry.ready = shrink(file)
+      .then((result) => { entry.shrunk = result; return result; })
+      .catch(() => null);
+    files.set(input.id, entry);
+
     if (preview) {
-      const src = await readAsDataUrl(file);
-      preview.innerHTML = `<img src="${src}" alt="معاينة ${labels[input.id]}">`;
+      const shown = await readAsDataUrl(file);
+      preview.innerHTML = `<img src="${shown}" alt="معاينة ${labels[input.id]}">`;
       preview.classList.add("has-image");
+      entry.ready.then(async (result) => {
+        if (!result || !result.blob || result.blob === file) return;
+        const small = await readAsDataUrl(result.blob);
+        preview.innerHTML = `<img src="${small}" alt="معاينة ${labels[input.id]}">`;
+      }).catch(() => {});
     }
   }
 
@@ -111,18 +240,35 @@ window.MJUpload = (() => {
 
   async function toPayload() {
     const photos = {};
+    const stats = [];
     for (const id of allIds) {
-      const file = files.get(id);
-      if (!file) continue;
-      const dataUrl = await readAsDataUrl(file);
+      const entry = files.get(id);
+      if (!entry) continue;
+      const shrunk = entry.ready ? await entry.ready : null;
+      const blob = (shrunk && shrunk.blob) || entry.file;
+      const dataUrl = await readAsDataUrl(blob);
       const parsed = parseDataUrl(dataUrl);
+      const sent = blob === entry.file ? entry.file.name : jpegName(entry.file.name);
       photos[id] = {
-        fileName: file.name,
+        fileName: sent,
         mimeType: parsed.mimeType,
         data: parsed.data
       };
+      stats.push({
+        id: id,
+        before: entry.file.size,
+        after: Math.round((parsed.data.length * 3) / 4),
+        width: shrunk ? shrunk.width : 0,
+        height: shrunk ? shrunk.height : 0
+      });
     }
+    lastStats = stats;
     return photos;
+  }
+
+  /** What each photo weighed before and after shrinking, for the console. */
+  function stats() {
+    return lastStats.map((item) => Object.assign({}, item));
   }
 
   function summary() {
@@ -132,5 +278,5 @@ window.MJUpload = (() => {
       .join("، ");
   }
 
-  return { bind, validate, toPayload, summary };
+  return { bind, validate, toPayload, summary, stats, shrink };
 })();

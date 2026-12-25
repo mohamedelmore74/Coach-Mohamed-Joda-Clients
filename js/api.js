@@ -5,9 +5,22 @@ window.MJApi = (() => {
   // second hop never lands, and the browser only sees a dead connection even
   // though the script already ran. The bridge does that hop server-side, so a
   // client's phone only has to reach this site.
+  //
+  // Which way a call goes:
+  //   - small calls (lookup, portal, portalPicture, ...) go over the bridge
+  //     first: one same-origin hop, nothing for a carrier to block.
+  //   - a registration (with its photos) goes straight to Apps Script first:
+  //     saving six photos to Drive takes longer than the bridge's own request
+  //     may run, and the browser can wait longer than the serverless function.
+  //     The bridge is still the fallback, and now fits: photos are shrunk in
+  //     the browser before they are sent (js/upload.js).
   var BRIDGE = "/api/gas";
-  var DIRECT_ATTEMPTS = 2;
+  /* The host refuses a request body over 4.5 MB with 413
+     FUNCTION_PAYLOAD_TOO_LARGE before the bridge function ever runs, so the
+     bridge is only offered a body that comfortably fits. */
+  var BRIDGE_MAX_BYTES = 3800000;
   var TIMEOUT_MS = 25000;
+  var SUBMIT_TIMEOUT_MS = 45000;
   var RETRY_DELAYS = [900, 1800];
 
   function getEndpoint() {
@@ -19,7 +32,7 @@ window.MJApi = (() => {
   }
 
   /** One POST, one response, with a hard ceiling so a hung connection ends. */
-  async function post(url, payload, timeoutMs) {
+  async function post(url, body, timeoutMs) {
     var controller = null;
     var timer = null;
     if (typeof AbortController === "function") {
@@ -30,7 +43,7 @@ window.MJApi = (() => {
       var response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload),
+        body: body,
         cache: "no-store",
         signal: controller ? controller.signal : undefined
       });
@@ -50,38 +63,61 @@ window.MJApi = (() => {
     return null;
   }
 
-  /**
-   * Ask the backend, whatever it takes: the bridge first (a plain same-origin
-   * call), then the script URL itself with a retry. A real answer - including
-   * "the code is wrong" - comes back as JSON and is never retried.
-   */
-  async function send(payload) {
-    var direct = getEndpoint();
+  /** One route, tried until it gives a real answer or runs out of attempts. */
+  async function runRoute(route, direct, body, timeoutMs, attempts) {
+    var url = route === "bridge" ? BRIDGE : direct;
     var lastError = null;
+    for (var attempt = 0; attempt < attempts; attempt++) {
+      try {
+        var hop = await post(url, body, timeoutMs);
+        var result = readJson(hop);
+        if (result) return { result: result };
+        var status = hop && hop.response ? hop.response.status : 0;
+        lastError = new Error("HTTP " + (status || "?"));
+        /* 413 means the body is too big for this route: asking again changes
+           nothing, so hand it to the other one */
+        if (status === 413) return { error: lastError, tooBig: true };
+      } catch (error) {
+        lastError = error;
+      }
+      if (attempt < attempts - 1) await wait(RETRY_DELAYS[attempt] || 1800);
+    }
+    return { error: lastError };
+  }
 
+  /**
+   * Ask the backend, whatever it takes. A real answer - including "the code is
+   * wrong" - comes back as JSON and is never retried.
+   */
+  async function send(payload, options) {
+    options = options || {};
+    var direct = getEndpoint();
     if (!direct) {
       throw new Error("لم يتم ضبط رابط Google Apps Script في ملف config.js.");
     }
 
-    try {
-      var bridged = readJson(await post(BRIDGE, payload, TIMEOUT_MS));
-      if (bridged) return bridged;
-    } catch (error) {
-      lastError = error;
+    var body = JSON.stringify(payload);
+    var fitsBridge = body.length <= BRIDGE_MAX_BYTES;
+    var order = options.preferDirect ? ["direct", "bridge"] : ["bridge", "direct"];
+    if (!fitsBridge) {
+      order = order.filter(function (route) { return route !== "bridge"; });
     }
 
-    for (var attempt = 0; attempt < DIRECT_ATTEMPTS; attempt++) {
-      try {
-        var hop = await post(direct, payload, TIMEOUT_MS);
-        var result = readJson(hop);
-        if (result) return result;
-        lastError = new Error("HTTP " + (hop && hop.response ? hop.response.status : "?"));
-      } catch (error) {
-        lastError = error;
+    var lastError = null;
+    for (var i = 0; i < order.length; i++) {
+      var route = order[i];
+      var attempts = route === "direct" && !options.preferDirect ? 2 : 1;
+      var tried = await runRoute(route, direct, body, route === "bridge" ? TIMEOUT_MS : (options.preferDirect ? SUBMIT_TIMEOUT_MS : TIMEOUT_MS), attempts);
+      if (tried.result) {
+        try { console.info("[MJ] " + (payload.action || "submit") + " sent via " + route + ", " + body.length + " bytes"); } catch (error) {}
+        return tried.result;
       }
-      if (attempt < DIRECT_ATTEMPTS - 1) await wait(RETRY_DELAYS[attempt] || 1800);
+      if (tried.error) lastError = tried.error;
     }
 
+    if (!fitsBridge) {
+      throw new Error("البيانات كبيرة على الإرسال. جرب تختار صور أصغر.");
+    }
     throw lastError || new Error("تعذر الاتصال بالسيرفر.");
   }
 
@@ -89,7 +125,7 @@ window.MJApi = (() => {
     if (window.MJ_CONFIG && window.MJ_CONFIG.SUBMISSIONS_OPEN === false) {
       return { ok: false, closed: true, message: "التسجيل مش مفتوح دلوقتي." };
     }
-    var result = await send(payload);
+    var result = await send(payload, { preferDirect: true });
     if (result.ok === false) {
       throw new Error(result.message || "تعذر إرسال البيانات.");
     }
