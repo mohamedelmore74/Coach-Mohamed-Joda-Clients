@@ -284,11 +284,20 @@ tr.on td{background:rgba(212,175,55,.07)}
     if (DEMO) return Promise.resolve(demoApi(name, args));
     var url = window.MJ_CONFIG && window.MJ_CONFIG.GOOGLE_SCRIPT_URL;
     if (!url) return Promise.reject(new Error("NOT_CONFIGURED"));
-    return fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "admin", name: name, args: args })
-    }).then(function (response) { return response.json(); })
+    var body = JSON.stringify({ action: "admin", name: name, args: args });
+    // The site's own bridge first: Apps Script answers a call with a redirect to a
+    // second Google host, and on some phones that hop never lands.
+    function post(target) {
+      return fetch(target, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: body
+      }).then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      });
+    }
+    return post("/api/gas").catch(function () { return post(url); })
       .then(function (result) {
         if (result && result.ok === false && result.code === "ERR") throw new Error(result.message || "حصل خطأ.");
         return result;
