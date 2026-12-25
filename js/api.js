@@ -123,5 +123,5 @@ window.MJApi = (() => {
     return call({ action: "portalFile", code: code, fileId: fileId });
   }
 
-  return { submit, lookup, call, portal, portalFile };
+  return { submit, lookup, call, portal, portalFile, portalPicture };
 })();
