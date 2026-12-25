@@ -437,6 +437,7 @@ table.cmp td.r { color: #bdbdbd; }
 .pval{display:block;font-size:15.5px;font-weight:800;color:#f7d774;line-height:1.4}
 .pval.is-paid{color:#8fe0a8}
 .pval.is-unpaid{color:#e6b7b7}
+.pval.is-neutral{color:#cfc6b2}
 
 /* the rest of the record: a quiet list of what the client wrote, nothing invented */
 .profile{margin-top:14px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
