@@ -359,11 +359,18 @@
   function picture(kind) {
     if (!currentCode) return Promise.resolve({ ok: true, found: false });
     if (pictureCache[kind]) return pictureCache[kind];
-    var request = DEMO
-      ? Promise.resolve({ ok: true, found: false })
-      : Promise.resolve(window.MJApi.portalPicture(currentCode, kind)).catch(function () {
-        return { ok: true, found: false };
-      });
+    var request;
+    if (DEMO || !window.MJApi || typeof window.MJApi.portalPicture !== "function") {
+      request = Promise.resolve({ ok: true, found: false });
+    } else {
+      try {
+        request = Promise.resolve(window.MJApi.portalPicture(currentCode, kind)).catch(function () {
+          return { ok: true, found: false };
+        });
+      } catch (error) {
+        request = Promise.resolve({ ok: true, found: false });
+      }
+    }
     pictureCache[kind] = request;
     return request;
   }
@@ -994,9 +1001,18 @@
       currentCode = formatCode(clean);
       saveCode(currentCode);
       say("");
-      showPortal(result.portal || {});
-    }).catch(function () {
+      try {
+        showPortal(result.portal || {});
+      } catch (error) {
+        // The server answered; the page failed to draw it. Never call that a
+        // dead connection: say what it is and keep the console for the coach.
+        if (window.console && console.error) console.error("portal render failed:", error);
+        currentCode = "";
+        say("في حاجة غلط في الصفحة. كلم الكوتش على واتساب.", "bad");
+      }
+    }).catch(function (error) {
       setBusy(false);
+      if (window.console && console.error) console.error("portal open failed:", error);
       say("مش قادر أوصل للسيرفر دلوقتي. جرب تاني بعد شوية.", "warn");
     });
   }
