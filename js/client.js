@@ -979,10 +979,17 @@
     input.focus();
   }
 
+  /* A short code that starts with KA is not a client code: it belongs to the
+     private page. The server is still the one that says yes or no; this only
+     decides where the visitor waits for the answer. */
+  function looksPrivate(clean) {
+    return clean.length >= 3 && clean.indexOf("KA") === 0;
+  }
+
   function open(code) {
     if (busy) return;
     var clean = normalize(code);
-    if (clean.length !== 6 && clean.length !== 7) {
+    if (!looksPrivate(clean) && clean.length !== 6 && clean.length !== 7) {
       say("الكود ٦ حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
       return;
     }
@@ -995,6 +1002,10 @@
       setBusy(false);
       if (!result || result.ok === false) {
         var reason = (result && result.code) || "AUTH";
+        if (looksPrivate(clean) && reason !== "RATE") {
+          window.location.assign("/private?c=" + encodeURIComponent(clean));
+          return;
+        }
         say((result && result.message) || "الكود مش صح. اتأكد منه، أو كلم الكوتش.", reason === "RATE" ? "warn" : "bad");
         return;
       }
