@@ -324,7 +324,7 @@
   function appendBody(item, letter) {
     if (item.querySelector(".letter-body")) return;
     var body = el("div", "letter-body");
-    String(letter.text || "").split(/\n{2,}/).forEach(function (block) {
+    String(letter.text || "").split(/\n+/).forEach(function (block) {
       if (block.trim()) body.appendChild(el("p", null, block.trim()));
     });
 
