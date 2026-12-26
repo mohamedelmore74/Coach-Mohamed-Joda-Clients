@@ -79,8 +79,8 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const expected = normalize(process.env.KABER_ENTRY_CODE || "");
-  const payloadKey = String(process.env.KABER_PAYLOAD_KEY || "").trim();
+  const expected = normalize(process.env.PRIVATE_ENTRY_CODE || "");
+  const payloadKey = String(process.env.PRIVATE_PAYLOAD_KEY || "").trim();
   if (!expected || payloadKey.length < 32) {
     res.status(503).json({ ok: false, code: "UNAVAILABLE" });
     return;

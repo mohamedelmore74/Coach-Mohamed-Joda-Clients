@@ -8,9 +8,9 @@
 
   var API_URL = "/api/private";
   var PAYLOAD_URL = "/private/payload.bin";
-  var CODE_KEY = "kaber.code";
-  var OPENED_KEY = "kaber.opened";
-  var STAR_KEY = "kaber.stars";
+  var CODE_KEY = "pv.code";
+  var OPENED_KEY = "pv.opened";
+  var STAR_KEY = "pv.stars";
 
   var boot = document.getElementById("boot");
   var gate = document.getElementById("gate");
