@@ -19,7 +19,7 @@ window.MJApi = (() => {
      FUNCTION_PAYLOAD_TOO_LARGE before the bridge function ever runs, so the
      bridge is only offered a body that comfortably fits. */
   var BRIDGE_MAX_BYTES = 3800000;
-  var TIMEOUT_MS = 25000;
+  var TIMEOUT_MS = 40000;
   var SUBMIT_TIMEOUT_MS = 45000;
   var RETRY_DELAYS = [900, 1800];
 
@@ -68,17 +68,24 @@ window.MJApi = (() => {
     var url = route === "bridge" ? BRIDGE : direct;
     var lastError = null;
     for (var attempt = 0; attempt < attempts; attempt++) {
+      var startedAt = Date.now();
       try {
         var hop = await post(url, body, timeoutMs);
         var result = readJson(hop);
         if (result) return { result: result };
         var status = hop && hop.response ? hop.response.status : 0;
         lastError = new Error("HTTP " + (status || "?"));
+        lastError.status = status || 0;
+        lastError.elapsed = Date.now() - startedAt;
+        lastError.route = route;
+        try { console.warn("[MJ] " + route + " attempt " + (attempt + 1) + " failed: HTTP " + (status || "?") + " in " + (Date.now() - startedAt) + "ms"); } catch (error) {}
         /* 413 means the body is too big for this route: asking again changes
            nothing, so hand it to the other one */
         if (status === 413) return { error: lastError, tooBig: true };
       } catch (error) {
         lastError = error;
+        try { error.elapsed = Date.now() - startedAt; error.route = route; } catch (e2) {}
+        try { console.warn("[MJ] " + route + " attempt " + (attempt + 1) + " threw: " + (error && error.message) + " in " + (Date.now() - startedAt) + "ms"); } catch (e3) {}
       }
       if (attempt < attempts - 1) await wait(RETRY_DELAYS[attempt] || 1800);
     }
@@ -106,7 +113,9 @@ window.MJApi = (() => {
     var lastError = null;
     for (var i = 0; i < order.length; i++) {
       var route = order[i];
-      var attempts = route === "direct" && !options.preferDirect ? 2 : 1;
+      /* the bridge is the route phones actually use: give it two retries with
+         backoff, so a slow mobile connection is not read as a failure */
+      var attempts = route === "bridge" ? 3 : (route === "direct" && !options.preferDirect ? 2 : 1);
       var tried = await runRoute(route, direct, body, route === "bridge" ? TIMEOUT_MS : (options.preferDirect ? SUBMIT_TIMEOUT_MS : TIMEOUT_MS), attempts);
       if (tried.result) {
         try { console.info("[MJ] " + (payload.action || "submit") + " sent via " + route + ", " + body.length + " bytes"); } catch (error) {}

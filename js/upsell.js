@@ -6,6 +6,15 @@
    already included.
    ============================================================ */
 (function () {
+  /* Data can arrive as a list, as an object keyed by name, or as a single
+     string. Never let a shape difference kill the page: read it as a list. */
+  function asArray(value) {
+    if (Array.isArray(value)) return value;
+    if (value && typeof value === "object") return Object.keys(value).map(function (k) { return value[k]; });
+    if (typeof value === "string" && value) return [value];
+    return [];
+  }
+
   "use strict";
 
   var box = document.getElementById("upkgs");
@@ -41,7 +50,7 @@
 
     var list = document.createElement("ul");
     list.className = "ufeats";
-    ((item.features) || []).forEach(function (text) {
+    asArray(item.features).forEach(function (text) {
       var li = document.createElement("li");
       li.textContent = text;
       list.appendChild(li);

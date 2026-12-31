@@ -1,0 +1,270 @@
+.ab {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.ab-lead {
+  margin: 26px 0 14px;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 700;
+  color: #f2e6bf;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.ab-para {
+  margin: 0 auto 16px;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 2.1;
+  color: #cfc6b2;
+  text-align: center;
+}
+
+.ab-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 30px 0 10px;
+}
+
+.ab-card {
+  padding: 22px 18px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  text-align: center;
+}
+
+.ab-ico {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #d4af37;
+  font-size: 17px;
+}
+
+.ab-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #f4e8c4;
+}
+
+.ab-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #b7ae9a;
+}
+
+.ab-cred {
+  margin-top: 30px;
+}
+
+.cred-groups {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.cred-group {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 9px 22px;
+  align-items: start;
+  padding: 13px 17px;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.035);
+}
+
+.cg-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 1px;
+}
+
+.cg-head::before {
+  content: "";
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d4af37;
+}
+
+.cg-label {
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: #d4af37;
+}
+
+.cg-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 22px;
+}
+
+.cg-items li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 13px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #d8cfba;
+  text-align: right;
+}
+
+.cg-items li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.55);
+}
+
+.cred-name {
+  color: #d8cfba;
+}
+
+.cred-en {
+  font-size: 10.5px;
+  line-height: 1.55;
+  font-weight: 300;
+  color: #8e8877;
+  letter-spacing: 0.035em;
+  direction: ltr;
+  text-align: right;
+}
+
+.cred-meta {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #a89050;
+  letter-spacing: 0.01em;
+}
+
+.ab-cred + .ctarow { margin-top: 26px; }
+
+@media (max-width: 620px) {
+  .cred-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px 14px;
+  }
+
+  .cg-items {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+
+/* portrait beside the intro */
+.ab-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 352px) minmax(0, 1fr);
+  gap: 38px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+.ab-photo {
+  margin: 0;
+  position: relative;
+}
+
+.ab-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ab-intro-text .ab-lead {
+  margin-top: 0;
+  font-size: clamp(19px, 2.1vw, 23px);
+  line-height: 1.85;
+  text-align: start;
+}
+
+.ab-intro-text .ab-para {
+  font-size: 16.5px;
+  line-height: 2.05;
+  text-align: start;
+}
+
+@media (max-width: 760px) {
+  .ab-intro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ab-photo {
+    max-width: 92%;
+    margin: 0 auto;
+  }
+
+  .ab-intro-text .ab-lead,
+  .ab-intro-text .ab-para {
+    text-align: center;
+  }
+
+  .ab-intro-text .ab-lead {
+    font-size: 20px;
+    line-height: 1.8;
+  }
+
+  .ab-intro-text .ab-para {
+    font-size: 15.5px;
+    line-height: 2;
+  }
+}
+
+/* closing line beside his name */
+.fend {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.fend .fname {
+  width: auto;
+}
+
+.fdot {
+  color: rgba(212, 175, 55, 0.55);
+  font-size: 9px;
+}
+
+.fclosing {
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #a89050;
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .fend { gap: 8px; }
+  .fclosing { font-size: 9.5px; letter-spacing: 0.18em; }
+}

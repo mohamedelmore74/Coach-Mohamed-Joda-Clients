@@ -1,0 +1,146 @@
+/* background music button: bottom right, out of the way of everything */
+.music-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, .45);
+  background: rgba(15, 15, 15, .82);
+  color: #d4af37;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.music-btn:hover { border-color: #f7d774; color: #f7d774; }
+.music-btn:active { transform: scale(.94); }
+.music-btn svg { display: block; }
+
+.music-slash {
+  position: absolute;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  border-radius: 2px;
+  transition: opacity 160ms ease;
+}
+
+.music-btn.on .music-slash { opacity: 0; }
+
+.music-btn.on {
+  border-color: rgba(247, 215, 116, .75);
+  color: #f7d774;
+  animation: music-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, .28); }
+  50% { box-shadow: 0 0 0 7px rgba(212, 175, 55, 0); }
+}
+
+@media (max-width: 640px) {
+  .music-btn { width: 40px; height: 40px; bottom: 12px; right: 12px; }
+}
+
+/* the credit the licence requires: small, in the footer, next to nothing else */
+.music-credit {
+  margin: 6px 0 0;
+  text-align: center;
+  color: #9a9a9a;
+  font-size: .7rem;
+  line-height: 1.6;
+}
+
+.music-credit a {
+  color: #b9a86a;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 168, 106, .35);
+}
+
+
+/* the credit sits alone at the very bottom, under the links, and stays quiet */
+.music-credit {
+  margin: 22px auto 0;
+  padding-top: 12px;
+  max-width: 860px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  line-height: 1.9;
+  color: #7d7768;
+  text-align: center;
+}
+.music-credit a { color: #9a927e; }
+
+/* while the first track is still coming in, the button says so instead of looking dead */
+.music-btn.starting { opacity: 0.75; }
+.music-btn.starting::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid rgba(212, 175, 55, 0.35);
+  border-top-color: var(--gold, #d4af37);
+  animation: music-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+@keyframes music-spin { to { transform: rotate(360deg); } }
+
+/* the way home, next to the music control, same size and quiet */
+.home-fab {
+  position: fixed;
+  right: 66px;
+  bottom: 14px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, .45);
+  background: rgba(15, 15, 15, .82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #d4af37;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.home-fab:hover, .home-fab:focus-visible { border-color: #f7d774; color: #f7d774; }
+.home-fab:active { transform: scale(.94); }
+.home-fab svg { display: block; }
+@media (max-width: 520px) {
+  /* the music control is lifted to 96px on phones, so this one sits level with it */
+  .home-fab { right: 60px; bottom: 12px; width: 40px; height: 40px; }
+}
+
+
+/* on a phone, keep the form clear of the floating column so no label runs under it */
+@media (max-width: 520px) {
+  body.in-form main#app,
+  body[data-page="details"] main#app { padding-right: 86px; }
+  body[data-page="details"] .progress-section { padding-right: 2px; }
+}
+
+/* the lane the floating controls sit in on a phone: the page scrolls behind a
+   surface instead of showing a line of text wedged between two buttons */
+@media (max-width: 520px) {
+  .dock-lane {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 62px;
+    background: #080808;
+    border-top: 1px solid rgba(212, 175, 55, .16);
+    box-shadow: 0 -12px 26px rgba(0, 0, 0, .55);
+    pointer-events: none;
+    z-index: 58;
+  }
+  .wa-fab, .music-btn, .home-fab { bottom: 11px; }
+}

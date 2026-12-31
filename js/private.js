@@ -1,16 +1,16 @@
 /**
  * The private page. The browser holds no secret: the code goes to the server,
  * the server answers with the payload key only when the code is right, and the
- * key opens the file that holds the letters and the photos.
+ * key opens the file that holds the words.
  */
 (function () {
   "use strict";
 
   var API_URL = "/api/private";
-  var PAYLOAD_URL = "/private/payload.bin";
+  var PAYLOAD_URL = "/private/payload.dc06793f.bin";
   var CODE_KEY = "pv.code";
-  var OPENED_KEY = "pv.opened";
-  var STAR_KEY = "pv.stars";
+  var START_KEY = "pv.started";
+  var READ_KEY = "pv.read";
 
   var boot = document.getElementById("boot");
   var gate = document.getElementById("gate");
@@ -19,24 +19,52 @@
   var gateBtn = document.getElementById("gateBtn");
   var gateMsg = document.getElementById("gateMsg");
   var experience = document.getElementById("experience");
-  var expName = document.getElementById("expName");
-  var expSubtitle = document.getElementById("expSubtitle");
-  var expClosing = document.getElementById("expClosing");
-  var expSignature = document.getElementById("expSignature");
-  var chain = document.getElementById("chain");
+  var heroKicker = document.getElementById("heroKicker");
+  var heroName = document.getElementById("heroName");
+  var poem = document.getElementById("poem");
+  var skyKicker = document.getElementById("skyKicker");
+  var skyPrompt = document.getElementById("skyPrompt");
+  var starRing = document.getElementById("starRing");
+  var starCounter = document.getElementById("starCounter");
+  var starCard = document.getElementById("starCard");
   var songBtn = document.getElementById("songBtn");
+  var songTitle = document.getElementById("songTitle");
+  var songNote = document.getElementById("songNote");
   var songFrame = document.getElementById("songFrame");
   var songClose = document.getElementById("songClose");
   var ambientBtn = document.getElementById("ambientBtn");
+  var ambientLabel = document.getElementById("ambientLabel");
   var ambientAudio = document.getElementById("ambientAudio");
   var quiet = document.getElementById("quiet");
   var quietMsg = document.getElementById("quietMsg");
+  var footClosing = document.getElementById("footClosing");
+  var footSign = document.getElementById("footSign");
+  var portrait = document.getElementById("portrait");
+  var portraitImg = document.getElementById("portraitImg");
 
-  var data = null;
+  var BUILD = "private 2.3.0";
+  try {
+    document.documentElement.setAttribute("data-build", BUILD);
+    if (window.console && console.info) console.info("[MJ] " + BUILD);
+  } catch (error) { /* nothing to say */ }
+
+  function tech(text) {
+    var node = document.getElementById("gateTech");
+    if (!node) return;
+    node.textContent = text || "";
+  }
+
+  function paintStamp() {
+    var stamp = document.getElementById("buildStamp");
+    if (stamp) stamp.textContent = BUILD;
+  }
+
+  var content = null;
   var busy = false;
   var songOn = false;
+  var songTried = false;
 
-  /* ---------- small helpers ---------- */
+  /* ---------- helpers ---------- */
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -45,16 +73,14 @@
     return node;
   }
 
-  function readJson(key, fallback) {
+  function readStore(key, fallback) {
     try {
       var raw = window.localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
-    } catch (error) {
-      return fallback;
-    }
+    } catch (error) { return fallback; }
   }
 
-  function writeJson(key, value) {
+  function writeStore(key, value) {
     try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* private mode */ }
   }
 
@@ -70,29 +96,33 @@
     var clean = String(hex || "").replace(/[^0-9a-fA-F]/g, "");
     if (clean.length % 2) throw new Error("KEY");
     var out = new Uint8Array(clean.length / 2);
-    for (var i = 0; i < out.length; i += 1) {
-      out[i] = parseInt(clean.substr(i * 2, 2), 16);
-    }
+    for (var i = 0; i < out.length; i += 1) out[i] = parseInt(clean.substr(i * 2, 2), 16);
     return out;
   }
 
-  // Today where she is, not where the server is.
-  function cairoToday() {
+  // Today where she is, in Cairo, not where the server is.
+  function cairoDay(offsetDays) {
+    var date = new Date(Date.now() + (offsetDays || 0) * 86400000);
     try {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Africa/Cairo",
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
-      }).format(new Date());
+      }).format(date);
     } catch (error) {
-      var now = new Date();
       return [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0")
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
       ].join("-");
     }
+  }
+
+  function dayNumber(stamp) {
+    var parts = String(stamp || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return 0;
+    return Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000;
   }
 
   function showOnly(node) {
@@ -101,23 +131,21 @@
     });
   }
 
-  /* ---------- background stars ---------- */
-
   function paintSky() {
     var sky = document.getElementById("sky");
     if (!sky) return;
-    var count = window.innerWidth < 520 ? 26 : 42;
+    var count = window.innerWidth < 520 ? 24 : 38;
     var frag = document.createDocumentFragment();
     for (var i = 0; i < count; i += 1) {
       var dot = document.createElement("i");
-      var size = Math.random() < 0.8 ? 1 : 2;
+      var size = Math.random() < 0.82 ? 1 : 2;
       dot.style.width = size + "px";
       dot.style.height = size + "px";
       dot.style.left = (Math.random() * 100).toFixed(2) + "%";
-      dot.style.top = (Math.random() * 78).toFixed(2) + "%";
+      dot.style.top = (Math.random() * 74).toFixed(2) + "%";
       dot.style.setProperty("--dur", (7 + Math.random() * 8).toFixed(1) + "s");
       dot.style.setProperty("--delay", (Math.random() * 6).toFixed(1) + "s");
-      dot.style.opacity = (0.1 + Math.random() * 0.25).toFixed(2);
+      dot.style.opacity = (0.08 + Math.random() * 0.24).toFixed(2);
       frag.appendChild(dot);
     }
     sky.replaceChildren(frag);
@@ -148,25 +176,29 @@
     if (!typed || busy) return;
     busy = true;
     if (gateBtn) gateBtn.disabled = true;
-    gateSay("بنتأكد من الكود…");
+    gateSay("نتحقّق من الكود…");
 
+    var startedAt = Date.now();
     try {
       var answer = await requestKey(typed);
       if (answer.status === 200 && answer.body.ok && answer.body.key) {
-        var content = await openPayload(answer.body.key);
+        var opened = await openPayload(answer.body.key);
         writeSession(CODE_KEY, typed);
-        render(content);
+        render(opened);
         return;
       }
       if (answer.status === 429) {
-        gateSay("حاولتي كتير. استني شوية وجربي تاني.");
-      } else if (answer.status === 401) {
-        gateSay("الكود مش صح.");
-      } else {
-        gateSay("مش قادر أفتح دلوقتي. جربي تاني بعد شوية.");
+        gateSay("حاولتِ كثيرًا. انتظري قليلًا ثم أعيدي المحاولة.");
+        tech(BUILD + " · " + ((Date.now() - startedAt) / 1000).toFixed(1) + "s · 429");
       }
+      else if (answer.status === 401) {
+        gateSay("الكود غير صحيح.");
+        tech(BUILD + " · " + ((Date.now() - startedAt) / 1000).toFixed(1) + "s · 401");
+      }
+      else gateSay("تعذّر الفتح الآن. أعيدي المحاولة بعد قليل.");
     } catch (error) {
-      gateSay("مش قادر أفتح دلوقتي. جربي تاني بعد شوية.");
+      gateSay("تعذّر الفتح الآن. أعيدي المحاولة بعد قليل.");
+      tech(BUILD + " · " + ((Date.now() - startedAt) / 1000).toFixed(1) + "s · network");
     } finally {
       busy = false;
       if (gateBtn) gateBtn.disabled = false;
@@ -179,176 +211,111 @@
     var bytes = new Uint8Array(await response.arrayBuffer());
     if (bytes.length < 30) throw new Error("PAYLOAD");
 
-    var iv = bytes.slice(0, 12);
-    var sealed = bytes.slice(12);
     var key = await window.crypto.subtle.importKey(
-      "raw",
-      hexToBytes(keyHex),
-      { name: "AES-GCM" },
-      false,
-      ["decrypt"]
+      "raw", hexToBytes(keyHex), { name: "AES-GCM" }, false, ["decrypt"]
     );
-    var plain = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, sealed);
+    var plain = await window.crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.slice(12)
+    );
     return JSON.parse(new TextDecoder("utf-8").decode(plain));
   }
 
   /* ---------- rendering ---------- */
 
-  function render(content) {
-    data = content;
-    if (expName) expName.textContent = content.name || "";
-    if (expSubtitle) expSubtitle.textContent = content.subtitle || "";
-    if (expClosing) expClosing.textContent = content.closing || "";
-    if (expSignature) expSignature.textContent = content.signature || "";
-    document.title = content.title || "حاجة خاصة";
+  function render(data) {
+    content = data;
+    document.title = data.title || "حاجة خاصة";
 
-    var today = cairoToday();
-    var opened = readJson(OPENED_KEY, []);
-    var stars = readJson(STAR_KEY, {});
-    var letters = Array.isArray(content.letters) ? content.letters : [];
+    if (heroKicker) heroKicker.textContent = data.kicker || "";
+    if (heroName) heroName.textContent = data.name || "";
 
-    chain.replaceChildren();
-    letters.forEach(function (letter, index) {
-      chain.appendChild(buildLetter(letter, index, today, opened, stars));
+    poem.replaceChildren();
+    (Array.isArray(data.poem) ? data.poem : []).forEach(function (line) {
+      if (line && line.trim()) poem.appendChild(el("p", null, line.trim()));
     });
 
-    showOnly(experience);
-    wireQuietStar(content.hiddenMessage || "");
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
+    if (skyKicker) skyKicker.textContent = (data.sky && data.sky.kicker) || "";
+    if (skyPrompt) skyPrompt.textContent = (data.sky && data.sky.prompt) || "";
 
-  function lockIcon() {
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.6");
-    svg.setAttribute("aria-hidden", "true");
-    var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    rect.setAttribute("x", "5");
-    rect.setAttribute("y", "11");
-    rect.setAttribute("width", "14");
-    rect.setAttribute("height", "9");
-    rect.setAttribute("rx", "2");
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", "M8 11V8a4 4 0 0 1 8 0v3");
-    svg.appendChild(rect);
-    svg.appendChild(path);
-    return svg;
-  }
+    buildStars(Array.isArray(data.stars) ? data.stars : []);
 
-  function buildLetter(letter, index, today, opened, stars) {
-    var item = el("li", "letter");
-    item.setAttribute("data-date", letter.date || "");
-    item.style.animationDelay = Math.min(index * 0.12, 0.6) + "s";
+    if (songTitle) songTitle.textContent = (data.song && data.song.title) || "";
+    if (songNote) songNote.textContent = (data.song && data.song.note) || "";
 
-    item.appendChild(el("span", "letter-date", letter.label || letter.date || ""));
+    if (footClosing) footClosing.textContent = data.closing || "";
+    if (footSign) footSign.textContent = data.signature || "";
 
-    var isUnlocked = String(today) >= String(letter.date || "");
-    var wasOpened = opened.indexOf(letter.date) !== -1;
-
-    if (!isUnlocked) {
-      item.classList.add("is-locked");
-      var lockRow = el("p", "letter-lock");
-      lockRow.appendChild(lockIcon());
-      lockRow.appendChild(el("span", null, "لسه مقفولة"));
-      item.appendChild(lockRow);
-      return item;
+    var photos = data.photos || {};
+    if (portrait && portraitImg && photos.her) {
+      portraitImg.src = photos.her;
+      portraitImg.alt = "";
+      portrait.hidden = false;
     }
 
-    if (wasOpened) item.classList.add("is-open");
+    wireQuietStar(data.hiddenMessage || "");
+    showOnly(experience);
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (!songTried) {
+      songTried = true;
+      window.setTimeout(startSong, 900);
+    }
+  }
 
-    var lit = wasOpened ? 3 : Number(stars[letter.date] || 0);
-    var starRow = el("div", "letter-stars");
-    starRow.setAttribute("role", "group");
-    starRow.setAttribute("aria-label", "تلات نجوم لرسالة " + (letter.label || ""));
+  function earnedStars() {
+    var started = readStore(START_KEY, "");
+    var today = cairoDay(0);
+    if (!started) {
+      started = today;
+      writeStore(START_KEY, started);
+    }
+    var days = Math.max(1, dayNumber(today) - dayNumber(started) + 1);
+    return Math.max(0, days * 3);
+  }
 
-    var lines = Array.isArray(letter.stars) ? letter.stars : [];
-    var message = el("p", "star-line", "");
-    message.hidden = true;
-    message.setAttribute("role", "status");
-    message.setAttribute("aria-live", "polite");
+  function buildStars(lines) {
+    if (!starRing) return;
+    var total = lines.length;
+    if (!total) return;
+    var earned = Math.min(earnedStars(), total);
+    var read = readStore(READ_KEY, []);
+    starRing.replaceChildren();
+    if (starCard) {
+      starCard.hidden = true;
+      starCard.textContent = "";
+    }
 
-    for (var i = 0; i < 3; i += 1) {
-      (function (position) {
-        var button = el("button", "star" + (position < lit ? " is-lit" : ""), "✦");
+    for (var i = 0; i < total; i += 1) {
+      (function (index) {
+        var angle = (-90 + index * (360 / total)) * (Math.PI / 180);
+        var button = el("button", "star" + (index < earned ? " is-lit" : ""), index < earned ? "✦" : "✧");
         button.type = "button";
-        button.setAttribute("aria-label", "نجمة " + (position + 1) + " من ٣");
-        if (position < lit) button.setAttribute("aria-pressed", "true");
-        button.addEventListener("click", function () {
-          var count = Number(stars[letter.date] || 0);
-          var alreadyOpen = item.classList.contains("is-open");
-          if (!alreadyOpen) {
-            if (position > count) return;
-            if (position === count) {
-              count += 1;
-              stars[letter.date] = count;
-              writeJson(STAR_KEY, stars);
+        button.style.left = (50 + 44 * Math.cos(angle)).toFixed(2) + "%";
+        button.style.top = (50 + 38 * Math.sin(angle)).toFixed(2) + "%";
+        button.setAttribute("aria-label", index < earned ? "نجمة مضاءة" : "نجمة لم تُفتح بعد");
+        if (index >= earned) button.disabled = true;
+
+        if (index < earned) {
+          if (read.indexOf(index) !== -1) button.classList.add("is-read");
+          button.addEventListener("click", function () {
+            if (starCard && lines[index]) {
+              starCard.textContent = lines[index];
+              starCard.hidden = false;
             }
-          }
-          button.classList.add("is-lit");
-          button.setAttribute("aria-pressed", "true");
-          if (lines[position]) {
-            message.textContent = lines[position];
-            message.hidden = false;
-          }
-          var hintLine = item.querySelector(".letter-hint");
-          if (hintLine) hintLine.remove();
-          if (!alreadyOpen && count >= 3) openLetter(item, letter, opened);
-        });
-        starRow.appendChild(button);
+            button.classList.add("is-read");
+            if (read.indexOf(index) === -1) {
+              read.push(index);
+              writeStore(READ_KEY, read);
+            }
+          });
+        }
+        starRing.appendChild(button);
       })(i);
     }
 
-    item.appendChild(starRow);
-    if (!wasOpened) item.appendChild(el("p", "letter-hint", "دوسي على التلات نجوم، والرسالة تفتح."));
-    item.appendChild(message);
-
-    if (wasOpened) appendBody(item, letter);
-    return item;
-  }
-
-  function openLetter(item, letter, opened) {
-    if (item.classList.contains("is-open")) return;
-    item.classList.add("is-open");
-    var hint = item.querySelector(".letter-hint");
-    if (hint) hint.remove();
-    appendBody(item, letter);
-
-    if (opened.indexOf(letter.date) === -1) {
-      opened.push(letter.date);
-      writeJson(OPENED_KEY, opened);
+    if (starCounter) {
+      var left = total - earned;
+      starCounter.textContent = left > 0 ? "ثلاثٌ تنتظر الغد." : "";
     }
-  }
-
-  function appendBody(item, letter) {
-    if (item.querySelector(".letter-body")) return;
-    var body = el("div", "letter-body");
-    String(letter.text || "").split(/\n+/).forEach(function (block) {
-      if (block.trim()) body.appendChild(el("p", null, block.trim()));
-    });
-
-    if (letter.photo && data && data.photos && data.photos[letter.photo]) {
-      var figure = el("figure", "letter-photo");
-      var img = document.createElement("img");
-      img.src = data.photos[letter.photo];
-      img.alt = letter.photoAlt || "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      figure.appendChild(img);
-      body.appendChild(figure);
-    }
-
-    if (letter.nextLabel) {
-      var next = el("p", "letter-next");
-      next.appendChild(document.createTextNode("الرسالة اللي بعدها: "));
-      next.appendChild(el("b", null, letter.nextLabel));
-      body.appendChild(next);
-    } else {
-      body.appendChild(el("p", "letter-next", "مفيش رسالة بعد كده."));
-    }
-
-    item.appendChild(body);
   }
 
   /* ---------- hidden star ---------- */
@@ -389,7 +356,7 @@
     quiet.addEventListener("contextmenu", function (event) { event.preventDefault(); });
   }
 
-  /* ---------- song and background music ---------- */
+  /* ---------- music ---------- */
 
   function stopAmbient() {
     if (!ambientAudio) return;
@@ -397,54 +364,141 @@
     if (ambientBtn) ambientBtn.setAttribute("aria-pressed", "false");
   }
 
+  /* The song opens at the start of the track. The
+     page asks it to start there by itself; a browser that blocks sound on its
+     own leaves the player sitting at that same second, and the first tap
+     anywhere on the page starts it there too. Nothing ever starts at 0:00. */
+  var SONG_START_SEC = 24;
+  var songPlayer = null;
+  var songApi = null;
+
+  function loadSongApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (songApi) return songApi;
+    songApi = new Promise(function (resolve, reject) {
+      var prior = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prior === "function") { try { prior(); } catch (error) { /* theirs */ } }
+        resolve();
+      };
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      tag.onerror = function () { reject(new Error("api")); };
+      document.head.appendChild(tag);
+    });
+    return songApi;
+  }
+
+  function playFromVerse() {
+    if (!songPlayer) return;
+    try {
+      if (typeof songPlayer.seekTo === "function") songPlayer.seekTo(SONG_START_SEC, true);
+      if (typeof songPlayer.playVideo === "function") songPlayer.playVideo();
+    } catch (error) { /* the player keeps its own controls */ }
+  }
+
   function startSong() {
-    if (!songFrame || songOn) return;
+    if (!songFrame) return;
     stopAmbient();
-    if (ambientBtn) ambientBtn.disabled = true;
     songOn = true;
-    songBtn.hidden = true;
+    if (songBtn) songBtn.hidden = true;
     songFrame.replaceChildren();
-    var frame = document.createElement("iframe");
-    frame.title = "خليك جنبي — هيثم شاكر";
-    frame.src = "https://www.youtube-nocookie.com/embed/YT4EQHuYEvk?autoplay=1&start=238&rel=0&modestbranding=1&playsinline=1";
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.loading = "lazy";
-    songFrame.appendChild(frame);
+    var host = document.createElement("div");
+    host.className = "song-host";
+    songFrame.appendChild(host);
     songFrame.hidden = false;
-    songClose.hidden = false;
+    if (songClose) songClose.hidden = false;
+
+    loadSongApi().then(function () {
+      songPlayer = new window.YT.Player(host, {
+        videoId: "YT4EQHuYEvk",
+        playerVars: {
+          start: SONG_START_SEC,
+          autoplay: 1,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: function () { playFromVerse(); }
+        }
+      });
+      /* a blocked autoplay is finished by the first real tap, at the same second */
+      document.addEventListener("pointerdown", function once() {
+        document.removeEventListener("pointerdown", once, true);
+        playFromVerse();
+      }, true);
+    }).catch(function () {
+      var frame = document.createElement("iframe");
+      frame.title = "خليك جنبي — هيثم شاكر";
+      frame.src = "https://www.youtube-nocookie.com/embed/YT4EQHuYEvk?autoplay=1&start=" + SONG_START_SEC + "&rel=0&modestbranding=1&playsinline=1";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      if (host.parentNode) host.parentNode.replaceChild(frame, host);
+    });
   }
 
   function closeSong() {
     if (!songFrame) return;
+    if (songPlayer) {
+      try { if (typeof songPlayer.destroy === "function") songPlayer.destroy(); } catch (error) { /* gone */ }
+      songPlayer = null;
+    }
     songFrame.replaceChildren();
     songFrame.hidden = true;
     songClose.hidden = true;
     songBtn.hidden = false;
     songOn = false;
-    if (ambientBtn) ambientBtn.disabled = false;
   }
 
   function toggleAmbient() {
     if (!ambientAudio || !ambientBtn) return;
+    if (songOn) closeSong();
     if (!ambientAudio.src) ambientAudio.src = "assets/audio/mj-ambient-lite.mp3";
     if (ambientAudio.paused) {
       ambientAudio.volume = 0.16;
       ambientAudio.play().then(function () {
         ambientBtn.setAttribute("aria-pressed", "true");
+        if (ambientLabel) ambientLabel.textContent = "إيقاف الموسيقى الهادئة";
       }).catch(function () {
         ambientBtn.setAttribute("aria-pressed", "false");
       });
     } else {
       stopAmbient();
+      if (ambientLabel) ambientLabel.textContent = "تشغيل الموسيقى الهادئة";
     }
   }
 
   /* ---------- boot ---------- */
 
+  // Nothing decrypted stays behind when the tab is closed: drop the data and
+  // empty the page. A back/forward restore (bfcache) keeps it, so she can
+  // still go back to it inside the same tab.
+  function forget() {
+    content = null;
+    [poem, starCard, quietMsg, heroName, heroKicker, footClosing, footSign].forEach(function (node) {
+      if (node) node.replaceChildren();
+    });
+    [portraitImg].forEach(function (img) {
+      if (img) img.removeAttribute("src");
+    });
+    if (starRing) starRing.replaceChildren();
+  }
+
+  function wireForget() {
+    window.addEventListener("pagehide", function (event) {
+      if (!event.persisted) forget();
+    });
+    window.addEventListener("beforeunload", forget);
+  }
+
   function start() {
+    paintStamp();
     paintSky();
+    wireForget();
     if (songBtn) songBtn.addEventListener("click", startSong);
     if (songClose) songClose.addEventListener("click", closeSong);
     if (ambientBtn) ambientBtn.addEventListener("click", toggleAmbient);
@@ -460,7 +514,6 @@
     var fromSession = readSession(CODE_KEY);
 
     if (fromUrl) {
-      // The code is used once, then taken out of the address bar.
       try {
         var clean = new URL(window.location.href);
         clean.searchParams.delete("c");

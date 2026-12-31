@@ -115,8 +115,7 @@
   function normalizeCode(value) {
     var raw = String(value == null ? "" : value)
       .toUpperCase()
-      .replace(/[^A-Z0-9]/g, "")
-      .slice(0, 7);
+      .replace(/[^A-Z0-9]/g, "");
     var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
     var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
     return letters + digits;

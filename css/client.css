@@ -470,3 +470,37 @@ table.cmp td.r { color: #bdbdbd; }
   margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted2)
 }
 .details-line a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4)}
+
+
+/* the small line under a gate message: bundle, seconds, what answered */
+.tech {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.32);
+  direction: ltr;
+  text-align: center;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.build-stamp {
+  margin: 0.6rem 0 0;
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.22);
+  text-align: center;
+  direction: ltr;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+
+/* the plain version of a client's page, when the full one cannot be drawn */
+.plain-fallback {
+  padding: 1.2rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: right;
+}
+.plain-fallback h2 { margin: 0 0 0.4rem; font-size: 1.3rem; font-weight: 600; }
+.plain-fallback p { margin: 0.5rem 0; line-height: 1.9; }
+.plain-fallback ul { margin: 0.7rem 0; padding-inline-start: 1.1rem; line-height: 2; }
+.plain-fallback a { display: inline-block; margin-top: 0.6rem; }

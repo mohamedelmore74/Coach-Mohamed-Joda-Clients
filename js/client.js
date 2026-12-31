@@ -6,6 +6,28 @@
 (function () {
   "use strict";
 
+  /* Server data can arrive as a list, an object keyed by name, or a single
+     string. Read it as a list rather than throwing on a shape difference. */
+  function asArray(value) {
+    if (Array.isArray(value)) return value;
+    if (value && typeof value === "object") return Object.keys(value).map(function (k) { return value[k]; });
+    if (typeof value === "string" && value) return [value];
+    return [];
+  }
+
+
+  /* Which bundle this phone is running: readable from the console, and on the
+     html element, so a device that misbehaves can be identified in one look. */
+  var BUILD = "client 3.6.0";
+  try {
+    document.documentElement.setAttribute("data-build", BUILD);
+    window.setTimeout(function () {
+      var stamp = document.getElementById("buildStamp");
+      if (stamp) stamp.textContent = BUILD;
+    }, 0);
+    if (window.console && console.info) console.info("[MJ] " + BUILD);
+  } catch (error) { /* nothing to say */ }
+
   var DEMO = /[?&]demo=1\b/.test(window.location.search);
   var STORE_KEY = "mj_portal_code";
 
@@ -171,11 +193,27 @@
       .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
     var raw = typed
       .toUpperCase()
-      .replace(/[^A-Z0-9]/g, "")
-      .slice(0, 7);
+      .replace(/[^A-Z0-9]/g, "");
     var letters = raw.slice(0, 3).replace(/0/g, "O").replace(/1/g, "I");
     var digits = raw.slice(3).replace(/O/g, "0").replace(/I/g, "1");
     return letters + digits;
+  }
+
+  /* Only spacing, separators and case are cleaned here: a letter in the code
+     stays that letter, so a code that carries an O or a K is not rewritten. */
+  function flat(value) {
+    var typed = String(value == null ? "" : value)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    return typed.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  /* The client code reads XX-X-XXX while it is typed. The private page's code
+     is left exactly as typed. */
+  function groupCode(value) {
+    var raw = flat(value);
+    if (raw.length === 6 || raw.length === 7) return raw.slice(0, 2) + "-" + raw.slice(2, 3) + "-" + raw.slice(3);
+    return raw;
   }
 
   function formatCode(value) {
@@ -206,6 +244,14 @@
   function forgetCode() {
     try { window.localStorage.removeItem(STORE_KEY); } catch (error) {}
     try { window.sessionStorage.removeItem(STORE_KEY); } catch (error) {}
+  }
+
+  /* One small line under the message: bundle, seconds, and what answered. It is
+     what makes a screenshot from a phone readable without the console. */
+  function tech(text) {
+    var node = document.getElementById("gateTech");
+    if (!node) return;
+    node.textContent = text || "";
   }
 
   function say(text, kind) {
@@ -315,7 +361,7 @@
         head.textContent = block.h;
         host.appendChild(head);
       }
-      (block.p || []).forEach(function (line) {
+      asArray(block.p).forEach(function (line) {
         var para = document.createElement("p");
         para.textContent = line;
         host.appendChild(para);
@@ -762,7 +808,7 @@
   function renderHistory(periods) {
     var host = document.getElementById("history");
     if (!host) return;
-    var rows = (periods || []).filter(function (p) {
+    var rows = asArray(periods).filter(function (p) {
       return String(p.weight || "") || String(p.height || "");
     });
     host.innerHTML = "";
@@ -810,7 +856,7 @@
     var note = document.getElementById("inbodyNote");
     if (!sec || !latestBox || !deltaBox) return;
 
-    var rows = (periods || []).filter(function (p) {
+    var rows = asArray(periods).filter(function (p) {
       return INBODY.some(function (m) { return numInbody(p[m.key]) !== null; });
     });
     if (!rows.length) { sec.hidden = true; return; }
@@ -979,47 +1025,195 @@
     input.focus();
   }
 
-  /* A short code that starts with KA is not a client code: it belongs to the
-     private page. The server is still the one that says yes or no; this only
-     decides where the visitor waits for the answer. */
-  function looksPrivate(clean) {
-    return clean.length >= 3 && clean.indexOf("KA") === 0;
+  /* If drawing the full page fails, the client still gets his own page: his
+     name, his package, his dates, his numbers, and a way to reach the coach.
+     Nothing on the server is needed for this - the record is already here. */
+  function showPlain(data, failure) {
+    try {
+      currentCode = "";
+      gate.hidden = true;
+      portal.hidden = false;
+      portal.replaceChildren();
+
+      var wrap = document.createElement("div");
+      wrap.className = "plain-fallback";
+
+      var title = document.createElement("h2");
+      title.textContent = data.name || "";
+      wrap.appendChild(title);
+
+      var bits = [];
+      if (data.packageLabel || data.package) bits.push(String(data.packageLabel || data.package));
+      if (data.duration) bits.push(String(data.duration));
+      if (data.startDate) bits.push("بدأ " + String(data.startDate));
+      if (data.endDate) bits.push("لـ " + String(data.endDate));
+      if (bits.length) {
+        var sub = document.createElement("p");
+        sub.textContent = bits.join(" · ");
+        wrap.appendChild(sub);
+      }
+
+      var period = (data.periods && data.periods[0]) || null;
+      if (period) {
+        var list = document.createElement("ul");
+        [["الوزن", period.weight, "كجم"], ["الدهون", period.bodyFat, "%"], ["الطول", period.height, "سم"],
+         ["الوسط", period.waist, "سم"], ["البطن", period.abdomen, "سم"], ["الذراع", period.arm, "سم"]]
+          .forEach(function (row) {
+            if (row[1] === undefined || row[1] === null || row[1] === "") return;
+            var li = document.createElement("li");
+            li.textContent = row[0] + ": " + row[1] + " " + row[2];
+            list.appendChild(li);
+          });
+        if (list.children.length) wrap.appendChild(list);
+      }
+
+      if (data.advice) {
+        var advice = document.createElement("p");
+        advice.textContent = String(data.advice);
+        wrap.appendChild(advice);
+      }
+
+      var note = document.createElement("p");
+      note.textContent = "دي نسخة مبسّطة من صفحتك. لو ناقصك حاجة، كلم الكوتش على واتساب.";
+      wrap.appendChild(note);
+
+      /* what broke, in Latin letters, so a screenshot of this page tells us the
+         whole story without a console */
+      if (failure) {
+        var techLine = document.createElement("p");
+        techLine.className = "tech";
+        techLine.setAttribute("dir", "ltr");
+        techLine.textContent = failure;
+        wrap.appendChild(techLine);
+      }
+
+      var link = document.createElement("a");
+      link.href = "https://wa.me/201069856507";
+      link.textContent = "كلم الكوتش";
+      wrap.appendChild(link);
+
+      portal.appendChild(wrap);
+    } catch (error) {
+      if (window.console && console.error) console.error("plain render failed:", error);
+    }
+  }
+
+  /* One exact question before anything else: is this the private page's own
+     code? The server holds that code; this file never does. A yes goes to the
+     private page, a no goes to the client portal exactly as it always has. */
+  /* If the portal module did not arrive with the page, ask for it once more
+     before giving up: a half-loaded page must not look like a broken account. */
+  function ensureApi() {
+    if (DEMO || (window.MJApi && typeof window.MJApi.portal === "function")) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var tag = document.createElement("script");
+      tag.src = "js/api.0e409c50.js";
+      tag.onload = function () { resolve(); };
+      tag.onerror = function () { resolve(); };
+      document.head.appendChild(tag);
+      window.setTimeout(resolve, 4000);
+    });
+  }
+
+  function isPrivateCode(value) {
+    if (DEMO) return Promise.resolve(false);
+    return fetch("/api/entry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: value }),
+      cache: "no-store",
+      credentials: "same-origin"
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; });
+    }).then(function (body) {
+      return !!(body && body.match);
+    });
   }
 
   function open(code) {
     if (busy) return;
+    var typed = flat(code);
+    if (!typed) {
+      say("اكتب الكود اللي وصلك.", "warn");
+      return;
+    }
+    setBusy(true);
+    say("بندور على كودك…");
+    ensureApi().then(function () {
+      return isPrivateCode(typed);
+    }).then(function (mine) {
+      if (mine) {
+        input.value = typed;
+        /* the code travels in this tab only: it is never written into a URL,
+           so it cannot land in a history entry or a referrer */
+        try { window.sessionStorage.setItem("pv.code", typed); } catch (error) { /* private mode */ }
+        window.location.assign("/private");
+        return;
+      }
+      openClient(code);
+    }).catch(function () {
+      openClient(code);
+    });
+  }
+
+  function openClient(code) {
     var clean = normalize(code);
-    if (!looksPrivate(clean) && clean.length !== 6 && clean.length !== 7) {
+    if (clean.length !== 6 && clean.length !== 7) {
+      setBusy(false);
       say("الكود ٦ حروف وأرقام. اتأكد إنك كتبته كله.", "warn");
       return;
     }
     input.value = formatCode(clean);
-    setBusy(true);
-    say("بندور على كودك…");
 
+    var startedAt = Date.now();
     var request = DEMO ? window.MJPortalDemo.request(clean) : window.MJApi.portal(clean);
     Promise.resolve(request).then(function (result) {
+      var elapsed = Date.now() - startedAt;
+      if (!result) {
+        say("مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.", "warn");
+        tech(BUILD + " · " + (elapsed / 1000).toFixed(1) + "s · no answer");
+        setBusy(false);
+        return;
+      }
       setBusy(false);
-      if (!result || result.ok === false) {
-        var reason = (result && result.code) || "AUTH";
-        if (looksPrivate(clean) && reason !== "RATE") {
-          window.location.assign("/private?c=" + encodeURIComponent(clean));
-          return;
-        }
-        say((result && result.message) || "الكود مش صح. اتأكد منه، أو كلم الكوتش.", reason === "RATE" ? "warn" : "bad");
+      if (result.ok === false) {
+        var reason = result.code || "AUTH";
+        say(result.message || "الكود مش صح. اتأكد منه، أو كلم الكوتش.", reason === "RATE" ? "warn" : "bad");
+        tech(BUILD + " · " + (elapsed / 1000).toFixed(1) + "s · " + reason);
         return;
       }
       currentCode = formatCode(clean);
       saveCode(currentCode);
       say("");
+      /* the small line stays empty on any normal answer, slow or fast; it
+         appears only when the page actually failed to render */
+      tech("");
+      /* The server answered; whatever happens while drawing, the client must
+         still get a page. One retry, then a plain version with his name and a
+         way to reach the coach - never the error message alone. */
       try {
         showPortal(result.portal || {});
       } catch (error) {
-        // The server answered; the page failed to draw it. Never call that a
-        // dead connection: say what it is and keep the console for the coach.
         if (window.console && console.error) console.error("portal render failed:", error);
-        currentCode = "";
-        say("في حاجة غلط في الصفحة. كلم الكوتش على واتساب.", "bad");
+        var where = "";
+        try {
+          var stack = String((error && error.stack) || "").split("\n")[1] || "";
+          where = stack.trim().slice(0, 120);
+        } catch (e2) { where = ""; }
+        var failure = BUILD + " · render · " + (error && error.name ? error.name + ": " : "")
+          + (error && error.message ? error.message : "?")
+          + (where ? " · " + where : "")
+          + " · http " + (result && result.__status ? result.__status : "200") + " in " + (elapsed / 1000).toFixed(1) + "s";
+        tech(failure);
+        try { console.error("[MJ] render failed: " + failure); } catch (e3) {}
+        window.setTimeout(function () {
+          try {
+            showPortal(result.portal || {});
+          } catch (again) {
+            if (window.console && console.error) console.error("portal render retry failed:", again);
+            showPlain(result.portal || {}, failure);
+          }
+        }, 400);
       }
     }).catch(function (error) {
       setBusy(false);
@@ -1054,7 +1248,7 @@
   if (input) {
     input.addEventListener("input", function () {
       var atEnd = input.selectionStart === input.value.length;
-      var formatted = formatCode(input.value);
+      var formatted = groupCode(input.value);
       if (input.value !== formatted) {
         input.value = formatted;
         if (atEnd) input.setSelectionRange(formatted.length, formatted.length);
@@ -1064,7 +1258,7 @@
       var text = (event.clipboardData || window.clipboardData).getData("text");
       if (!text) return;
       event.preventDefault();
-      input.value = formatCode(text);
+      input.value = groupCode(text);
     });
   }
 
