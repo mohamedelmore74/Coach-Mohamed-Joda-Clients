@@ -18,7 +18,7 @@
 
   /* Which bundle this phone is running: readable from the console, and on the
      html element, so a device that misbehaves can be identified in one look. */
-  var BUILD = "client 3.6.0";
+  var BUILD = "client 3.7.0";
   try {
     document.documentElement.setAttribute("data-build", BUILD);
     window.setTimeout(function () {
@@ -419,6 +419,24 @@
     }
     pictureCache[kind] = request;
     return request;
+  }
+
+  /* The portrait and the InBody scan need only the code, never the portal's
+     answer. Asking for both beside the portal, instead of after it, takes a
+     whole second round trip out of the time a client waits for his page. */
+  function prefetchPictures(code) {
+    if (!code) return;
+    if (DEMO || !window.MJApi || typeof window.MJApi.portalPicture !== "function") return;
+    ["portrait", "inbody"].forEach(function (kind) {
+      if (pictureCache[kind]) return;
+      try {
+        pictureCache[kind] = Promise.resolve(window.MJApi.portalPicture(code, kind)).catch(function () {
+          return { ok: true, found: false };
+        });
+      } catch (error) {
+        pictureCache[kind] = Promise.resolve({ ok: true, found: false });
+      }
+    });
   }
 
   /* The picture we made for him, from his private Drive, through his own code:
@@ -1117,7 +1135,7 @@
 
   function isPrivateCode(value) {
     if (DEMO) return Promise.resolve(false);
-    return fetch("/api/entry", {
+    return fetch("/api/private", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code: value }),
@@ -1126,7 +1144,27 @@
     }).then(function (response) {
       return response.json().catch(function () { return {}; });
     }).then(function (body) {
-      return !!(body && body.match);
+      /* the gate answers with the key it would hand the private page, so a key
+         in the answer is the yes; the older match field is still honoured */
+      return !!(body && ((body.ok === true && body.key) || body.match));
+    });
+  }
+
+  /* One portal request, started the moment the code is known. It never rejects:
+     the answer is either { result } or { error }, so an answer nobody ends up
+     waiting for cannot surface as an unhandled failure. */
+  function startPortal(clean) {
+    var promise;
+    try {
+      if (DEMO || !window.MJApi || typeof window.MJApi.portal !== "function") return null;
+      promise = Promise.resolve(window.MJApi.portal(clean));
+    } catch (error) {
+      return null;
+    }
+    return promise.then(function (result) {
+      return { result: result };
+    }, function (error) {
+      return { error: error };
     });
   }
 
@@ -1140,23 +1178,28 @@
     setBusy(true);
     say("بندور على كودك…");
     ensureApi().then(function () {
-      return isPrivateCode(typed);
-    }).then(function (mine) {
-      if (mine) {
-        input.value = typed;
-        /* the code travels in this tab only: it is never written into a URL,
-           so it cannot land in a history entry or a referrer */
-        try { window.sessionStorage.setItem("pv.code", typed); } catch (error) { /* private mode */ }
-        window.location.assign("/private");
-        return;
-      }
-      openClient(code);
+      /* Two questions at once. The private-code check used to answer first and
+         the portal was only asked after it, so every client waited a whole
+         round trip before his own page had even been requested. */
+      var clean = normalize(typed);
+      var pending = (clean.length === 6 || clean.length === 7) ? startPortal(clean) : null;
+      return isPrivateCode(typed).catch(function () { return false; }).then(function (mine) {
+        if (mine) {
+          input.value = typed;
+          /* the code travels in this tab only: it is never written into a URL,
+             so it cannot land in a history entry or a referrer */
+          try { window.sessionStorage.setItem("pv.code", typed); } catch (error) { /* private mode */ }
+          window.location.assign("/private");
+          return;
+        }
+        openClient(code, pending);
+      });
     }).catch(function () {
       openClient(code);
     });
   }
 
-  function openClient(code) {
+  function openClient(code, started) {
     var clean = normalize(code);
     if (clean.length !== 6 && clean.length !== 7) {
       setBusy(false);
@@ -1166,17 +1209,35 @@
     input.value = formatCode(clean);
 
     var startedAt = Date.now();
-    var request = DEMO ? window.MJPortalDemo.request(clean) : window.MJApi.portal(clean);
+    /* the pictures need only the code: ask for them beside the portal */
+    currentCode = formatCode(clean);
+    prefetchPictures(currentCode);
+    function resetAttempt() {
+      currentCode = "";
+      pictureCache = {};
+    }
+
+    var request;
+    if (started) {
+      request = started.then(function (settled) {
+        if (settled && settled.error) throw settled.error;
+        return settled ? settled.result : null;
+      });
+    } else {
+      request = DEMO ? window.MJPortalDemo.request(clean) : window.MJApi.portal(clean);
+    }
     Promise.resolve(request).then(function (result) {
       var elapsed = Date.now() - startedAt;
       if (!result) {
         say("مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.", "warn");
         tech(BUILD + " · " + (elapsed / 1000).toFixed(1) + "s · no answer");
+        resetAttempt();
         setBusy(false);
         return;
       }
       setBusy(false);
       if (result.ok === false) {
+        resetAttempt();
         var reason = result.code || "AUTH";
         say(result.message || "الكود مش صح. اتأكد منه، أو كلم الكوتش.", reason === "RATE" ? "warn" : "bad");
         tech(BUILD + " · " + (elapsed / 1000).toFixed(1) + "s · " + reason);
@@ -1224,6 +1285,7 @@
 
   function exit() {
     currentCode = "";
+    pictureCache = {};
     forgetCode();
     input.value = "";
     say("");
